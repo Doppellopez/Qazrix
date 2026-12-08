@@ -9,6 +9,7 @@ namespace Qazrix.Gameplay
     /// <summary>
     /// Final de la demo, tras darle la llave al capitán: el juego se funde a negro, sale un pergamino y en él se escribe a mano,
     /// letra a letra y con tipografía manuscrita (Caveat, SIL OFL), cómo cae la fortaleza de Qazrix (<see cref="EndingText"/>).
+    /// Mientras tanto suena de fondo «medieval music», de kiravale.
     /// Cuando termina de escribirse se puede pulsar cualquier tecla (o tocar) para volver a empezar. IMGUI, como el resto del HUD.
     /// </summary>
     public sealed class EndingSequence : MonoBehaviour
@@ -17,6 +18,8 @@ namespace Qazrix.Gameplay
         public const float ParchmentSeconds = 1.2f;       // el pergamino aparece
         public const float HintDelay = 2.0f;              // tras escribirse el texto, hasta ofrecer volver a empezar
         public const string FontResource = "Fonts/Caveat";
+        public const string MusicResource = "Audio/Final_pergamino";
+        public const float MusicVolume = 0.7f;
         public const string Hint = "Pulsa una tecla para volver a empezar";
 
         /// <summary>Multiplicador de la velocidad de escritura (solo para pruebas).</summary>
@@ -28,9 +31,13 @@ namespace Qazrix.Gameplay
         private float _seconds = -1f;
         private QazrixInput _input;
         private Font _font;
+        private AudioSource _music;
         private GUIStyle _style, _hintStyle;
 
         public bool Started => _seconds >= 0f;
+
+        /// <summary>La música del pergamino está sonando.</summary>
+        public bool MusicPlaying => _music != null && _music.isPlaying;
 
         /// <summary>Opacidad del negro (0–1).</summary>
         public float Darkness { get; private set; }
@@ -77,12 +84,31 @@ namespace Qazrix.Gameplay
 
             Darkness = Mathf.Clamp01(_seconds / FadeSeconds);
             ParchmentAlpha = Mathf.Clamp01((_seconds - FadeSeconds) / ParchmentSeconds);
+            if (ParchmentAlpha > 0f) PlayMusic(ParchmentAlpha);
             float typed = Mathf.Max(0f, _seconds - FadeSeconds - ParchmentSeconds) * TypingSpeed;
             VisibleChars = HandwritingReveal.VisibleCount(EndingText.Message, typed);
 
             float done = HandwritingReveal.TotalSeconds(EndingText.Message) / Mathf.Max(0.01f, TypingSpeed);
             WaitingForKey = TextComplete && _seconds - FadeSeconds - ParchmentSeconds - done >= HintDelay;
             if (WaitingForKey && AnyPress()) Restart();
+        }
+
+        /// <summary>Entra con el pergamino y sigue en bucle hasta que se vuelve a empezar.</summary>
+        private void PlayMusic(float fade)
+        {
+            if (_music == null)
+            {
+                AudioClip clip = Resources.Load<AudioClip>(MusicResource);
+                if (clip == null) return;
+                _music = gameObject.AddComponent<AudioSource>();
+                _music.clip = clip;
+                _music.loop = true;
+                _music.spatialBlend = 0f;
+                _music.ignoreListenerPause = true;
+                _music.volume = 0f;
+                _music.Play();
+            }
+            _music.volume = MusicVolume * fade;
         }
 
         private static bool AnyPress()
@@ -97,6 +123,7 @@ namespace Qazrix.Gameplay
         {
             if (_input != null) _input.GameplayBlocked = false;
             _seconds = -1f;
+            if (_music != null) _music.Stop();
             Scene scene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(scene.buildIndex >= 0 ? scene.buildIndex : 0);
         }

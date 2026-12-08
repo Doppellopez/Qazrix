@@ -736,12 +736,14 @@ namespace Qazrix.Tests.PlayMode
             yield return new WaitForSeconds(Qazrix.Gameplay.EndingSequence.FadeSeconds * 0.5f);
             Assert.Greater(ending.Darkness, 0.3f); Assert.Less(ending.Darkness, 1f);
             Assert.AreEqual(0f, ending.ParchmentAlpha, 1e-4f, "sin pergamino mientras oscurece");
+            Assert.IsFalse(ending.MusicPlaying, "la música entra con el pergamino");
             yield return new WaitForSeconds(Qazrix.Gameplay.EndingSequence.FadeSeconds * 0.6f);
             Assert.AreEqual(1f, ending.Darkness, 1e-3f, "todo negro");
 
             // Sale el pergamino y se empieza a escribir letra a letra.
             yield return new WaitForSeconds(Qazrix.Gameplay.EndingSequence.ParchmentSeconds + 0.1f);
             Assert.AreEqual(1f, ending.ParchmentAlpha, 1e-3f);
+            Assert.IsTrue(ending.MusicPlaying, "suena la música de fondo");
             int previous = ending.VisibleChars;
             yield return new WaitForSeconds(1.0f);
             Assert.Greater(ending.VisibleChars, previous, "se va escribiendo");
