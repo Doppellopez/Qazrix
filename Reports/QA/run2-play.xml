@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="27" result="Passed" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91,252177">
+  <test-suite type="TestSuite" id="1058" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91.252177" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1051" name="Qazrix.Tests.PlayMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.PlayMode.dll" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91.239853" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7676" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1052" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91.235552" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1053" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91.231572" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1054" name="PlayMode" fullname="Qazrix.Tests.PlayMode" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:47:24Z" duration="91.227909" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1020" name="InteractionTests" fullname="Qazrix.Tests.PlayMode.InteractionTests" classname="Qazrix.Tests.PlayMode.InteractionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:45:56Z" duration="3.370941" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1022" name="Checkpoint_BecomesTheRespawnPoint" fullname="Qazrix.Tests.PlayMode.InteractionTests.Checkpoint_BecomesTheRespawnPoint" methodname="Checkpoint_BecomesTheRespawnPoint" classname="Qazrix.Tests.PlayMode.InteractionTests" runstate="Runnable" seed="252173470" result="Passed" start-time="2026-11-18 06:45:53Z" end-time="2026-11-18 06:45:55Z" duration="2.033418" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="InteractKey_PicksUpTheLetter_OnlyOnce" fullname="Qazrix.Tests.PlayMode.InteractionTests.InteractKey_PicksUpTheLetter_OnlyOnce" methodname="InteractKey_PicksUpTheLetter_OnlyOnce" classname="Qazrix.Tests.PlayMode.InteractionTests" runstate="Runnable" seed="280938958" result="Passed" start-time="2026-11-18 06:45:55Z" end-time="2026-11-18 06:45:56Z" duration="1.320582" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1023" name="ParkourTests" fullname="Qazrix.Tests.PlayMode.ParkourTests" classname="Qazrix.Tests.PlayMode.ParkourTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:45:56Z" end-time="2026-11-18 06:46:07Z" duration="10.175743" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1025" name="JumpKey_ClimbsOntoThePlatform" fullname="Qazrix.Tests.PlayMode.ParkourTests.JumpKey_ClimbsOntoThePlatform" methodname="JumpKey_ClimbsOntoThePlatform" classname="Qazrix.Tests.PlayMode.ParkourTests" runstate="Runnable" seed="153938929" result="Passed" start-time="2026-11-18 06:45:56Z" end-time="2026-11-18 06:45:59Z" duration="2.220485" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="JumpKey_InOpenGround_IsAPlainJump" fullname="Qazrix.Tests.PlayMode.ParkourTests.JumpKey_InOpenGround_IsAPlainJump" methodname="JumpKey_InOpenGround_IsAPlainJump" classname="Qazrix.Tests.PlayMode.ParkourTests" runstate="Runnable" seed="1114760086" result="Passed" start-time="2026-11-18 06:45:59Z" end-time="2026-11-18 06:46:00Z" duration="1.710208" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="JumpKey_VaultsTheLowObstacle" fullname="Qazrix.Tests.PlayMode.ParkourTests.JumpKey_VaultsTheLowObstacle" methodname="JumpKey_VaultsTheLowObstacle" classname="Qazrix.Tests.PlayMode.ParkourTests" runstate="Runnable" seed="270264444" result="Passed" start-time="2026-11-18 06:46:00Z" end-time="2026-11-18 06:46:04Z" duration="3.491240" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="UnmarkedWall_CannotBeClimbed" fullname="Qazrix.Tests.PlayMode.ParkourTests.UnmarkedWall_CannotBeClimbed" methodname="UnmarkedWall_CannotBeClimbed" classname="Qazrix.Tests.PlayMode.ParkourTests" runstate="Runnable" seed="634196580" result="Passed" start-time="2026-11-18 06:46:04Z" end-time="2026-11-18 06:46:07Z" duration="2.744355" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1028" name="PrototypeSceneTests" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-18 06:46:07Z" end-time="2026-11-18 06:46:29Z" duration="22.452964" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1030" name="ArrowKeys_MoveAlongFacing_AndTurnTheBody" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.ArrowKeys_MoveAlongFacing_AndTurnTheBody" methodname="ArrowKeys_MoveAlongFacing_AndTurnTheBody" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="6263123" result="Passed" start-time="2026-11-18 06:46:07Z" end-time="2026-11-18 06:46:11Z" duration="4.526015" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="Camera_FollowsWhereTheCharacterFaces_WhenTurningWithArrows" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.Camera_FollowsWhereTheCharacterFaces_WhenTurningWithArrows" methodname="Camera_FollowsWhereTheCharacterFaces_WhenTurningWithArrows" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="867386136" result="Passed" start-time="2026-11-18 06:46:11Z" end-time="2026-11-18 06:46:15Z" duration="4.172287" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Seguimiento de cámara: [0: cám 41° pers 74°] [20: cám 58° pers 74°] [40: cám 70° pers 74°] [60: cám 73° pers 74°] [80: cám 73° pers 74°] [100: cám 74° pers 74°] · suavizado 0,35 s
+]]></output>
+              </test-case>
+              <test-case id="1032" name="Camera_TurnsAround180_WhenBackIsPressed_AndTheCharacterTurnsToo" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.Camera_TurnsAround180_WhenBackIsPressed_AndTheCharacterTurnsToo" methodname="Camera_TurnsAround180_WhenBackIsPressed_AndTheCharacterTurnsToo" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="1510985935" result="Passed" start-time="2026-11-18 06:46:15Z" end-time="2026-11-18 06:46:20Z" duration="4.303866" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="F1_TogglesTheHud" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.F1_TogglesTheHud" methodname="F1_TogglesTheHud" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="1718828485" result="Passed" start-time="2026-11-18 06:46:20Z" end-time="2026-11-18 06:46:20Z" duration="0.859813" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="F2_OpensAndClosesTheControlsPanel_AndBlocksMovement" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.F2_OpensAndClosesTheControlsPanel_AndBlocksMovement" methodname="F2_OpensAndClosesTheControlsPanel_AndBlocksMovement" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="758232865" result="Passed" start-time="2026-11-18 06:46:20Z" end-time="2026-11-18 06:46:22Z" duration="1.468684" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="F3_SwitchesToTheNextScene" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.F3_SwitchesToTheNextScene" methodname="F3_SwitchesToTheNextScene" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="239157651" result="Passed" start-time="2026-11-18 06:46:22Z" end-time="2026-11-18 06:46:24Z" duration="2.198003" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="Jump_ShowsRise_Fall_AndLandingPoses" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.Jump_ShowsRise_Fall_AndLandingPoses" methodname="Jump_ShowsRise_Fall_AndLandingPoses" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="1534604014" result="Passed" start-time="2026-11-18 06:46:24Z" end-time="2026-11-18 06:46:26Z" duration="1.733232" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="Space_MakesThePlayerJump" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.Space_MakesThePlayerJump" methodname="Space_MakesThePlayerJump" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="1635657008" result="Passed" start-time="2026-11-18 06:46:26Z" end-time="2026-11-18 06:46:27Z" duration="1.428472" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="W_MovesThePlayerForward" fullname="Qazrix.Tests.PlayMode.PrototypeSceneTests.W_MovesThePlayerForward" methodname="W_MovesThePlayerForward" classname="Qazrix.Tests.PlayMode.PrototypeSceneTests" runstate="Runnable" seed="477145251" result="Passed" start-time="2026-11-18 06:46:27Z" end-time="2026-11-18 06:46:29Z" duration="1.751875" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="Z01SceneTests" fullname="Qazrix.Tests.PlayMode.Z01SceneTests" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-18 06:46:29Z" end-time="2026-11-18 06:47:24Z" duration="55.218563" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1042" name="Buildings_AreSeparateVolumes_WithFlatRoofs" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Buildings_AreSeparateVolumes_WithFlatRoofs" methodname="Buildings_AreSeparateVolumes_WithFlatRoofs" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1153731467" result="Passed" start-time="2026-11-18 06:46:29Z" end-time="2026-11-18 06:46:31Z" duration="1.884578" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="City_BuildingsArePolygons_WithStraightWalls_AndDiagonalCorners" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.City_BuildingsArePolygons_WithStraightWalls_AndDiagonalCorners" methodname="City_BuildingsArePolygons_WithStraightWalls_AndDiagonalCorners" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1018554387" result="Passed" start-time="2026-11-18 06:46:31Z" end-time="2026-11-18 06:46:33Z" duration="2.107252" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Huellas: 592 partes, 592 simplificadas, 0 con tejado por celdas, 9585 lados (1993 de 5 m o más, 84 de menos de 1 m, 7542 en diagonal)
+]]></output>
+              </test-case>
+              <test-case id="1048" name="City_HasAFewMachicolations_VisualOnly_AndOneIsPhotographedUpClose" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.City_HasAFewMachicolations_VisualOnly_AndOneIsPhotographedUpClose" methodname="City_HasAFewMachicolations_VisualOnly_AndOneIsPhotographedUpClose" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1038655274" result="Passed" start-time="2026-11-18 06:46:33Z" end-time="2026-11-18 06:46:35Z" duration="2.216862" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Matacanes: 300 (49 en torres)
+[Qazrix] Ciudad_Matacanes: activo True, render True, material Ciudad_Muro, 115200 vértices, 57600 triángulos, límites Center: (162.00, 4.57, -24.00), Extents: (256.70, 38.39, 288.70)
+[Qazrix] Ciudad_Matacanes_Huecos: activo True, render True, material Ciudad_Hueco, 3600 vértices, 1800 triángulos, límites Center: (162.00, 4.60, -24.00), Extents: (256.38, 37.66, 288.38)
+[Qazrix] Matacán a (-8,1, 90,2), tejado 8,5 m, normal (0,82, -0,57), largo 3,5 m
+[Qazrix] Pared a 2,00 m del punto a 2 m del borde previsto (debería ser ~2,00); choca con Ciudad_032
+[Qazrix] Malla del matacán cerca: 384 vértices; hacia fuera de -0,05 a 0,70 m; altura de 6,86 a 8,31 m (tejado 8,51)
+]]></output>
+              </test-case>
+              <test-case id="1039" name="City_IsBuilt_AndThePlayerStartsInTheOpen" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.City_IsBuilt_AndThePlayerStartsInTheOpen" methodname="City_IsBuilt_AndThePlayerStartsInTheOpen" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1317522807" result="Passed" start-time="2026-11-18 06:46:35Z" end-time="2026-11-18 06:46:37Z" duration="1.869433" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Ciudad en Play: 129 trozos, 141857 triángulos, 0,38 s
+]]></output>
+              </test-case>
+              <test-case id="1049" name="Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" methodname="Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1406554265" result="Passed" start-time="2026-11-18 06:46:37Z" end-time="2026-11-18 06:46:43Z" duration="5.703791" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="JumpKey_VaultsTheLowWall" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.JumpKey_VaultsTheLowWall" methodname="JumpKey_VaultsTheLowWall" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1106559697" result="Passed" start-time="2026-11-18 06:46:43Z" end-time="2026-11-18 06:46:48Z" duration="4.795932" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="Monuments_StandWhereTheControlPointsSay" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Monuments_StandWhereTheControlPointsSay" methodname="Monuments_StandWhereTheControlPointsSay" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1852134214" result="Passed" start-time="2026-11-18 06:46:48Z" end-time="2026-11-18 06:46:49Z" duration="1.716068" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="Player_ClimbingJumpsBackwards_OffTheWall" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Player_ClimbingJumpsBackwards_OffTheWall" methodname="Player_ClimbingJumpsBackwards_OffTheWall" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="960326349" result="Passed" start-time="2026-11-18 06:46:49Z" end-time="2026-11-18 06:46:54Z" duration="4.767065" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Salto hacia atrás desde 3,1 m: se separó 1,5 m y subió 0,6 m
+]]></output>
+              </test-case>
+              <test-case id="1044" name="Player_ClimbsAFacade_LetsGo_AndReachesTheRoof" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Player_ClimbsAFacade_LetsGo_AndReachesTheRoof" methodname="Player_ClimbsAFacade_LetsGo_AndReachesTheRoof" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1431471404" result="Passed" start-time="2026-11-18 06:46:54Z" end-time="2026-11-18 06:47:05Z" duration="10.488912" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Trepada: tejado a 15,2 m sobre la calle
+]]></output>
+              </test-case>
+              <test-case id="1043" name="PlazaStairs_CanBeClimbedOnFoot" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.PlazaStairs_CanBeClimbedOnFoot" methodname="PlazaStairs_CanBeClimbedOnFoot" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1585722172" result="Passed" start-time="2026-11-18 06:47:05Z" end-time="2026-11-18 06:47:12Z" duration="7.177966" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="Streets_AreWalkable_NotSealedByTheBuildings" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Streets_AreWalkable_NotSealedByTheBuildings" methodname="Streets_AreWalkable_NotSealedByTheBuildings" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1749466871" result="Passed" start-time="2026-11-18 06:47:12Z" end-time="2026-11-18 06:47:20Z" duration="7.702319" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="Watchtower_Synchronizes_AndTheFaithLeapEndsInTheHay" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Watchtower_Synchronizes_AndTheFaithLeapEndsInTheHay" methodname="Watchtower_Synchronizes_AndTheFaithLeapEndsInTheHay" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="611273564" result="Passed" start-time="2026-11-18 06:47:20Z" end-time="2026-11-18 06:47:24Z" duration="4.768375" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Salto de fe: 18,8 m de desnivel
+Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

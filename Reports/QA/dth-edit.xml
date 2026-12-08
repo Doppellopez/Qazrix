@@ -1,0 +1,1451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="222" result="Passed" total="222" passed="222" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:48Z" duration="1,8542574">
+  <test-suite type="TestSuite" id="1000" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:48Z" duration="1.854257" total="222" passed="222" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1252" name="Qazrix.Tests.EditMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.EditMode.dll" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:48Z" duration="1.847229" total="222" passed="222" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24612" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1253" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:48Z" duration="1.846619" total="222" passed="222" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1254" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:48Z" duration="1.845901" total="222" passed="222" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="AirCycleTests" fullname="Qazrix.Tests.AirCycleTests" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.030981" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="Apex_IsATuck_BetweenRiseAndFall" fullname="Qazrix.Tests.AirCycleTests.Apex_IsATuck_BetweenRiseAndFall" methodname="Apex_IsATuck_BetweenRiseAndFall" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" seed="650264972" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.013281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="Blend_FollowsVerticalSpeed_AndIsClamped" fullname="Qazrix.Tests.AirCycleTests.Blend_FollowsVerticalSpeed_AndIsClamped" methodname="Blend_FollowsVerticalSpeed_AndIsClamped" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" seed="177617457" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000258" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Falling_RaisesTheArms_Flails_AndBringsBothLegsForward" fullname="Qazrix.Tests.AirCycleTests.Falling_RaisesTheArms_Flails_AndBringsBothLegsForward" methodname="Falling_RaisesTheArms_Flails_AndBringsBothLegsForward" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" seed="981848449" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.003863" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="Landing_StartsStrong_AndFadesOut" fullname="Qazrix.Tests.AirCycleTests.Landing_StartsStrong_AndFadesOut" methodname="Landing_StartsStrong_AndFadesOut" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" seed="1970259845" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000701" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="Rising_ThrowsBothArmsUp_AndLeadsWithOneKnee" fullname="Qazrix.Tests.AirCycleTests.Rising_ThrowsBothArmsUp_AndLeadsWithOneKnee" methodname="Rising_ThrowsBothArmsUp_AndLeadsWithOneKnee" classname="Qazrix.Tests.AirCycleTests" runstate="Runnable" seed="819020083" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000351" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="AlertStateMachineTests" fullname="Qazrix.Tests.AlertStateMachineTests" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.008490" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1015" name="Alert_LosingContact_Searches_ThenGivesUp" fullname="Qazrix.Tests.AlertStateMachineTests.Alert_LosingContact_Searches_ThenGivesUp" methodname="Alert_LosingContact_Searches_ThenGivesUp" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="149504698" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.002212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="BriefGlimpse_DecaysBackToZero" fullname="Qazrix.Tests.AlertStateMachineTests.BriefGlimpse_DecaysBackToZero" methodname="BriefGlimpse_DecaysBackToZero" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="91648856" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="FullView_GoesThroughSuspicious_BeforeAlert" fullname="Qazrix.Tests.AlertStateMachineTests.FullView_GoesThroughSuspicious_BeforeAlert" methodname="FullView_GoesThroughSuspicious_BeforeAlert" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1711078388" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.001308" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="NoiseOutOfSight_Investigates_ThenReturnsToPatrol" fullname="Qazrix.Tests.AlertStateMachineTests.NoiseOutOfSight_Investigates_ThenReturnsToPatrol" methodname="NoiseOutOfSight_Investigates_ThenReturnsToPatrol" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1222030501" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000247" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="PartialExposure_RaisesAwarenessSlower" fullname="Qazrix.Tests.AlertStateMachineTests.PartialExposure_RaisesAwarenessSlower" methodname="PartialExposure_RaisesAwarenessSlower" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1314791594" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000182" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="Percept_ClampsVisibility" fullname="Qazrix.Tests.AlertStateMachineTests.Percept_ClampsVisibility" methodname="Percept_ClampsVisibility" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="171839890" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="SameInputs_ProduceSameResult" fullname="Qazrix.Tests.AlertStateMachineTests.SameInputs_ProduceSameResult" methodname="SameInputs_ProduceSameResult" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1214668750" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000312" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="Search_SeeingTargetAgain_ReturnsToAlertAtOnce" fullname="Qazrix.Tests.AlertStateMachineTests.Search_SeeingTargetAgain_ReturnsToAlertAtOnce" methodname="Search_SeeingTargetAgain_ReturnsToAlertAtOnce" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1425643471" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000253" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="Starts_InPatrol_WithoutAwareness" fullname="Qazrix.Tests.AlertStateMachineTests.Starts_InPatrol_WithoutAwareness" methodname="Starts_InPatrol_WithoutAwareness" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1302096872" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="Suspicious_LosingSight_GoesToInvestigate" fullname="Qazrix.Tests.AlertStateMachineTests.Suspicious_LosingSight_GoesToInvestigate" methodname="Suspicious_LosingSight_GoesToInvestigate" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1353922584" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000173" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="TargetBehindWall_NeverRaisesAlert" fullname="Qazrix.Tests.AlertStateMachineTests.TargetBehindWall_NeverRaisesAlert" methodname="TargetBehindWall_NeverRaisesAlert" classname="Qazrix.Tests.AlertStateMachineTests" runstate="Runnable" seed="1881603074" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000179" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1019" name="BlockMesherTests" fullname="Qazrix.Tests.BlockMesherTests" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:47Z" duration="0.017042" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1026" name="AdjacentCells_ShareNoWallBetweenThem" fullname="Qazrix.Tests.BlockMesherTests.AdjacentCells_ShareNoWallBetweenThem" methodname="AdjacentCells_ShareNoWallBetweenThem" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="539709317" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.004530" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="BadInput_IsRejected" fullname="Qazrix.Tests.BlockMesherTests.BadInput_IsRejected" methodname="BadInput_IsRejected" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1102245687" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.001416" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="CutCell_HasATriangularRoof_AndADiagonalWallFacingTheCutCorner" fullname="Qazrix.Tests.BlockMesherTests.CutCell_HasATriangularRoof_AndADiagonalWallFacingTheCutCorner" methodname="CutCell_HasATriangularRoof_AndADiagonalWallFacingTheCutCorner" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="129431665" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000798" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="CutCells_OfEveryCorner_FaceOutwards" fullname="Qazrix.Tests.BlockMesherTests.CutCells_OfEveryCorner_FaceOutwards" methodname="CutCells_OfEveryCorner_FaceOutwards" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1244036606" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000399" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="CutsArray_MustMatchTheGrid" fullname="Qazrix.Tests.BlockMesherTests.CutsArray_MustMatchTheGrid" methodname="CutsArray_MustMatchTheGrid" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="307058031" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000250" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="Grid_IsSplitIntoChunks_AndEmptyOnesAreSkipped" fullname="Qazrix.Tests.BlockMesherTests.Grid_IsSplitIntoChunks_AndEmptyOnesAreSkipped" methodname="Grid_IsSplitIntoChunks_AndEmptyOnesAreSkipped" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1692870871" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:46Z" duration="0.000573" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="RoofHeights_AreSmoothedAtSharedCorners" fullname="Qazrix.Tests.BlockMesherTests.RoofHeights_AreSmoothedAtSharedCorners" methodname="RoofHeights_AreSmoothedAtSharedCorners" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1226199341" result="Passed" start-time="2026-11-18 06:55:46Z" end-time="2026-11-18 06:55:47Z" duration="0.002281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="Rows_RunNorthToSouth" fullname="Qazrix.Tests.BlockMesherTests.Rows_RunNorthToSouth" methodname="Rows_RunNorthToSouth" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1331783844" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000373" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="SingleCell_IsABox_RoofUp_WallsOutwards" fullname="Qazrix.Tests.BlockMesherTests.SingleCell_IsABox_RoofUp_WallsOutwards" methodname="SingleCell_IsABox_RoofUp_WallsOutwards" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="216752027" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000426" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="SmallDifferences_BelowTheStep_StayOneSmoothRoof" fullname="Qazrix.Tests.BlockMesherTests.SmallDifferences_BelowTheStep_StayOneSmoothRoof" methodname="SmallDifferences_BelowTheStep_StayOneSmoothRoof" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="477291804" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="Step_BetweenTwoBuildings_KeepsEachRoofFlat_AndAddsAWall" fullname="Qazrix.Tests.BlockMesherTests.Step_BetweenTwoBuildings_KeepsEachRoofFlat_AndAddsAWall" methodname="Step_BetweenTwoBuildings_KeepsEachRoofFlat_AndAddsAWall" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="192938333" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="Street_BetweenTwoBuildings_StaysOpen" fullname="Qazrix.Tests.BlockMesherTests.Street_BetweenTwoBuildings_StaysOpen" methodname="Street_BetweenTwoBuildings_StaysOpen" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="1057793471" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000260" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="Walls_ReachDownToTheBase" fullname="Qazrix.Tests.BlockMesherTests.Walls_ReachDownToTheBase" methodname="Walls_ReachDownToTheBase" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="539714132" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000223" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="WallUvs_FollowTheFacadeAndTheHeight_AtRealScale" fullname="Qazrix.Tests.BlockMesherTests.WallUvs_FollowTheFacadeAndTheHeight_AtRealScale" methodname="WallUvs_FollowTheFacadeAndTheHeight_AtRealScale" classname="Qazrix.Tests.BlockMesherTests" runstate="Runnable" seed="856081480" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1034" name="BuildingFootprintsTests" fullname="Qazrix.Tests.BuildingFootprintsTests" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.056054" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1047" name="ARandomishCity_GivesOnlySimplePolygons_ThatTriangulateExactly" fullname="Qazrix.Tests.BuildingFootprintsTests.ARandomishCity_GivesOnlySimplePolygons_ThatTriangulateExactly" methodname="ARandomishCity_GivesOnlySimplePolygons_ThatTriangulateExactly" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1175599418" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.025325" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="ASmallJogInAWall_IsMergedIntoOneLongWall" fullname="Qazrix.Tests.BuildingFootprintsTests.ASmallJogInAWall_IsMergedIntoOneLongWall" methodname="ASmallJogInAWall_IsMergedIntoOneLongWall" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1816150841" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001955" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="BlocksTouchingOnlyAtACorner_AreSeparateBuildings" fullname="Qazrix.Tests.BuildingFootprintsTests.BlocksTouchingOnlyAtACorner_AreSeparateBuildings" methodname="BlocksTouchingOnlyAtACorner_AreSeparateBuildings" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="868367204" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="Chamfers_AreDiagonal_AtFortyFiveDegrees_AndOnlyAtCorners" fullname="Qazrix.Tests.BuildingFootprintsTests.Chamfers_AreDiagonal_AtFortyFiveDegrees_AndOnlyAtCorners" methodname="Chamfers_AreDiagonal_AtFortyFiveDegrees_AndOnlyAtCorners" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="72283449" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000450" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="Courtyard_BecomesAHole_AndTheRoofAvoidsIt" fullname="Qazrix.Tests.BuildingFootprintsTests.Courtyard_BecomesAHole_AndTheRoofAvoidsIt" methodname="Courtyard_BecomesAHole_AndTheRoofAvoidsIt" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="2106857170" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000660" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="DifferentRoofHeights_AreDifferentBuildings" fullname="Qazrix.Tests.BuildingFootprintsTests.DifferentRoofHeights_AreDifferentBuildings" methodname="DifferentRoofHeights_AreDifferentBuildings" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1380789399" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001839" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="Index_FindsTheBuilding_ButNotTheCourtyardNorTheStreet" fullname="Qazrix.Tests.BuildingFootprintsTests.Index_FindsTheBuilding_ButNotTheCourtyardNorTheStreet" methodname="Index_FindsTheBuilding_ButNotTheCourtyardNorTheStreet" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="99389488" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001925" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="InvalidInput_IsRejected" fullname="Qazrix.Tests.BuildingFootprintsTests.InvalidInput_IsRejected" methodname="InvalidInput_IsRejected" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="179043889" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="JaggedWall_BecomesOneStraightWall_WithNoNotchesInTheMiddle" fullname="Qazrix.Tests.BuildingFootprintsTests.JaggedWall_BecomesOneStraightWall_WithNoNotchesInTheMiddle" methodname="JaggedWall_BecomesOneStraightWall_WithNoNotchesInTheMiddle" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1584288328" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000356" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="LongWalls_AreSplitIntoSegments_SoTheyFollowTheGround" fullname="Qazrix.Tests.BuildingFootprintsTests.LongWalls_AreSplitIntoSegments_SoTheyFollowTheGround" methodname="LongWalls_AreSplitIntoSegments_SoTheyFollowTheGround" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1642255722" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="LShape_CutsItsReentrantCornerToo" fullname="Qazrix.Tests.BuildingFootprintsTests.LShape_CutsItsReentrantCornerToo" methodname="LShape_CutsItsReentrantCornerToo" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1206358253" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000371" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="MergeShortEdges_KeepsRealCorners" fullname="Qazrix.Tests.BuildingFootprintsTests.MergeShortEdges_KeepsRealCorners" methodname="MergeShortEdges_KeepsRealCorners" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1597264197" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000405" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="Mesher_RaisesWallsFacingOutwards_AndRoofsFacingUp" fullname="Qazrix.Tests.BuildingFootprintsTests.Mesher_RaisesWallsFacingOutwards_AndRoofsFacingUp" methodname="Mesher_RaisesWallsFacingOutwards_AndRoofsFacingUp" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1776910739" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000872" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="Openings_FollowDiagonalWalls_WithUnitNormalsPointingOutwards" fullname="Qazrix.Tests.BuildingFootprintsTests.Openings_FollowDiagonalWalls_WithUnitNormalsPointingOutwards" methodname="Openings_FollowDiagonalWalls_WithUnitNormalsPointingOutwards" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1023598548" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.005748" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="Rectangle_BecomesOnePolygon_WithItsFourCornersCutDiagonally" fullname="Qazrix.Tests.BuildingFootprintsTests.Rectangle_BecomesOnePolygon_WithItsFourCornersCutDiagonally" methodname="Rectangle_BecomesOnePolygon_WithItsFourCornersCutDiagonally" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1283261547" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000993" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="ShortChamferWalls_DoNotGetOpenings" fullname="Qazrix.Tests.BuildingFootprintsTests.ShortChamferWalls_DoNotGetOpenings" methodname="ShortChamferWalls_DoNotGetOpenings" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="1677149295" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="ShortWalls_KeepTheirCornersSharp_SoNoSliversAppearBetweenCuts" fullname="Qazrix.Tests.BuildingFootprintsTests.ShortWalls_KeepTheirCornersSharp_SoNoSliversAppearBetweenCuts" methodname="ShortWalls_KeepTheirCornersSharp_SoNoSliversAppearBetweenCuts" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="17975224" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000846" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="StaircaseDiagonal_BecomesAStraightDiagonalWall" fullname="Qazrix.Tests.BuildingFootprintsTests.StaircaseDiagonal_BecomesAStraightDiagonalWall" methodname="StaircaseDiagonal_BecomesAStraightDiagonalWall" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="321446211" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001199" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="WithoutChamfer_TheRectangleKeepsFourSharpCorners" fullname="Qazrix.Tests.BuildingFootprintsTests.WithoutChamfer_TheRectangleKeepsFourSharpCorners" methodname="WithoutChamfer_TheRectangleKeepsFourSharpCorners" classname="Qazrix.Tests.BuildingFootprintsTests" runstate="Runnable" seed="2105424185" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000932" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1054" name="CameraFollowRulesTests" fullname="Qazrix.Tests.CameraFollowRulesTests" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.022740" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1057" name="Arrows_AlwaysFollow_WhenTurningAdvancingOrRetreating" fullname="Qazrix.Tests.CameraFollowRulesTests.Arrows_AlwaysFollow_WhenTurningAdvancingOrRetreating" methodname="Arrows_AlwaysFollow_WhenTurningAdvancingOrRetreating" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="1236366922" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="Disabled_OrBlockedByAPanel_NeverFollows" fullname="Qazrix.Tests.CameraFollowRulesTests.Disabled_OrBlockedByAPanel_NeverFollows" methodname="Disabled_OrBlockedByAPanel_NeverFollows" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="1701652372" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000514" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="ManualLook_IsRespectedForAWhile" fullname="Qazrix.Tests.CameraFollowRulesTests.ManualLook_IsRespectedForAWhile" methodname="ManualLook_IsRespectedForAWhile" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="1478444370" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="MovementYaw_KeepsTheOldHeading_WhileTheTurnIsLatched" fullname="Qazrix.Tests.CameraFollowRulesTests.MovementYaw_KeepsTheOldHeading_WhileTheTurnIsLatched" methodname="MovementYaw_KeepsTheOldHeading_WhileTheTurnIsLatched" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="1338148656" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001166" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="Standing_DoesNotMoveTheCamera" fullname="Qazrix.Tests.CameraFollowRulesTests.Standing_DoesNotMoveTheCamera" methodname="Standing_DoesNotMoveTheCamera" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="541963947" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000213" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="TurnAround_IsOff_WhenDisabled_Blocked_OrRightAfterManualLook" fullname="Qazrix.Tests.CameraFollowRulesTests.TurnAround_IsOff_WhenDisabled_Blocked_OrRightAfterManualLook" methodname="TurnAround_IsOff_WhenDisabled_Blocked_OrRightAfterManualLook" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="547043405" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000331" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="TurnAround_StartsOnlyWhenBackIsPressed_NotWhileItIsHeld" fullname="Qazrix.Tests.CameraFollowRulesTests.TurnAround_StartsOnlyWhenBackIsPressed_NotWhileItIsHeld" methodname="TurnAround_StartsOnlyWhenBackIsPressed_NotWhileItIsHeld" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="2073338402" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000260" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="TurnAroundStep_ReachesExactly180_AtAConstantSlowRate_WithoutOvershooting" fullname="Qazrix.Tests.CameraFollowRulesTests.TurnAroundStep_ReachesExactly180_AtAConstantSlowRate_WithoutOvershooting" methodname="TurnAroundStep_ReachesExactly180_AtAConstantSlowRate_WithoutOvershooting" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="29180259" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.004660" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="WASD_Advancing_Follows_ButSidewaysAndBackwardsDoNot" fullname="Qazrix.Tests.CameraFollowRulesTests.WASD_Advancing_Follows_ButSidewaysAndBackwardsDoNot" methodname="WASD_Advancing_Follows_ButSidewaysAndBackwardsDoNot" classname="Qazrix.Tests.CameraFollowRulesTests" runstate="Runnable" seed="281311654" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000572" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1064" name="CapeMeshLayoutTests" fullname="Qazrix.Tests.CapeMeshLayoutTests" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.078718" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1068" name="Edges_PointOutwardsToo" fullname="Qazrix.Tests.CapeMeshLayoutTests.Edges_PointOutwardsToo" methodname="Edges_PointOutwardsToo" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="1947895775" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002155" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="Faces_PointOutwards_OuterBackwards_InnerTowardsTheBody" fullname="Qazrix.Tests.CapeMeshLayoutTests.Faces_PointOutwards_OuterBackwards_InnerTowardsTheBody" methodname="Faces_PointOutwards_OuterBackwards_InnerTowardsTheBody" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="1094301374" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002228" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="Layout_HasTheExpectedVertexAndTriangleCounts" fullname="Qazrix.Tests.CapeMeshLayoutTests.Layout_HasTheExpectedVertexAndTriangleCounts" methodname="Layout_HasTheExpectedVertexAndTriangleCounts" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="1775470990" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000847" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="Mesh_IsWatertight_EveryEdgeSharedByExactlyTwoTriangles" fullname="Qazrix.Tests.CapeMeshLayoutTests.Mesh_IsWatertight_EveryEdgeSharedByExactlyTwoTriangles" methodname="Mesh_IsWatertight_EveryEdgeSharedByExactlyTwoTriangles" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="2144295984" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.055165" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="Pleats_AreSmallEnoughNotToPokeThroughTheBody" fullname="Qazrix.Tests.CapeMeshLayoutTests.Pleats_AreSmallEnoughNotToPokeThroughTheBody" methodname="Pleats_AreSmallEnoughNotToPokeThroughTheBody" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="2023873714" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000474" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="Rows_HangFromTheirSegment_AndRunTopToBottom" fullname="Qazrix.Tests.CapeMeshLayoutTests.Rows_HangFromTheirSegment_AndRunTopToBottom" methodname="Rows_HangFromTheirSegment_AndRunTopToBottom" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="52997267" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000451" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="Width_TapersFromTopToBottom_AndTextureCoordinatesCoverTheCape" fullname="Qazrix.Tests.CapeMeshLayoutTests.Width_TapersFromTopToBottom_AndTextureCoordinatesCoverTheCape" methodname="Width_TapersFromTopToBottom_AndTextureCoordinatesCoverTheCape" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="506301194" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000315" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="Yoke_RisesBehindTheShoulder_AndCrossesTheCrestAboveIt" fullname="Qazrix.Tests.CapeMeshLayoutTests.Yoke_RisesBehindTheShoulder_AndCrossesTheCrestAboveIt" methodname="Yoke_RisesBehindTheShoulder_AndCrossesTheCrestAboveIt" classname="Qazrix.Tests.CapeMeshLayoutTests" runstate="Runnable" seed="1474147651" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000248" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1073" name="CapeSimTests" fullname="Qazrix.Tests.CapeSimTests" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.024997" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="AtRest_HangsAtItsRestAngle" fullname="Qazrix.Tests.CapeSimTests.AtRest_HangsAtItsRestAngle" methodname="AtRest_HangsAtItsRestAngle" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="1779415396" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002030" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="EightSegments_BendTogetherAsMuchAsThreeDid" fullname="Qazrix.Tests.CapeSimTests.EightSegments_BendTogetherAsMuchAsThreeDid" methodname="EightSegments_BendTogetherAsMuchAsThreeDid" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="1141445295" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000196" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="EveryScenario_KeepsTheHemBehindTheHips" fullname="Qazrix.Tests.CapeSimTests.EveryScenario_KeepsTheHemBehindTheHips" methodname="EveryScenario_KeepsTheHemBehindTheHips" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="1316541968" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.007600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="Falling_OpensTheCape" fullname="Qazrix.Tests.CapeSimTests.Falling_OpensTheCape" methodname="Falling_OpensTheCape" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="293139141" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="HugeTimeSteps_StayFiniteAndBounded" fullname="Qazrix.Tests.CapeSimTests.HugeTimeSteps_StayFiniteAndBounded" methodname="HugeTimeSteps_StayFiniteAndBounded" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="2005685208" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002469" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="Inertia_AcceleratingForward_LeavesTheCapeBehindMoreThanSteadyRunning" fullname="Qazrix.Tests.CapeSimTests.Inertia_AcceleratingForward_LeavesTheCapeBehindMoreThanSteadyRunning" methodname="Inertia_AcceleratingForward_LeavesTheCapeBehindMoreThanSteadyRunning" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="2124268561" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="Inertia_APushUpKeepsTheCapeDown_AndStartingToFallLiftsIt" fullname="Qazrix.Tests.CapeSimTests.Inertia_APushUpKeepsTheCapeDown_AndStartingToFallLiftsIt" methodname="Inertia_APushUpKeepsTheCapeDown_AndStartingToFallLiftsIt" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="107030368" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000427" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="Inertia_ASuddenStop_DoesNotDropTheCapeAtOnce" fullname="Qazrix.Tests.CapeSimTests.Inertia_ASuddenStop_DoesNotDropTheCapeAtOnce" methodname="Inertia_ASuddenStop_DoesNotDropTheCapeAtOnce" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="916124368" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000518" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="Inertia_Braking_ThrowsTheCapeForwardTowardsTheBody_ButNotIntoIt" fullname="Qazrix.Tests.CapeSimTests.Inertia_Braking_ThrowsTheCapeForwardTowardsTheBody_ButNotIntoIt" methodname="Inertia_Braking_ThrowsTheCapeForwardTowardsTheBody_ButNotIntoIt" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="563057210" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000657" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="LegSwungBack_PushesTheHemOutOfTheWay" fullname="Qazrix.Tests.CapeSimTests.LegSwungBack_PushesTheHemOutOfTheWay" methodname="LegSwungBack_PushesTheHemOutOfTheWay" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="115371251" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="MovingSideways_LeavesTheCapeTrailingTheOtherWay" fullname="Qazrix.Tests.CapeSimTests.MovingSideways_LeavesTheCapeTrailingTheOtherWay" methodname="MovingSideways_LeavesTheCapeTrailingTheOtherWay" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="481185835" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000779" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="Reset_ReturnsToRest" fullname="Qazrix.Tests.CapeSimTests.Reset_ReturnsToRest" methodname="Reset_ReturnsToRest" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="576321040" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000424" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="Rising_NeverPushesTheCapeIntoTheBody" fullname="Qazrix.Tests.CapeSimTests.Rising_NeverPushesTheCapeIntoTheBody" methodname="Rising_NeverPushesTheCapeIntoTheBody" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="901207458" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="Running_LiftsTheCape_MoreTheLowerTheSegment" fullname="Qazrix.Tests.CapeSimTests.Running_LiftsTheCape_MoreTheLowerTheSegment" methodname="Running_LiftsTheCape_MoreTheLowerTheSegment" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="57826945" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000555" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="SidewaysRipple_TravelsDownTheCape_NotAllSegmentsInStep" fullname="Qazrix.Tests.CapeSimTests.SidewaysRipple_TravelsDownTheCape_NotAllSegmentsInStep" methodname="SidewaysRipple_TravelsDownTheCape_NotAllSegmentsInStep" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="1140234618" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000427" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="Stopping_SwingsPastRest_ThenSettles" fullname="Qazrix.Tests.CapeSimTests.Stopping_SwingsPastRest_ThenSettles" methodname="Stopping_SwingsPastRest_ThenSettles" classname="Qazrix.Tests.CapeSimTests" runstate="Runnable" seed="1886205693" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001256" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1090" name="ClimbCycleTests" fullname="Qazrix.Tests.ClimbCycleTests" classname="Qazrix.Tests.ClimbCycleTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002711" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1092" name="Arms_StayAboveTheShoulders_AndAlternate" fullname="Qazrix.Tests.ClimbCycleTests.Arms_StayAboveTheShoulders_AndAlternate" methodname="Arms_StayAboveTheShoulders_AndAlternate" classname="Qazrix.Tests.ClimbCycleTests" runstate="Runnable" seed="39944787" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000509" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="Legs_PushInDiagonal_WithTheOppositeArm" fullname="Qazrix.Tests.ClimbCycleTests.Legs_PushInDiagonal_WithTheOppositeArm" methodname="Legs_PushInDiagonal_WithTheOppositeArm" classname="Qazrix.Tests.ClimbCycleTests" runstate="Runnable" seed="604231711" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000194" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="Mantle_EndsWithArmsDown_AndLegsStraight" fullname="Qazrix.Tests.ClimbCycleTests.Mantle_EndsWithArmsDown_AndLegsStraight" methodname="Mantle_EndsWithArmsDown_AndLegsStraight" classname="Qazrix.Tests.ClimbCycleTests" runstate="Runnable" seed="2035269567" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000296" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="Phase_AdvancesWithDistance_UpOrDown_AndHoldsWhenStill" fullname="Qazrix.Tests.ClimbCycleTests.Phase_AdvancesWithDistance_UpOrDown_AndHoldsWhenStill" methodname="Phase_AdvancesWithDistance_UpOrDown_AndHoldsWhenStill" classname="Qazrix.Tests.ClimbCycleTests" runstate="Runnable" seed="1384280221" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000222" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1095" name="ClimbRulesTests" fullname="Qazrix.Tests.ClimbRulesTests" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.003124" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1098" name="BackJump_LeavesTheWall_AndGoesUp" fullname="Qazrix.Tests.ClimbRulesTests.BackJump_LeavesTheWall_AndGoesUp" methodname="BackJump_LeavesTheWall_AndGoesUp" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" seed="1802550155" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="BackJump_NeedsToBeHangingOnTheWall_NotMantling" fullname="Qazrix.Tests.ClimbRulesTests.BackJump_NeedsToBeHangingOnTheWall_NotMantling" methodname="BackJump_NeedsToBeHangingOnTheWall_NotMantling" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" seed="1682162560" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000210" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="Grab_NeedsRunningStraightAtAClimbableWall" fullname="Qazrix.Tests.ClimbRulesTests.Grab_NeedsRunningStraightAtAClimbableWall" methodname="Grab_NeedsRunningStraightAtAClimbableWall" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" seed="471830825" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000291" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1100" name="Mantle_RisesFirst_ThenStepsOntoTheRoof" fullname="Qazrix.Tests.ClimbRulesTests.Mantle_RisesFirst_ThenStepsOntoTheRoof" methodname="Mantle_RisesFirst_ThenStepsOntoTheRoof" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" seed="713125463" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000344" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="VerticalSpeed_FollowsTheStick_WithADeadZone" fullname="Qazrix.Tests.ClimbRulesTests.VerticalSpeed_FollowsTheStick_WithADeadZone" methodname="VerticalSpeed_FollowsTheStick_WithADeadZone" classname="Qazrix.Tests.ClimbRulesTests" runstate="Runnable" seed="1934709127" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1101" name="CornerRoundingTests" fullname="Qazrix.Tests.CornerRoundingTests" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.009319" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1115" name="BadArguments_AreRejected" fullname="Qazrix.Tests.CornerRoundingTests.BadArguments_AreRejected" methodname="BadArguments_AreRejected" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="139045475" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000884" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1114" name="Heights_AreKept_AndResultIsSymmetric" fullname="Qazrix.Tests.CornerRoundingTests.Heights_AreKept_AndResultIsSymmetric" methodname="Heights_AreKept_AndResultIsSymmetric" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="982077962" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001710" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="JaggedDiagonalEdges_AreNotCorners" fullname="Qazrix.Tests.CornerRoundingTests.JaggedDiagonalEdges_AreNotCorners" methodname="JaggedDiagonalEdges_AreNotCorners" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1597510661" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000264" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1109" name="NarrowBuildings_GetTheSmallestCut_AndKeepTheirCells" fullname="Qazrix.Tests.CornerRoundingTests.NarrowBuildings_GetTheSmallestCut_AndKeepTheirCells" methodname="NarrowBuildings_GetTheSmallestCut_AndKeepTheirCells" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="447598254" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000497" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="OneCellWideWalls_AreNotCut" fullname="Qazrix.Tests.CornerRoundingTests.OneCellWideWalls_AreNotCut" methodname="OneCellWideWalls_AreNotCut" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="600025721" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000221" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1111" name="ReentrantCorner_IsFilledWithATriangle_ClosingTheNotch" fullname="Qazrix.Tests.CornerRoundingTests.ReentrantCorner_IsFilledWithATriangle_ClosingTheNotch" methodname="ReentrantCorner_IsFilledWithATriangle_ClosingTheNotch" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1977654588" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000316" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1112" name="ReentrantCorner_IsNotFilled_WhenTheWallsDoNotRunStraightOrHeightsDiffer" fullname="Qazrix.Tests.CornerRoundingTests.ReentrantCorner_IsNotFilled_WhenTheWallsDoNotRunStraightOrHeightsDiffer" methodname="ReentrantCorner_IsNotFilled_WhenTheWallsDoNotRunStraightOrHeightsDiffer" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1558561201" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000323" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="ReentrantCorners_AreKept" fullname="Qazrix.Tests.CornerRoundingTests.ReentrantCorners_AreKept" methodname="ReentrantCorners_AreKept" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1764780217" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000274" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="SizeOne_CutsTheFourCornerCellsInHalf_RemovesNone" fullname="Qazrix.Tests.CornerRoundingTests.SizeOne_CutsTheFourCornerCellsInHalf_RemovesNone" methodname="SizeOne_CutsTheFourCornerCellsInHalf_RemovesNone" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="42461343" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000255" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="SizeThree_RemovesThreeCellsPerCorner_AndCutsThree" fullname="Qazrix.Tests.CornerRoundingTests.SizeThree_RemovesThreeCellsPerCorner_AndCutsThree" methodname="SizeThree_RemovesThreeCellsPerCorner_AndCutsThree" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1313075545" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000266" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="SizeTwo_RemovesTheCornerCell_AndCutsItsTwoNeighbours" fullname="Qazrix.Tests.CornerRoundingTests.SizeTwo_RemovesTheCornerCell_AndCutsItsTwoNeighbours" methodname="SizeTwo_RemovesTheCornerCell_AndCutsItsTwoNeighbours" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1166938104" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000341" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="SizeZero_ChangesNothing" fullname="Qazrix.Tests.CornerRoundingTests.SizeZero_ChangesNothing" methodname="SizeZero_ChangesNothing" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1272939219" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000440" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="SmallBuilding_StillGetsItsCornersCut_WithoutVanishing" fullname="Qazrix.Tests.CornerRoundingTests.SmallBuilding_StillGetsItsCornersCut_WithoutVanishing" methodname="SmallBuilding_StillGetsItsCornersCut_WithoutVanishing" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1992331630" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000209" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1110" name="SmallTower_3x3_GetsFourHalfCutCorners_NotACross" fullname="Qazrix.Tests.CornerRoundingTests.SmallTower_3x3_GetsFourHalfCutCorners_NotACross" methodname="SmallTower_3x3_GetsFourHalfCutCorners_NotACross" classname="Qazrix.Tests.CornerRoundingTests" runstate="Runnable" seed="1169138484" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000208" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1116" name="DeathCycleTests" fullname="Qazrix.Tests.DeathCycleTests" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.010025" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1121" name="Body_RisesTheThicknessOfTheTorso_WhenLyingDown" fullname="Qazrix.Tests.DeathCycleTests.Body_RisesTheThicknessOfTheTorso_WhenLyingDown" methodname="Body_RisesTheThicknessOfTheTorso_WhenLyingDown" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="1261740828" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000303" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="Fall_AcceleratesLikeABody" fullname="Qazrix.Tests.DeathCycleTests.Fall_AcceleratesLikeABody" methodname="Fall_AcceleratesLikeABody" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="968227591" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000162" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1123" name="Finishes_AfterTheTotalTime" fullname="Qazrix.Tests.DeathCycleTests.Finishes_AfterTheTotalTime" methodname="Finishes_AfterTheTotalTime" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="877497022" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000150" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="Hit_ArchesTheBodyBeforeTheFall" fullname="Qazrix.Tests.DeathCycleTests.Hit_ArchesTheBodyBeforeTheFall" methodname="Hit_ArchesTheBodyBeforeTheFall" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="198360154" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000144" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1122" name="Limbs_GoLimp_AndTheKneesOnlyBendTheRightWay" fullname="Qazrix.Tests.DeathCycleTests.Limbs_GoLimp_AndTheKneesOnlyBendTheRightWay" methodname="Limbs_GoLimp_AndTheKneesOnlyBendTheRightWay" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="1975773173" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000784" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="Pitch_NeverGoesBackUp_AndNeverOvershoots" fullname="Qazrix.Tests.DeathCycleTests.Pitch_NeverGoesBackUp_AndNeverOvershoots" methodname="Pitch_NeverGoesBackUp_AndNeverOvershoots" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="568232720" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.005513" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="StartsStanding_AndEndsLyingFlat" fullname="Qazrix.Tests.DeathCycleTests.StartsStanding_AndEndsLyingFlat" methodname="StartsStanding_AndEndsLyingFlat" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="834819846" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000293" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="Strike_SwingsTheArmDownFast_AndLowersTheBlade" fullname="Qazrix.Tests.DeathCycleTests.Strike_SwingsTheArmDownFast_AndLowersTheBlade" methodname="Strike_SwingsTheArmDownFast_AndLowersTheBlade" classname="Qazrix.Tests.DeathCycleTests" runstate="Runnable" seed="1888029580" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000543" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1125" name="FacadeOpeningsTests" fullname="Qazrix.Tests.FacadeOpeningsTests" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.008238" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1126" name="House_GetsWindowRows_EveryThirdCell_FacingOutwards" fullname="Qazrix.Tests.FacadeOpeningsTests.House_GetsWindowRows_EveryThirdCell_FacingOutwards" methodname="House_GetsWindowRows_EveryThirdCell_FacingOutwards" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" seed="1971800354" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.004686" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1127" name="LowWall_HasNoOpenings" fullname="Qazrix.Tests.FacadeOpeningsTests.LowWall_HasNoOpenings" methodname="LowWall_HasNoOpenings" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" seed="1456510384" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000177" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1129" name="TallLargeVolume_IsNotATower" fullname="Qazrix.Tests.FacadeOpeningsTests.TallLargeVolume_IsNotATower" methodname="TallLargeVolume_IsNotATower" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" seed="1705421975" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000307" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1128" name="TallSmallVolume_IsATower_WithArrowSlits" fullname="Qazrix.Tests.FacadeOpeningsTests.TallSmallVolume_IsATower_WithArrowSlits" methodname="TallSmallVolume_IsATower_WithArrowSlits" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" seed="1526182300" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000571" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1130" name="TowerRisingFromAHouse_HasSlitsAboveTheLowerRoof" fullname="Qazrix.Tests.FacadeOpeningsTests.TowerRisingFromAHouse_HasSlitsAboveTheLowerRoof" methodname="TowerRisingFromAHouse_HasSlitsAboveTheLowerRoof" classname="Qazrix.Tests.FacadeOpeningsTests" runstate="Runnable" seed="2046896840" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000719" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1131" name="GeoOriginTests" fullname="Qazrix.Tests.GeoOriginTests" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.003301" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1133" name="Axes_AreEastUpNorth" fullname="Qazrix.Tests.GeoOriginTests.Axes_AreEastUpNorth" methodname="Axes_AreEastUpNorth" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="532251436" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000279" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1136" name="HorizontalError_IgnoresHeight" fullname="Qazrix.Tests.GeoOriginTests.HorizontalError_IgnoresHeight" methodname="HorizontalError_IgnoresHeight" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="568896173" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1135" name="LocalValues_StaySmallEnoughForFloat" fullname="Qazrix.Tests.GeoOriginTests.LocalValues_StaySmallEnoughForFloat" methodname="LocalValues_StaySmallEnoughForFloat" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="1208019450" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000323" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1137" name="NaN_IsRejected" fullname="Qazrix.Tests.GeoOriginTests.NaN_IsRejected" methodname="NaN_IsRejected" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="1185582051" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="Origin_MapsToZero" fullname="Qazrix.Tests.GeoOriginTests.Origin_MapsToZero" methodname="Origin_MapsToZero" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="981220449" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000162" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="RoundTrip_KeepsMillimetres" fullname="Qazrix.Tests.GeoOriginTests.RoundTrip_KeepsMillimetres" methodname="RoundTrip_KeepsMillimetres" classname="Qazrix.Tests.GeoOriginTests" runstate="Runnable" seed="1483091313" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1138" name="HeightGridTests" fullname="Qazrix.Tests.HeightGridTests" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.003775" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1144" name="BadInput_IsRejected" fullname="Qazrix.Tests.HeightGridTests.BadInput_IsRejected" methodname="BadInput_IsRejected" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="958223442" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001066" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1142" name="Extent_MinAndMax" fullname="Qazrix.Tests.HeightGridTests.Extent_MinAndMax" methodname="Extent_MinAndMax" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="1540696325" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000229" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1139" name="FirstRasterRow_IsNorth" fullname="Qazrix.Tests.HeightGridTests.FirstRasterRow_IsNorth" methodname="FirstRasterRow_IsNorth" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="1740287298" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000242" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1143" name="NearestIndex_IsClamped" fullname="Qazrix.Tests.HeightGridTests.NearestIndex_IsClamped" methodname="NearestIndex_IsClamped" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="1137078306" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000225" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1141" name="Sample_InterpolatesBetweenSamples" fullname="Qazrix.Tests.HeightGridTests.Sample_InterpolatesBetweenSamples" methodname="Sample_InterpolatesBetweenSamples" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="127709056" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000177" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1140" name="Sample_UsesEastAsX_AndNorthAsZ" fullname="Qazrix.Tests.HeightGridTests.Sample_UsesEastAsX_AndNorthAsZ" methodname="Sample_UsesEastAsX_AndNorthAsZ" classname="Qazrix.Tests.HeightGridTests" runstate="Runnable" seed="652157198" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1145" name="InteractionRulesTests" fullname="Qazrix.Tests.InteractionRulesTests" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.002445" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1148" name="BehindThePlayer_IsIgnored_UnlessTouching" fullname="Qazrix.Tests.InteractionRulesTests.BehindThePlayer_IsIgnored_UnlessTouching" methodname="BehindThePlayer_IsIgnored_UnlessTouching" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" seed="331462484" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000371" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1147" name="NearestInFront_Wins" fullname="Qazrix.Tests.InteractionRulesTests.NearestInFront_Wins" methodname="NearestInFront_Wins" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" seed="1164796251" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000149" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="NothingNearby_PicksNothing" fullname="Qazrix.Tests.InteractionRulesTests.NothingNearby_PicksNothing" methodname="NothingNearby_PicksNothing" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" seed="1582089863" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000170" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="OnlyTheFirstCountEntries_AreConsidered" fullname="Qazrix.Tests.InteractionRulesTests.OnlyTheFirstCountEntries_AreConsidered" methodname="OnlyTheFirstCountEntries_AreConsidered" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" seed="1851010715" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000146" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="UnavailableObjects_AreSkipped" fullname="Qazrix.Tests.InteractionRulesTests.UnavailableObjects_AreSkipped" methodname="UnavailableObjects_AreSkipped" classname="Qazrix.Tests.InteractionRulesTests" runstate="Runnable" seed="1365656544" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000143" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1151" name="LeapRulesTests" fullname="Qazrix.Tests.LeapRulesTests" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.003687" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1152" name="CanLeap_NeedsEnoughDrop_AndReachableDistance" fullname="Qazrix.Tests.LeapRulesTests.CanLeap_NeedsEnoughDrop_AndReachableDistance" methodname="CanLeap_NeedsEnoughDrop_AndReachableDistance" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="264313960" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000242" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="DivePose_ThrowsTheArmsUp" fullname="Qazrix.Tests.LeapRulesTests.DivePose_ThrowsTheArmsUp" methodname="DivePose_ThrowsTheArmsUp" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="1518354746" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000146" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1153" name="FlightTime_GrowsWithDrop_AndMatchesTheBallisticFormula" fullname="Qazrix.Tests.LeapRulesTests.FlightTime_GrowsWithDrop_AndMatchesTheBallisticFormula" methodname="FlightTime_GrowsWithDrop_AndMatchesTheBallisticFormula" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="711627862" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000251" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1155" name="Position_RisesFirst_ThenFalls_AndAdvancesSteadily" fullname="Qazrix.Tests.LeapRulesTests.Position_RisesFirst_ThenFalls_AndAdvancesSteadily" methodname="Position_RisesFirst_ThenFalls_AndAdvancesSteadily" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="1173881977" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000461" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1154" name="Position_StartsAtTheEdge_AndEndsExactlyAtTheTarget" fullname="Qazrix.Tests.LeapRulesTests.Position_StartsAtTheEdge_AndEndsExactlyAtTheTarget" methodname="Position_StartsAtTheEdge_AndEndsExactlyAtTheTarget" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="1812926719" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000343" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="Rules_RejectNullLimits" fullname="Qazrix.Tests.LeapRulesTests.Rules_RejectNullLimits" methodname="Rules_RejectNullLimits" classname="Qazrix.Tests.LeapRulesTests" runstate="Runnable" seed="1657679001" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000475" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1158" name="MachicolationCollidersTests" fullname="Qazrix.Tests.MachicolationCollidersTests" classname="Qazrix.Tests.MachicolationCollidersTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.005233" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1160" name="Floor_TopMatchesTheMeshAndTheRules" fullname="Qazrix.Tests.MachicolationCollidersTests.Floor_TopMatchesTheMeshAndTheRules" methodname="Floor_TopMatchesTheMeshAndTheRules" classname="Qazrix.Tests.MachicolationCollidersTests" runstate="Runnable" seed="129137829" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001532" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="HasAFloorAndThreeParapetSides" fullname="Qazrix.Tests.MachicolationCollidersTests.HasAFloorAndThreeParapetSides" methodname="HasAFloorAndThreeParapetSides" classname="Qazrix.Tests.MachicolationCollidersTests" runstate="Runnable" seed="798585227" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000975" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="Parapet_RisesFromTheFloor_AndLeavesRoomInside" fullname="Qazrix.Tests.MachicolationCollidersTests.Parapet_RisesFromTheFloor_AndLeavesRoomInside" methodname="Parapet_RisesFromTheFloor_AndLeavesRoomInside" classname="Qazrix.Tests.MachicolationCollidersTests" runstate="Runnable" seed="386606167" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001118" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1162" name="WorldPoint_FollowsTheWallDirections" fullname="Qazrix.Tests.MachicolationCollidersTests.WorldPoint_FollowsTheWallDirections" methodname="WorldPoint_FollowsTheWallDirections" classname="Qazrix.Tests.MachicolationCollidersTests" runstate="Runnable" seed="1698721231" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1163" name="MachicolationsTests" fullname="Qazrix.Tests.MachicolationsTests" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.050943" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1164" name="ATower_GetsOneMachicolation_OnItsSideMostOpenToTheStreet" fullname="Qazrix.Tests.MachicolationsTests.ATower_GetsOneMachicolation_OnItsSideMostOpenToTheStreet" methodname="ATower_GetsOneMachicolation_OnItsSideMostOpenToTheStreet" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="1741608379" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.004469" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1172" name="InvalidInput_IsRejected" fullname="Qazrix.Tests.MachicolationsTests.InvalidInput_IsRejected" methodname="InvalidInput_IsRejected" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="2124769114" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001124" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1169" name="LowBuildings_AndShortWalls_GetNone" fullname="Qazrix.Tests.MachicolationsTests.LowBuildings_AndShortWalls_GetNone" methodname="LowBuildings_AndShortWalls_GetNone" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="1476146876" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000420" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1170" name="Machicolation_ReservesItsStretchOfWall_SoNoWindowIsDrawnUnderIt" fullname="Qazrix.Tests.MachicolationsTests.Machicolation_ReservesItsStretchOfWall_SoNoWindowIsDrawnUnderIt" methodname="Machicolation_ReservesItsStretchOfWall_SoNoWindowIsDrawnUnderIt" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="1993962245" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000897" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1165" name="Machicolation_StaysAwayFromTheCorners_AndLiesOnTheWall" fullname="Qazrix.Tests.MachicolationsTests.Machicolation_StaysAwayFromTheCorners_AndLiesOnTheWall" methodname="Machicolation_StaysAwayFromTheCorners_AndLiesOnTheWall" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="224534116" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.001103" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1171" name="Mesh_HasSlabCorbelsAndParapet_FacingOutwards_WithinTheExpectedBox" fullname="Qazrix.Tests.MachicolationsTests.Mesh_HasSlabCorbelsAndParapet_FacingOutwards_WithinTheExpectedBox" methodname="Mesh_HasSlabCorbelsAndParapet_FacingOutwards_WithinTheExpectedBox" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="152015577" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.005896" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="Placement_IsDeterministic_AndTheTotalIsCapped_WithTowersFirst" fullname="Qazrix.Tests.MachicolationsTests.Placement_IsDeterministic_AndTheTotalIsCapped_WithTowersFirst" methodname="Placement_IsDeterministic_AndTheTotalIsCapped_WithTowersFirst" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="1314172187" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.008603" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1168" name="TallBuildings_DoNotGetOne_OnWallsThatTouchAnotherBuilding" fullname="Qazrix.Tests.MachicolationsTests.TallBuildings_DoNotGetOne_OnWallsThatTouchAnotherBuilding" methodname="TallBuildings_DoNotGetOne_OnWallsThatTouchAnotherBuilding" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="1536370729" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000573" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1166" name="TallBuildings_GetManyMachicolations_OnStreetWalls_AtLeastSixMetresApart" fullname="Qazrix.Tests.MachicolationsTests.TallBuildings_GetManyMachicolations_OnStreetWalls_AtLeastSixMetresApart" methodname="TallBuildings_GetManyMachicolations_OnStreetWalls_AtLeastSixMetresApart" classname="Qazrix.Tests.MachicolationsTests" runstate="Runnable" seed="256155618" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.025058" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1173" name="ParkourRulesTests" fullname="Qazrix.Tests.ParkourRulesTests" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.006626" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1176" name="Climb_AllowedUpToTheLimit" fullname="Qazrix.Tests.ParkourRulesTests.Climb_AllowedUpToTheLimit" methodname="Climb_AllowedUpToTheLimit" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="903960769" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000503" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1181" name="ClimbPath_RisesFirst_ThenMovesOntoTheLedge" fullname="Qazrix.Tests.ParkourRulesTests.ClimbPath_RisesFirst_ThenMovesOntoTheLedge" methodname="ClimbPath_RisesFirst_ThenMovesOntoTheLedge" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="200169409" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000722" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1179" name="Duration_GrowsWithHeight" fullname="Qazrix.Tests.ParkourRulesTests.Duration_GrowsWithHeight" methodname="Duration_GrowsWithHeight" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1829106016" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000298" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1178" name="MarkerKind_IsNeverUpgraded" fullname="Qazrix.Tests.ParkourRulesTests.MarkerKind_IsNeverUpgraded" methodname="MarkerKind_IsNeverUpgraded" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1094679417" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000195" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1177" name="NothingHappens_WithoutRoomToLand_OrOnATinyStep" fullname="Qazrix.Tests.ParkourRulesTests.NothingHappens_WithoutRoomToLand_OrOnATinyStep" methodname="NothingHappens_WithoutRoomToLand_OrOnATinyStep" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1542684262" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1182" name="Path_ClampsTime" fullname="Qazrix.Tests.ParkourRulesTests.Path_ClampsTime" methodname="Path_ClampsTime" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="269998079" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1174" name="Vault_AllowedOnLowNarrowObstacles" fullname="Qazrix.Tests.ParkourRulesTests.Vault_AllowedOnLowNarrowObstacles" methodname="Vault_AllowedOnLowNarrowObstacles" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1918321804" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1175" name="Vault_RefusedWhenTooHighOrTooDeep" fullname="Qazrix.Tests.ParkourRulesTests.Vault_RefusedWhenTooHighOrTooDeep" methodname="Vault_RefusedWhenTooHighOrTooDeep" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1372212692" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000168" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1180" name="VaultPath_StartsAndEndsExactly_AndClearsTheObstacle" fullname="Qazrix.Tests.ParkourRulesTests.VaultPath_StartsAndEndsExactly_AndClearsTheObstacle" methodname="VaultPath_StartsAndEndsExactly_AndClearsTheObstacle" classname="Qazrix.Tests.ParkourRulesTests" runstate="Runnable" seed="1345444217" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.000248" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1183" name="PrimitiveGeometryTests" fullname="Qazrix.Tests.PrimitiveGeometryTests" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:48Z" duration="1.429361" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1200" name="Box_HasRoundedEdgesAndCorners_ButKeepsItsExtremes" fullname="Qazrix.Tests.PrimitiveGeometryTests.Box_HasRoundedEdgesAndCorners_ButKeepsItsExtremes" methodname="Box_HasRoundedEdgesAndCorners_ButKeepsItsExtremes" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1027978921" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.007108" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1201" name="Cylinder_HasRoundedCapEdges_ButKeepsItsExtremes" fullname="Qazrix.Tests.PrimitiveGeometryTests.Cylinder_HasRoundedCapEdges_ButKeepsItsExtremes" methodname="Cylinder_HasRoundedCapEdges_ButKeepsItsExtremes" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="745204633" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.005502" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1198" name="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" fullname="Qazrix.Tests.PrimitiveGeometryTests.EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:48Z" duration="1.317961" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1194" name="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Sphere)" fullname="Qazrix.Tests.PrimitiveGeometryTests.EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Sphere)" methodname="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="22255012" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:47Z" duration="0.616888" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1195" name="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Capsule)" fullname="Qazrix.Tests.PrimitiveGeometryTests.EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Capsule)" methodname="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1058844462" result="Passed" start-time="2026-11-18 06:55:47Z" end-time="2026-11-18 06:55:48Z" duration="0.538985" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1196" name="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Cylinder)" fullname="Qazrix.Tests.PrimitiveGeometryTests.EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Cylinder)" methodname="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="229319276" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.125584" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1197" name="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Cube)" fullname="Qazrix.Tests.PrimitiveGeometryTests.EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs(Cube)" methodname="EveryTriangleFacesOutward_WithUnitNormals_AndValidUvs" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="2125677186" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.034976" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1188" name="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.022518" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1184" name="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Sphere)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Sphere)" methodname="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1755091686" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.009147" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Sphere: 768 → 15104 triángulos (19,7×)
+]]></output>
+              </test-case>
+              <test-case id="1185" name="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Capsule)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Capsule)" methodname="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="666015669" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.007278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Capsule: 832 → 30720 triángulos (36,9×)
+]]></output>
+              </test-case>
+              <test-case id="1186" name="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Cylinder)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Cylinder)" methodname="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1033707268" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002506" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Cylinder: 80 → 5952 triángulos (74,4×)
+]]></output>
+              </test-case>
+              <test-case id="1187" name="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Cube)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive(Cube)" methodname="HasAtLeastTenTimesTheTrianglesOfUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="288335857" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.001505" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Cube: 12 → 2208 triángulos (184,0×)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1193" name="HasTheSameSizeAsUnitysPrimitive" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasTheSameSizeAsUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.018459" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1189" name="HasTheSameSizeAsUnitysPrimitive(Sphere)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasTheSameSizeAsUnitysPrimitive(Sphere)" methodname="HasTheSameSizeAsUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1087560400" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.005097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1190" name="HasTheSameSizeAsUnitysPrimitive(Capsule)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasTheSameSizeAsUnitysPrimitive(Capsule)" methodname="HasTheSameSizeAsUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1862624338" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.008469" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1191" name="HasTheSameSizeAsUnitysPrimitive(Cylinder)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasTheSameSizeAsUnitysPrimitive(Cylinder)" methodname="HasTheSameSizeAsUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="890150007" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002365" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1192" name="HasTheSameSizeAsUnitysPrimitive(Cube)" fullname="Qazrix.Tests.PrimitiveGeometryTests.HasTheSameSizeAsUnitysPrimitive(Cube)" methodname="HasTheSameSizeAsUnitysPrimitive" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="449744412" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.001130" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1202" name="InvalidSizes_AreRejected" fullname="Qazrix.Tests.PrimitiveGeometryTests.InvalidSizes_AreRejected" methodname="InvalidSizes_AreRejected" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1248128011" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000639" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1199" name="SphereVerticesAreOnTheSurface_AndCapsuleIsTwoHemispheresAndACylinder" fullname="Qazrix.Tests.PrimitiveGeometryTests.SphereVerticesAreOnTheSurface_AndCapsuleIsTwoHemispheresAndACylinder" methodname="SphereVerticesAreOnTheSurface_AndCapsuleIsTwoHemispheresAndACylinder" classname="Qazrix.Tests.PrimitiveGeometryTests" runstate="Runnable" seed="1477702355" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.054963" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1203" name="QazrixControlsTests" fullname="Qazrix.Tests.QazrixControlsTests" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.034130" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1206" name="ArrowKeys_DriveTheTankAction_NotTheCameraRelativeMove" fullname="Qazrix.Tests.QazrixControlsTests.ArrowKeys_DriveTheTankAction_NotTheCameraRelativeMove" methodname="ArrowKeys_DriveTheTankAction_NotTheCameraRelativeMove" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="1824881557" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.008581" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1204" name="Defaults_ContainEveryAction" fullname="Qazrix.Tests.QazrixControlsTests.Defaults_ContainEveryAction" methodname="Defaults_ContainEveryAction" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="1183501733" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000855" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1207" name="EveryBinding_BelongsToAControlScheme" fullname="Qazrix.Tests.QazrixControlsTests.EveryBinding_BelongsToAControlScheme" methodname="EveryBinding_BelongsToAControlScheme" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="2052800483" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.001923" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1205" name="GameplayButtons_WorkOnKeyboardAndGamepad" fullname="Qazrix.Tests.QazrixControlsTests.GameplayButtons_WorkOnKeyboardAndGamepad" methodname="GameplayButtons_WorkOnKeyboardAndGamepad" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="1481195464" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.001129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1211" name="Json_RoundTrip_KeepsActionsAndBindings" fullname="Qazrix.Tests.QazrixControlsTests.Json_RoundTrip_KeepsActionsAndBindings" methodname="Json_RoundTrip_KeepsActionsAndBindings" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="1243216438" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.007027" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1209" name="Override_SurvivesSaveAndLoad" fullname="Qazrix.Tests.QazrixControlsTests.Override_SurvivesSaveAndLoad" methodname="Override_SurvivesSaveAndLoad" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="148003695" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.006621" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1212" name="ProjectAsset_HasEveryActionTheCodeReads" fullname="Qazrix.Tests.QazrixControlsTests.ProjectAsset_HasEveryActionTheCodeReads" methodname="ProjectAsset_HasEveryActionTheCodeReads" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="673631837" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002357" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1208" name="RebindableActions_HaveAKeyboardBinding" fullname="Qazrix.Tests.QazrixControlsTests.RebindableActions_HaveAKeyboardBinding" methodname="RebindableActions_HaveAKeyboardBinding" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="268618008" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000761" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1210" name="ResetOverrides_RestoresDefaults" fullname="Qazrix.Tests.QazrixControlsTests.ResetOverrides_RestoresDefaults" methodname="ResetOverrides_RestoresDefaults" classname="Qazrix.Tests.QazrixControlsTests" runstate="Runnable" seed="1818965165" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.001209" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1213" name="RunCycleTests" fullname="Qazrix.Tests.RunCycleTests" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.006209" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1214" name="Blend_IsZeroWalking_OneRunning_AndSmoothBetween" fullname="Qazrix.Tests.RunCycleTests.Blend_IsZeroWalking_OneRunning_AndSmoothBetween" methodname="Blend_IsZeroWalking_OneRunning_AndSmoothBetween" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="1580204957" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000340" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1219" name="Body_LeansAndBobsOnlyWhenRunning" fullname="Qazrix.Tests.RunCycleTests.Body_LeansAndBobsOnlyWhenRunning" methodname="Body_LeansAndBobsOnlyWhenRunning" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="325206088" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000345" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1218" name="Elbow_IsAlmostStraightWalking_AndRightAngleRunning" fullname="Qazrix.Tests.RunCycleTests.Elbow_IsAlmostStraightWalking_AndRightAngleRunning" methodname="Elbow_IsAlmostStraightWalking_AndRightAngleRunning" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="206329578" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1216" name="Knee_BendsMostWhenTheLegSwingsForwardUnderTheBody" fullname="Qazrix.Tests.RunCycleTests.Knee_BendsMostWhenTheLegSwingsForwardUnderTheBody" methodname="Knee_BendsMostWhenTheLegSwingsForwardUnderTheBody" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="419353099" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000286" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1217" name="Knee_NeverBendsTheWrongWay" fullname="Qazrix.Tests.RunCycleTests.Knee_NeverBendsTheWrongWay" methodname="Knee_NeverBendsTheWrongWay" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="524525438" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002456" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1220" name="RunningSwingsMoreThanWalking" fullname="Qazrix.Tests.RunCycleTests.RunningSwingsMoreThanWalking" methodname="RunningSwingsMoreThanWalking" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="1958785395" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000178" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1215" name="Stride_IsLongerRunning_AndUnchangedWalking" fullname="Qazrix.Tests.RunCycleTests.Stride_IsLongerRunning_AndUnchangedWalking" methodname="Stride_IsLongerRunning_AndUnchangedWalking" classname="Qazrix.Tests.RunCycleTests" runstate="Runnable" seed="2120310241" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000282" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1221" name="StealthRulesTests" fullname="Qazrix.Tests.StealthRulesTests" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.005737" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1226" name="BehindAnObstacle_IsNeverSeen" fullname="Qazrix.Tests.StealthRulesTests.BehindAnObstacle_IsNeverSeen" methodname="BehindAnObstacle_IsNeverSeen" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1446767438" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000590" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1223" name="BeyondRange_IsNotSeen" fullname="Qazrix.Tests.StealthRulesTests.BeyondRange_IsNotSeen" methodname="BeyondRange_IsNotSeen" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="434691611" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000283" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1227" name="Crouching_HalvesExposure" fullname="Qazrix.Tests.StealthRulesTests.Crouching_HalvesExposure" methodname="Crouching_HalvesExposure" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1204927490" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000290" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1225" name="EdgeOfTheCone_IsSeenWorseThanTheCentre" fullname="Qazrix.Tests.StealthRulesTests.EdgeOfTheCone_IsSeenWorseThanTheCentre" methodname="EdgeOfTheCone_IsSeenWorseThanTheCentre" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="296093629" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000165" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1222" name="Frontal_IsSeen_AndFadesWithDistance" fullname="Qazrix.Tests.StealthRulesTests.Frontal_IsSeen_AndFadesWithDistance" methodname="Frontal_IsSeen_AndFadesWithDistance" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1728996044" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000175" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1232" name="GiveUp_SendsAnAlertedGuardBackToItsPost" fullname="Qazrix.Tests.StealthRulesTests.GiveUp_SendsAnAlertedGuardBackToItsPost" methodname="GiveUp_SendsAnAlertedGuardBackToItsPost" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1058958202" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1231" name="Hearing_NeedsNoiseWithinRadius" fullname="Qazrix.Tests.StealthRulesTests.Hearing_NeedsNoiseWithinRadius" methodname="Hearing_NeedsNoiseWithinRadius" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="491000758" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1229" name="HeightDifference_DoesNotCloseTheCone" fullname="Qazrix.Tests.StealthRulesTests.HeightDifference_DoesNotCloseTheCone" methodname="HeightDifference_DoesNotCloseTheCone" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1783094472" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000238" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1224" name="Lateral_OutsideTheCone_IsNotSeen" fullname="Qazrix.Tests.StealthRulesTests.Lateral_OutsideTheCone_IsNotSeen" methodname="Lateral_OutsideTheCone_IsNotSeen" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="567582732" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000163" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1230" name="Noise_DependsOnWhatThePlayerDoes" fullname="Qazrix.Tests.StealthRulesTests.Noise_DependsOnWhatThePlayerDoes" methodname="Noise_DependsOnWhatThePlayerDoes" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="985194964" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000264" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1228" name="VeryClose_IsNoticedEvenFromBehind" fullname="Qazrix.Tests.StealthRulesTests.VeryClose_IsNoticedEvenFromBehind" methodname="VeryClose_IsNoticedEvenFromBehind" classname="Qazrix.Tests.StealthRulesTests" runstate="Runnable" seed="1885356591" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000167" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1233" name="StealthTouchTests" fullname="Qazrix.Tests.StealthTouchTests" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002662" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1237" name="BeingUnderTheGuard_IsNotATouch" fullname="Qazrix.Tests.StealthTouchTests.BeingUnderTheGuard_IsNotATouch" methodname="BeingUnderTheGuard_IsNotATouch" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="1774451968" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1239" name="CrouchedPlayer_HasASmallerBody_ButStillTouchesOnTheSameFloor" fullname="Qazrix.Tests.StealthTouchTests.CrouchedPlayer_HasASmallerBody_ButStillTouchesOnTheSameFloor" methodname="CrouchedPlayer_HasASmallerBody_ButStillTouchesOnTheSameFloor" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="1093561476" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000142" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1238" name="PartialOverlapInHeight_IsATouch" fullname="Qazrix.Tests.StealthTouchTests.PartialOverlapInHeight_IsATouch" methodname="PartialOverlapInHeight_IsATouch" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="1652797445" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1236" name="PassingOverTheGuard_IsNotATouch" fullname="Qazrix.Tests.StealthTouchTests.PassingOverTheGuard_IsNotATouch" methodname="PassingOverTheGuard_IsNotATouch" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="1905130945" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000142" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1234" name="SideBySide_OnTheSameFloor_IsATouch" fullname="Qazrix.Tests.StealthTouchTests.SideBySide_OnTheSameFloor_IsATouch" methodname="SideBySide_OnTheSameFloor_IsATouch" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="1468433371" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1235" name="TooFarAway_IsNotATouch" fullname="Qazrix.Tests.StealthTouchTests.TooFarAway_IsNotATouch" methodname="TooFarAway_IsNotATouch" classname="Qazrix.Tests.StealthTouchTests" runstate="Runnable" seed="366326966" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000122" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1240" name="WalkCycleTests" fullname="Qazrix.Tests.WalkCycleTests" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002453" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1244" name="Arms_MoveOppositeToTheirLeg_AndLess" fullname="Qazrix.Tests.WalkCycleTests.Arms_MoveOppositeToTheirLeg_AndLess" methodname="Arms_MoveOppositeToTheirLeg_AndLess" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" seed="226982776" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000305" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1243" name="Legs_SwingForwardAndBack_Symmetrically" fullname="Qazrix.Tests.WalkCycleTests.Legs_SwingForwardAndBack_Symmetrically" methodname="Legs_SwingForwardAndBack_Symmetrically" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" seed="1098749104" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000182" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1242" name="Phase_AdvancesWithDistance_AndWraps" fullname="Qazrix.Tests.WalkCycleTests.Phase_AdvancesWithDistance_AndWraps" methodname="Phase_AdvancesWithDistance_AndWraps" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" seed="297592945" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1245" name="Running_SwingsMoreThanWalking_UpToAMaximum" fullname="Qazrix.Tests.WalkCycleTests.Running_SwingsMoreThanWalking_UpToAMaximum" methodname="Running_SwingsMoreThanWalking_UpToAMaximum" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" seed="724524164" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000166" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1241" name="StandingStill_KeepsThePhase_AndTheLimbsAtRest" fullname="Qazrix.Tests.WalkCycleTests.StandingStill_KeepsThePhase_AndTheLimbsAtRest" methodname="StandingStill_KeepsThePhase_AndTheLimbsAtRest" classname="Qazrix.Tests.WalkCycleTests" runstate="Runnable" seed="1562007328" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000156" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1246" name="WeaponRaiseTests" fullname="Qazrix.Tests.WeaponRaiseTests" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.002917" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1249" name="ArmAngle_Brandishes_WhenRaised" fullname="Qazrix.Tests.WeaponRaiseTests.ArmAngle_Brandishes_WhenRaised" methodname="ArmAngle_Brandishes_WhenRaised" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" seed="2007032897" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000278" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1248" name="ArmAngle_IsTheWalkingOne_WhenLowered_AndHeldHigh_WhenRaised" fullname="Qazrix.Tests.WeaponRaiseTests.ArmAngle_IsTheWalkingOne_WhenLowered_AndHeldHigh_WhenRaised" methodname="ArmAngle_IsTheWalkingOne_WhenLowered_AndHeldHigh_WhenRaised" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" seed="89655222" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000371" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1247" name="Blend_GoesUpAndDownAtAConstantRate_AndStopsAtTheEnds" fullname="Qazrix.Tests.WeaponRaiseTests.Blend_GoesUpAndDownAtAConstantRate_AndStopsAtTheEnds" methodname="Blend_GoesUpAndDownAtAConstantRate_AndStopsAtTheEnds" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" seed="321905139" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1250" name="GripAngle_KeepsTheBladeWhereItBelongs_WhateverTheArmDoes" fullname="Qazrix.Tests.WeaponRaiseTests.GripAngle_KeepsTheBladeWhereItBelongs_WhateverTheArmDoes" methodname="GripAngle_KeepsTheBladeWhereItBelongs_WhateverTheArmDoes" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" seed="1610197110" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000269" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1251" name="RaisedBlade_PointsUpAndForward_NotBackwards" fullname="Qazrix.Tests.WeaponRaiseTests.RaisedBlade_PointsUpAndForward_NotBackwards" methodname="RaisedBlade_PointsUpAndForward_NotBackwards" classname="Qazrix.Tests.WeaponRaiseTests" runstate="Runnable" seed="742066924" result="Passed" start-time="2026-11-18 06:55:48Z" end-time="2026-11-18 06:55:48Z" duration="0.000203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

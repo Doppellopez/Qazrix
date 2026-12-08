@@ -1,0 +1,950 @@
+{
+ "materials": [
+  {
+   "name": "Granito_silleria_concatedral",
+   "texture": "concatedral_silleria_foto_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Teja_arabe_cubiertas",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Piedra_azotea",
+   "texture": "concatedral_azotea_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Granito_liso_concatedral",
+   "texture": "concatedral_granito_foto_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Vidrio_oscuro_SE",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1334,
+    0.1601
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_W4_NO",
+   "texture": "concatedral_cristalera_W4_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_NE_lancetas",
+   "texture": "concatedral_cristalera_NE_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Puerta_foto_NO",
+   "texture": "concatedral_puerta_NO_foto.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Puerta_foto_SO",
+   "texture": "concatedral_puerta_SO_foto.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Roseton_foto_SO",
+   "texture": "concatedral_roseton_SO_foto.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Bronce_provisional",
+   "texture": "",
+   "color": [
+    0.2348,
+    0.2717,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Hueco_oscuro_provisional",
+   "texture": "",
+   "color": [
+    0.0507,
+    0.0388,
+    0.0258
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Medallon_foto_NO",
+   "texture": "concatedral_medallon_NO_foto.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Medallon_foto_SO",
+   "texture": "concatedral_medallon_SO_foto.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Hierro_provisional",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.0999,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Madera_provisional",
+   "texture": "",
+   "color": [
+    0.2348,
+    0.168,
+    0.1177
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_torre_NO",
+   "texture": "concatedral_cristalera_torre_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_W1_NO",
+   "texture": "concatedral_cristalera_W1_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_W2_NO",
+   "texture": "concatedral_cristalera_W2_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "Cristalera_W3_NO",
+   "texture": "concatedral_cristalera_W3_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_granito_plaza",
+   "texture": "san_jorge_granito_plaza_color.png",
+   "color": [
+    1.0781,
+    1.0399,
+    0.9723
+   ],
+   "box": 0.3333333432674408,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_hierro",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1517,
+    0.1517
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_bronce",
+   "texture": "",
+   "color": [
+    0.2934,
+    0.3035,
+    0.2717
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_silleria",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.2204,
+    1.1267,
+    0.9909
+   ],
+   "box": 0.3333333432674408,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_mamposteria",
+   "texture": "san_jorge_mamposteria_color.png",
+   "color": [
+    1.4011,
+    1.2556,
+    1.0656
+   ],
+   "box": 0.3333333432674408,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_vidrio_oscuro",
+   "texture": "",
+   "color": [
+    0.1897,
+    0.2209,
+    0.2478
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_teja",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_chapitel",
+   "texture": "",
+   "color": [
+    0.5064,
+    0.4845,
+    0.4731
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_cal_blanca",
+   "texture": "san_jorge_cal_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.4000000059604645,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_puerta",
+   "texture": "san_jorge_madera_color.png",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_bronce_patina",
+   "texture": "",
+   "color": [
+    0.38,
+    0.45,
+    0.39
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "SJ_terreno_seco",
+   "texture": "",
+   "color": [
+    0.5564,
+    0.5064,
+    0.4366
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_mamposteria",
+   "texture": "san_jorge_mamposteria_color.png",
+   "color": [
+    1.431,
+    1.2896,
+    1.1462
+   ],
+   "box": 0.38461539149284363,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_hueco",
+   "texture": "",
+   "color": [
+    0.1897,
+    0.1718,
+    0.1517
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_silleria",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.2204,
+    1.1653,
+    1.0656
+   ],
+   "box": 0.20000000298023224,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_teja",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1.1068,
+    1.0443,
+    1.0
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_ladrillo",
+   "texture": "",
+   "color": [
+    0.6652,
+    0.4236,
+    0.2934
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_vidrio",
+   "texture": "",
+   "color": [
+    0.1897,
+    0.2478,
+    0.2934
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "AE_suelo",
+   "texture": "san_jorge_granito_plaza_color.png",
+   "color": [
+    0.9288,
+    0.9035,
+    0.8774
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_mamposteria",
+   "texture": "san_jorge_mamposteria_color.png",
+   "color": [
+    1.3063,
+    1.184,
+    1.0656
+   ],
+   "box": 0.38461539149284363,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_enfoscado",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.5838,
+    0.3318
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_hoja_0",
+   "texture": "",
+   "color": [
+    0.2348,
+    0.3959,
+    0.1121
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_hoja_1",
+   "texture": "",
+   "color": [
+    0.3318,
+    0.5064,
+    0.1428
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_hoja_2",
+   "texture": "",
+   "color": [
+    0.4492,
+    0.5926,
+    0.1718
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_hueco",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.0999,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_silleria",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.1462,
+    1.0781,
+    0.977
+   ],
+   "box": 0.25,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_teja",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1.0864,
+    1.0224,
+    0.977
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_hierro",
+   "texture": "",
+   "color": [
+    0.1284,
+    0.1284,
+    0.1284
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "TS_vidrio",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1897,
+    0.2478
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_mamposteria",
+   "texture": "san_jorge_mamposteria_color.png",
+   "color": [
+    1.3388,
+    1.2204,
+    1.0864
+   ],
+   "box": 0.3571428656578064,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_enlucido",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.0781,
+    0.9909,
+    0.8827
+   ],
+   "box": 0.2222222238779068,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_silleria",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.184,
+    1.1148,
+    1.0
+   ],
+   "box": 0.2222222238779068,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_dovela0",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.1068,
+    1.0443,
+    0.9435
+   ],
+   "box": 0.09090909361839294,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_dovela1",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.0,
+    0.9532,
+    0.8721
+   ],
+   "box": 0.09090909361839294,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_dovela2",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.184,
+    1.1108,
+    0.9909
+   ],
+   "box": 0.09090909361839294,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_hierro",
+   "texture": "",
+   "color": [
+    0.1428,
+    0.1334,
+    0.1232
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_hueco",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.0999,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_mortero",
+   "texture": "",
+   "color": [
+    0.4366,
+    0.3811,
+    0.3133
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_madera",
+   "texture": "san_jorge_madera_color.png",
+   "color": [
+    1.0443,
+    0.9532,
+    0.8774
+   ],
+   "box": 0.625,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_talla",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.2382,
+    1.1653,
+    1.0356
+   ],
+   "box": 0.1111111119389534,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_teja",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1.0864,
+    1.0224,
+    0.977
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "GA_vidrio",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1897,
+    0.2478
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "mamposteria",
+   "texture": "san_jorge_mamposteria_color.png",
+   "color": [
+    1.4161,
+    1.2382,
+    1.0529
+   ],
+   "box": 0.4000000059604645,
+   "smooth": 0.08
+  },
+  {
+   "name": "cortina",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.7674,
+    0.7484
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "hierro",
+   "texture": "",
+   "color": [
+    0.1718,
+    0.1428,
+    0.1232
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "ladrillo",
+   "texture": "",
+   "color": [
+    0.6343,
+    0.41,
+    0.2934
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "madera",
+   "texture": "san_jorge_madera_color.png",
+   "color": [
+    0.977,
+    0.8774,
+    0.8047
+   ],
+   "box": 0.625,
+   "smooth": 0.08
+  },
+  {
+   "name": "hueco",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.0999,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "pizarra",
+   "texture": "",
+   "color": [
+    0.3318,
+    0.3492,
+    0.3811
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "silleria",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.1267,
+    1.0443,
+    0.9238
+   ],
+   "box": 0.25,
+   "smooth": 0.08
+  },
+  {
+   "name": "talla",
+   "texture": "san_jorge_silleria_color.png",
+   "color": [
+    1.2024,
+    1.1187,
+    0.9863
+   ],
+   "box": 0.1111111119389534,
+   "smooth": 0.08
+  },
+  {
+   "name": "teja",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1.0864,
+    1.0,
+    0.9288
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "vidrio",
+   "texture": "",
+   "color": [
+    0.1897,
+    0.2209,
+    0.2717
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "mamposteria.001",
+   "texture": "texturas_commons_mamp_c11_tile.jpg",
+   "color": [
+    1.3388,
+    1.184,
+    1.0224
+   ],
+   "box": 0.699999988079071,
+   "smooth": 0.08
+  },
+  {
+   "name": "cal",
+   "texture": "san_jorge_cal_color.png",
+   "color": [
+    1.0224,
+    1.0135,
+    0.9909
+   ],
+   "box": 0.3333333432674408,
+   "smooth": 0.08
+  },
+  {
+   "name": "cesped",
+   "texture": "",
+   "color": [
+    0.2717,
+    0.41,
+    0.1718
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "dovela",
+   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "color": [
+    1.0864,
+    1.0,
+    0.8827
+   ],
+   "box": 0.6000000238418579,
+   "smooth": 0.08
+  },
+  {
+   "name": "hierro.001",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1334,
+    0.1177
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "junta",
+   "texture": "",
+   "color": [
+    0.4492,
+    0.3811,
+    0.3133
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "madera.001",
+   "texture": "san_jorge_madera_color.png",
+   "color": [
+    0.9035,
+    0.8047,
+    0.7297
+   ],
+   "box": 0.625,
+   "smooth": 0.08
+  },
+  {
+   "name": "hueco.001",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.0999,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "silleria.001",
+   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "color": [
+    1.1267,
+    1.0356,
+    0.9035
+   ],
+   "box": 0.6000000238418579,
+   "smooth": 0.08
+  },
+  {
+   "name": "talla.001",
+   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "color": [
+    1.184,
+    1.0946,
+    0.9628
+   ],
+   "box": 0.6000000238418579,
+   "smooth": 0.08
+  },
+  {
+   "name": "teja.001",
+   "texture": "san_jorge_teja_color.png",
+   "color": [
+    1.1068,
+    1.0224,
+    0.9288
+   ],
+   "box": 0.5,
+   "smooth": 0.08
+  },
+  {
+   "name": "vidrio.001",
+   "texture": "",
+   "color": [
+    0.1718,
+    0.206,
+    0.2478
+   ],
+   "box": 0.0,
+   "smooth": 0.08
+  },
+  {
+   "name": "mamposteria.002",
+   "texture": "texturas_commons_torre_c20_tile.jpg",
+   "color": [
+    1.3388,
+    1.184,
+    1.0224
+   ],
+   "box": 0.699999988079071,
+   "smooth": 0.08
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0,0597905">
+  <test-suite type="TestSuite" id="1000" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="261" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.059791" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1298" name="Qazrix.Tests.EditMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.EditMode.dll" runstate="Runnable" testcasecount="261" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.049482" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17560" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1299" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="261" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.046159" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1300" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="261" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.043359" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1301" name="EditMode" fullname="Qazrix.Tests.EditMode" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.035841" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1291" name="TouchMathTests" fullname="Qazrix.Tests.EditMode.TouchMathTests" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.034053" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1296" name="InCircle_HitsInsideAndMissesOutside" fullname="Qazrix.Tests.EditMode.TouchMathTests.InCircle_HitsInsideAndMissesOutside" methodname="InCircle_HitsInsideAndMissesOutside" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="37102537" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.010932" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1297" name="PinchZoom_SpreadingZoomsIn_PinchingZoomsOut" fullname="Qazrix.Tests.EditMode.TouchMathTests.PinchZoom_SpreadingZoomsIn_PinchingZoomsOut" methodname="PinchZoom_SpreadingZoomsIn_PinchingZoomsOut" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="338920342" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.004938" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1295" name="Stick_Diagonal_NeverExceedsOne" fullname="Qazrix.Tests.EditMode.TouchMathTests.Stick_Diagonal_NeverExceedsOne" methodname="Stick_Diagonal_NeverExceedsOne" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="311775700" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.003197" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1294" name="Stick_InsideTheDeadzone_IsZero" fullname="Qazrix.Tests.EditMode.TouchMathTests.Stick_InsideTheDeadzone_IsZero" methodname="Stick_InsideTheDeadzone_IsZero" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="520688954" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.000253" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1293" name="Stick_PushedRight_IsRight_AndIsClampedToOne" fullname="Qazrix.Tests.EditMode.TouchMathTests.Stick_PushedRight_IsRight_AndIsClampedToOne" methodname="Stick_PushedRight_IsRight_AndIsClampedToOne" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="1344423983" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.000191" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1292" name="Stick_PushedUp_IsForward" fullname="Qazrix.Tests.EditMode.TouchMathTests.Stick_PushedUp_IsForward" methodname="Stick_PushedUp_IsForward" classname="Qazrix.Tests.EditMode.TouchMathTests" runstate="Runnable" seed="280685045" result="Passed" start-time="2026-11-23 18:31:45Z" end-time="2026-11-23 18:31:45Z" duration="0.000175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -25,7 +25,8 @@ namespace Qazrix.Tests.PlayMode
             GameObject root = GameObject.Find("Gargolas"), city = GameObject.Find("Ciudad");
             Assert.IsNotNull(root, "la escena no tiene gárgolas");
             GargoyleInfo[] gargoyles = root.GetComponentsInChildren<GargoyleInfo>();
-            Assert.AreEqual(23, gargoyles.Length);
+            // 23 menos las 8 de la Concatedral, que lleva su modelo propio con sus gárgolas.
+            Assert.AreEqual(15, gargoyles.Length);
 
             foreach (GargoyleInfo g in gargoyles)
             {

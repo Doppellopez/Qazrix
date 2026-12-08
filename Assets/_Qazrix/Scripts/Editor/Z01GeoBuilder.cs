@@ -68,11 +68,14 @@ namespace Qazrix.EditorTools
             sun.color = new Color(1f, 0.96f, 0.88f);
             sun.transform.rotation = Quaternion.Euler(45f, -35f, 0f);
 
-            Terrain terrain = CreateTerrain(meta, terrainGrid);
-
             Material pole = PrototypeSceneBuilder.GetOrCreateMaterial("Proto_Ruta", new Color(0.78f, 0.52f, 0.24f));
             Material block = PrototypeSceneBuilder.GetOrCreateMaterial("Proto_Obstaculo", new Color(0.62f, 0.60f, 0.56f));
             Material body = PrototypeSceneBuilder.GetOrCreateMaterial("Proto_Jugador", new Color(0.86f, 0.84f, 0.78f));
+
+            // Soporte de todo: la malla V6 de «Malla ciudad antigua» (terreno, río, edificios y muralla) con las siete zonas
+            // detalladas del piloto. Ya no se usa nada sacado del mapa de alturas (Jorge, 2026-12-08).
+            CityBlocks city = V6CityBuilder.Create();
+            float Ground(float x, float z) => city.GroundAt(x, z);
 
             Transform root = new GameObject(ControlPointsRoot).transform;
             foreach (Z01GeoData.ControlPoint p in points)
@@ -84,13 +87,6 @@ namespace Qazrix.EditorTools
                 }
                 CreateControlPoint(root, p, meta.Origin, pole);
             }
-
-            float Ground(float x, float z) => (float)(terrainGrid.Sample(x, z) - meta.originHeight);
-
-            // --- Ciudad: volumetría de los edificios del casco antiguo (LiDAR PNOA 2018, D42) ---
-            CityBlocks city = CreateCity(terrain);
-            // Escalinatas de la Plaza Mayor: peldaños donde el relieve solo da una rampa (D44).
-            CreateStairs(terrain);
 
             // --- Zona de juego de prueba en la Plaza Mayor (no es geometría de Cáceres) ---
             // Se busca un claro de 12 m de radio cerca del punto deseado para no nacer dentro de un edificio.
@@ -107,7 +103,7 @@ namespace Qazrix.EditorTools
 
             // Malla de navegación de todo el casco antiguo (la rejilla de tejados entera): los guardias patrullan por toda la ciudad.
             var navigation = new GameObject("Navegacion");
-            Bounds cityBounds = CityBounds(terrainGrid, meta);
+            Bounds cityBounds = CityBounds(city);
             UnityEngine.AI.NavMeshData navData = PrototypeSceneBuilder.BakeNavMesh(navigation, cityBounds, NavMeshPath, NavVoxelSize, NavAgentRadius);
             // En el editor la malla recién calculada no está cargada hasta que se añade: sin esto las consultas de alcance no ven nada.
             UnityEngine.AI.NavMeshDataInstance navInstance = UnityEngine.AI.NavMesh.AddNavMeshData(navData);
@@ -143,8 +139,8 @@ namespace Qazrix.EditorTools
 
             // Atalaya en la Torre de Bujaco con salto de fe a un pajar en la calle (F2-04, D55).
             Material hayMaterial = PrototypeSceneBuilder.GetOrCreateMaterial("Proto_Pajar", new Color(0.83f, 0.68f, 0.28f));
-            string atalaya = Z01AtalayaBuilder.Place(play, city, terrain, new Vector2(sx, sz), pole, hayMaterial);
-            Debug.Log($"[Qazrix] Atalaya de Bujaco: {atalaya}");
+            try { Debug.Log($"[Qazrix] Atalaya de Bujaco: {Z01AtalayaBuilder.Place(play, city, new Vector2(sx, sz), pole, hayMaterial)}"); }
+            catch (InvalidOperationException e) { Debug.LogWarning($"[Qazrix] Sin atalaya de Bujaco: {e.Message}"); }
 
             var hud = new GameObject("HUD").AddComponent<PrototypeHud>();
             hud.Configure(player, input);
@@ -183,7 +179,7 @@ namespace Qazrix.EditorTools
             EditorUtility.SetDirty(scatter);
 
             // Gárgolas bajo las cornisas (D79): decorativas, sin colisionador.
-            Z01GargoylePlacer.Place(city, terrain, new Vector2(sx, sz));
+            Z01GargoylePlacer.Place(city, new Vector2(sx, sz));
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.MarkSceneDirty(scene);
@@ -192,7 +188,7 @@ namespace Qazrix.EditorTools
 
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Qazrix] Escena Z01 creada: {ScenePath} · relieve {terrainGrid.Min:0.0}–{terrainGrid.Max:0.0} m · {points.Count} puntos de control · {terrain.name}");
+            Debug.Log($"[Qazrix] Escena Z01 creada: {ScenePath} · malla V6 · {points.Count} puntos de control");
             Debug.Log($"[Qazrix] Ciudad: {city.BuiltCells} m² construidos, {city.ChunkCount} trozos, {city.TriangleCount} triángulos, {city.BuildSeconds:0.00} s · salida en ({sx:0.0}, {sz:0.0})");
         }
 
@@ -202,22 +198,15 @@ namespace Qazrix.EditorTools
         /// <summary>Radio del agente en la malla de la ciudad: las calles son de 1 a 2 m y con 0,4 m quedaban cerradas (el cuerpo del guardia mide 0,3 m).</summary>
         public const float NavAgentRadius = 0.3f;
 
-        [Serializable]
-        private sealed class RoofsGrid
+        /// <summary>Caja de la navegación: lo que ocupan los edificios y la muralla de la V6, con margen.</summary>
+        private static Bounds CityBounds(CityBlocks city)
         {
-            public int columns, rows;
-            public float cellSize, localWestX, localNorthZ;
-        }
-
-        /// <summary>Caja que cubre la rejilla de tejados (todo el casco antiguo) y el relieve bajo ella, con margen para los edificios.</summary>
-        private static Bounds CityBounds(HeightGrid terrainGrid, Z01GeoData.Meta meta)
-        {
-            var grid = JsonUtility.FromJson<RoofsGrid>(AssetDatabase.LoadAssetAtPath<TextAsset>(RoofsMetaPath).text);
-            float width = grid.columns * grid.cellSize, depth = grid.rows * grid.cellSize;
-            float low = (float)(terrainGrid.Min - meta.originHeight), high = (float)(terrainGrid.Max - meta.originHeight);
-            return new Bounds(
-                new Vector3(grid.localWestX + width * 0.5f, (low + high) * 0.5f + 20f, grid.localNorthZ - depth * 0.5f),
-                new Vector3(width, high - low + 80f, depth));
+            var bounds = new Bounds(new Vector3((float)city.Parts[0].Centre.X, city.Parts[0].RoofHeight, (float)city.Parts[0].Centre.Z), Vector3.zero);
+            foreach (BuildingPart part in city.Parts)
+                bounds.Encapsulate(new Vector3((float)part.Centre.X, part.RoofHeight, (float)part.Centre.Z));
+            bounds.Encapsulate(new Vector3(Qazrix.Gameplay.MapPoints.TreasureOrchard.x, bounds.center.y, Qazrix.Gameplay.MapPoints.TreasureOrchard.y));
+            bounds.Expand(new Vector3(60f, 120f, 60f));
+            return bounds;
         }
 
         /// <summary>Distancia mínima a la salida para que una zona del casco tenga ronda propia (la plaza ya tiene dos guardias).</summary>
@@ -364,102 +353,7 @@ namespace Qazrix.EditorTools
         /// <summary>La muralla bajo la que pasa el pasadizo del alcázar a la huerta: la 170, la más cercana a la huerta.</summary>
         public const int PassageWall = 170;
 
-        private static CityBlocks CreateCity(Terrain terrain)
-        {
-            var roofs = AssetDatabase.LoadAssetAtPath<TextAsset>(RoofsPath);
-            var roofsMeta = AssetDatabase.LoadAssetAtPath<TextAsset>(RoofsMetaPath);
-            if (roofs == null || roofsMeta == null)
-                throw new FileNotFoundException($"Faltan los datos de tejados ({RoofsPath}). Ejecuta Tools/GIS/make_city_blocks.py (README).");
-
-            // Teja (CC0-010) y muro de piedra (CC0-006) con textura. No es la apariencia de 1229.
-            Material roof = CityWallMaterial.EnsureRoof();
-            Material wall = CityWallMaterial.Ensure();
-
-            var city = new GameObject(CityName).AddComponent<CityBlocks>();
-            city.Configure(roofs, roofsMeta, terrain, roof, wall);
-            // Huellas poligonales (D65): paredes rectas, también en diagonal, y las esquinas cortadas en diagonal.
-            city.UseFootprints = true;
-            city.FootprintTolerance = CityFootprintTolerance;
-            city.FootprintChamfer = CityFootprintChamfer;
-            city.WithMachicolations = true; // unos pocos matacanes en torres y edificios altos (D66)
-            city.SetDoors(new[] { Qazrix.Gameplay.MapPoints.OldAlcazar }); // puerta del antiguo alcázar: solo se abre con la llave
-            city.SetWallParts(CityWallParts); // murallas: sólidas, sin escalar y con barrera invisible encima
-            city.SetOpenings(FacadeOpeningMaterial.Ensure()); // ventanas y saeteras dibujadas (GEN-003)
-            // Fotos de Bujaco y de la Concatedral como textura de su edificio: desactivadas a petición de Jorge (2026-11-24).
-            // Para volver a ponerlas: city.SetFacadePhotos(FacadePhotoMaterial.Photos()); (COM-005, COM-006).
-            city.Build(); // las mallas no se guardan en la escena; hacen falta ahora para la malla de navegación
-            EditorUtility.SetDirty(city);
-            // Pasadizo del alcázar a la huerta del tesoro, bajo la muralla 170: se construye al jugar (PassageTunnel), no se guarda en la escena.
-            var passage = new GameObject("Pasadizo").AddComponent<Qazrix.Gameplay.PassageTunnel>();
-            passage.Configure(city, CityWallMaterial.Ensure(), PassageWall, Qazrix.Gameplay.MapPoints.TreasureOrchard);
-            EditorUtility.SetDirty(passage);
-
-            Debug.Log($"[Qazrix] Fachadas: {city.WindowCount} ventanas y {city.ArrowSlitCount} saeteras, {city.FacadePhotoCount} fotos, {city.WallPartCount} murallas, {city.Doors.Count} puertas");
-            return city;
-        }
-
-        public const string StairsPath = "Assets/_Qazrix/Data/Zones/Z01/z01_escalinata.bytes";
-        public const string StairsMetaPath = "Assets/_Qazrix/Data/Zones/Z01/z01_escalinata.json";
         public const string StairsName = "Escalinata";
-
-        /// <summary>
-        /// Peldaños de 0,2 m generados por <c>Tools/GIS/make_plaza_stairs.py</c>. Usan el mismo mallador
-        /// que los edificios, con un salto menor que la contrahuella para que cada peldaño sea plano.
-        /// </summary>
-        private static void CreateStairs(Terrain terrain)
-        {
-            var steps = AssetDatabase.LoadAssetAtPath<TextAsset>(StairsPath);
-            var stepsMeta = AssetDatabase.LoadAssetAtPath<TextAsset>(StairsMetaPath);
-            if (steps == null || stepsMeta == null)
-                throw new FileNotFoundException($"Faltan los datos de la escalinata ({StairsPath}). Ejecuta Tools/GIS/make_plaza_stairs.py (README).");
-
-            Material stone = CityWallMaterial.EnsureSteps(); // losa de granito (CC0-008)
-            var stairs = new GameObject(StairsName).AddComponent<CityBlocks>();
-            stairs.Configure(steps, stepsMeta, terrain, stone, stone, 0.05f);
-            stairs.Climbable = false; // se suben andando, no trepando
-            stairs.Build(); // hacen falta ahora para la malla de navegación
-            EditorUtility.SetDirty(stairs);
-            Debug.Log($"[Qazrix] Escalinata: {stairs.BuiltCells * 0.04f:0} m² de peldaños, {stairs.TriangleCount} triángulos");
-        }
-
-        private static Terrain CreateTerrain(Z01GeoData.Meta meta, HeightGrid grid)
-        {
-            int n = grid.Samples;
-            float range = Mathf.Max(grid.Max - grid.Min, 1f);
-            float side = (float)(2 * grid.HalfExtent);
-
-            // Unity indexa las alturas como [fila desde el sur, columna desde el oeste], de 0 a 1.
-            var heights = new float[n, n];
-            for (int z = 0; z < n; z++)
-                for (int x = 0; x < n; x++)
-                    heights[z, x] = (grid.At(x, z) - grid.Min) / range;
-
-            Directory.CreateDirectory(Path.GetDirectoryName(TerrainDataPath));
-            var data = AssetDatabase.LoadAssetAtPath<TerrainData>(TerrainDataPath);
-            if (data == null)
-            {
-                data = new TerrainData();
-                AssetDatabase.CreateAsset(data, TerrainDataPath);
-            }
-
-            data.heightmapResolution = n;                  // antes que el tamaño: cambiarla lo reinicia
-            data.size = new Vector3(side, range, side);
-            data.SetHeights(0, 0, heights);
-            CityWallMaterial.EnsureGround(data); // empedrado (CC0-011)
-            EditorUtility.SetDirty(data);
-
-            GameObject go = Terrain.CreateTerrainGameObject(data);
-            go.name = TerrainName;
-            go.isStatic = true;
-            go.transform.position = new Vector3(-side * 0.5f, (float)(grid.Min - meta.originHeight), -side * 0.5f);
-
-            var terrain = go.GetComponent<Terrain>();
-            RenderPipelineAsset pipeline = GraphicsSettings.currentRenderPipeline;
-            if (pipeline != null && pipeline.defaultTerrainMaterial != null)
-                terrain.materialTemplate = pipeline.defaultTerrainMaterial;
-            terrain.heightmapPixelError = 2f;
-            return terrain;
-        }
 
         private static void CreateControlPoint(Transform root, Z01GeoData.ControlPoint p, GeoOrigin origin, Material material)
         {
@@ -471,13 +365,7 @@ namespace Qazrix.EditorTools
             marker.transform.SetParent(root, false);
             marker.transform.position = position;
 
-            GameObject pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            pole.name = "Poste";
-            UnityEngine.Object.DestroyImmediate(pole.GetComponent<Collider>());
-            pole.transform.SetParent(marker.transform, false);
-            pole.transform.localPosition = new Vector3(0f, 20f, 0f);
-            pole.transform.localScale = new Vector3(0.4f, 20f, 0.4f); // 40 m de alto: se ve desde lejos
-            pole.GetComponent<MeshRenderer>().sharedMaterial = material;
+            // Sin poste dibujado: las barras naranjas se quitaron a petición de Jorge (2026-12-08).
         }
 
         /// <summary>

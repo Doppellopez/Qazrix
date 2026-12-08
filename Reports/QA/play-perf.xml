@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15,4545536">
+  <test-suite type="TestSuite" id="1070" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.454554" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1063" name="Qazrix.Tests.PlayMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.PlayMode.dll" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.441742" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1064" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.437132" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1065" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.433321" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1066" name="PlayMode" fullname="Qazrix.Tests.PlayMode" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.429752" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1041" name="Z01SceneTests" fullname="Qazrix.Tests.PlayMode.Z01SceneTests" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.424657" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1050" name="Perf_CityGuards_CostOfTheExtraPatrols" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Perf_CityGuards_CostOfTheExtraPatrols" methodname="Perf_CityGuards_CostOfTheExtraPatrols" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1031167313" result="Passed" start-time="2026-11-23 17:54:38Z" end-time="2026-11-23 17:54:54Z" duration="15.407133" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <reason>
+                  <message><![CDATA[]]></message>
+                </reason>
+                <output><![CDATA[[Qazrix] Carta al azar en (25,1, 54,2), a 24 m del punto de salida
+[Qazrix] PERF con 8 guardias de ronda: 20,8 ms medios, 24,1 ms p99 (48 fps) · sin ellos: 20,6 ms, 23,6 ms p99 (49 fps) · cada guardia: 41 piezas, 429760 triángulos de cerca y 15794 de lejos
+Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

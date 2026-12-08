@@ -1,0 +1,52 @@
+{
+  "river_length_m": 1341.4507587288651,
+  "water_width_m_approx": 2.2,
+  "source_handles": [
+    [
+      "202FA",
+      "202FC"
+    ],
+    [
+      "202FD",
+      "202FE"
+    ],
+    [
+      "20300",
+      "20304"
+    ],
+    [
+      "202BD",
+      "202BE"
+    ],
+    [
+      "20336",
+      "20337"
+    ],
+    [
+      "2032D",
+      "2032E"
+    ],
+    [
+      "2032A",
+      "2032B"
+    ],
+    [
+      "203EF",
+      "203F0"
+    ],
+    [
+      "203EB",
+      "203ED"
+    ],
+    [
+      "203E3",
+      "203EA"
+    ],
+    [
+      "203DB",
+      "203DC"
+    ]
+  ],
+  "terrain_triangles": 145292,
+  "assumptions": "paired canal centerlines, interpolated gaps, stylized natural cross section, inferred water elevation"
+}

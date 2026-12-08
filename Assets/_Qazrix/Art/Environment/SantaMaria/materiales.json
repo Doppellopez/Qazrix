@@ -1,0 +1,264 @@
+{
+ "materiales": [
+  {
+   "nombre": "Bronce_provisional",
+   "color": [
+    0.045,
+    0.06,
+    0.035
+   ],
+   "rugosidad": 0.5,
+   "metalico": 0.7,
+   "texturaColor": "",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Cristalera_NE_lancetas",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_NE_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Cristalera_W1_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_W1_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Cristalera_W2_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_W2_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Cristalera_W3_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_W3_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Cristalera_W4_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_W4_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Cristalera_torre_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.0,
+   "texturaColor": "cristalera_torre_color.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Granito_liso_concatedral",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.9,
+   "metalico": 0.0,
+   "texturaColor": "granito_foto_color.png",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Granito_silleria_concatedral",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.92,
+   "metalico": 0.0,
+   "texturaColor": "silleria_foto_color.png",
+   "texturaNormal": "silleria_foto_normal.png",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Hierro_provisional",
+   "color": [
+    0.012,
+    0.01,
+    0.008
+   ],
+   "rugosidad": 0.6,
+   "metalico": 0.6,
+   "texturaColor": "",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Hueco_oscuro_provisional",
+   "color": [
+    0.004,
+    0.003,
+    0.002
+   ],
+   "rugosidad": 1.0,
+   "metalico": 0.0,
+   "texturaColor": "",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Madera_provisional",
+   "color": [
+    0.045,
+    0.024,
+    0.013
+   ],
+   "rugosidad": 0.75,
+   "metalico": 0.0,
+   "texturaColor": "",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Medallon_foto_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.9,
+   "metalico": 0.0,
+   "texturaColor": "medallon_NO_foto.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Medallon_foto_SO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.9,
+   "metalico": 0.0,
+   "texturaColor": "medallon_SO_foto.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Piedra_azotea",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.9,
+   "metalico": 0.0,
+   "texturaColor": "azotea_color.png",
+   "texturaNormal": "",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Puerta_foto_NO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.75,
+   "metalico": 0.0,
+   "texturaColor": "puerta_NO_foto.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Puerta_foto_SO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.75,
+   "metalico": 0.0,
+   "texturaColor": "puerta_SO_foto.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Roseton_foto_SO",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.5,
+   "metalico": 0.0,
+   "texturaColor": "roseton_SO_foto.png",
+   "texturaNormal": "",
+   "sinRepetir": true
+  },
+  {
+   "nombre": "Teja_arabe_cubiertas",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rugosidad": 0.85,
+   "metalico": 0.0,
+   "texturaColor": "teja_arabe_color.png",
+   "texturaNormal": "teja_arabe_normal.png",
+   "sinRepetir": false
+  },
+  {
+   "nombre": "Vidrio_oscuro_SE",
+   "color": [
+    0.012,
+    0.016,
+    0.022
+   ],
+   "rugosidad": 0.35,
+   "metalico": 0.0,
+   "texturaColor": "",
+   "texturaNormal": "",
+   "sinRepetir": false
+  }
+ ]
+}

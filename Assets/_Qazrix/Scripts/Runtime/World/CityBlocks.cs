@@ -105,6 +105,60 @@ namespace Qazrix.World
         /// <summary>Activa las ventanas y saeteras con ese material; hay que llamar a <see cref="Build"/> después.</summary>
         public void SetOpenings(Material material) => openingMaterial = material;
 
+        /// <summary>
+        /// Datos de solares con modelo propio (<c>z01_san_jorge.json</c>): los volúmenes del LiDAR cuyo centro cae en ellos no se
+        /// levantan y sus rectángulos cuentan como edificio para no colocar nada dentro. La numeración de edificios no cambia.
+        /// </summary>
+        public void SetClearAreas(params TextAsset[] data) => clearAreaData = data ?? new TextAsset[0];
+
+        /// <summary>Volúmenes del LiDAR retirados por <see cref="SetClearAreas"/> en la última construcción.</summary>
+        public int ExcludedPartCount { get; private set; }
+
+        [SerializeField] private TextAsset[] clearAreaData = new TextAsset[0];
+        private List<SanJorgeArea> _clearAreas;
+
+        /// <summary>
+        /// Solares sin pavimento propio (un edificio exento, como la Concatedral): además se recortan de la rejilla, porque
+        /// los volúmenes grandes con el centro fuera se meterían dentro de sus muros. Solo se rehacen los volúmenes que
+        /// cambian; <see cref="Parts"/> conserva su numeración.
+        /// </summary>
+        private List<BuildingPart> CarveSolidModels(List<BuildingPart> active, List<SanJorgeArea> clears, FootprintOptions options)
+        {
+            List<SanJorgeArea> solid = clears.FindAll(a => a.PavedCellCount == 0);
+            if (solid.Count == 0) return active;
+            var carved = (float[])_roofs.Clone();
+            var original = new FootprintIndex(_parts);
+            var touched = new HashSet<BuildingPart>();
+            for (int cell = 0; cell < carved.Length; cell++)
+            {
+                if (float.IsNaN(carved[cell])) continue;
+                double x = _meta.localWestX + (cell % _meta.columns + 0.5) * _meta.cellSize;
+                double z = _meta.localNorthZ - (cell / _meta.columns + 0.5) * _meta.cellSize;
+                if (!solid.Exists(a => a.InRects(x, z))) continue;
+                carved[cell] = float.NaN;
+                BuildingPart hit = original.At(x, z);
+                if (hit != null) touched.Add(hit);
+            }
+            var same = new HashSet<(double, double, double)>();
+            foreach (BuildingPart p in _parts) same.Add((p.Centre.X, p.Centre.Z, p.Area));
+            List<BuildingPart> result = active.FindAll(p => !touched.Contains(p));
+            foreach (BuildingPart p in BuildingFootprints.Extract(carved, _meta.columns, _meta.rows, _meta.cellSize, _meta.localWestX, _meta.localNorthZ, options))
+                if (!same.Contains((p.Centre.X, p.Centre.Z, p.Area)) && !solid.Exists(a => a.InRects(p.Centre.X, p.Centre.Z))) result.Add(p);
+            return result;
+        }
+
+        private bool InClearRects(float x, float z)
+        {
+            if (clearAreaData == null || clearAreaData.Length == 0) return false;
+            if (_clearAreas == null)
+            {
+                _clearAreas = new List<SanJorgeArea>();
+                foreach (TextAsset asset in clearAreaData) if (asset != null) _clearAreas.Add(SanJorgeData.Parse(asset.text).ToArea());
+            }
+            foreach (SanJorgeArea area in _clearAreas) if (area.InRects(x, z)) return true;
+            return false;
+        }
+
         /// <summary>¿Puede el jugador trepar por estos muros? Los edificios sí; los peldaños no.</summary>
         public bool Climbable
         {
@@ -158,6 +212,10 @@ namespace Qazrix.World
         /// <summary>Edificios como polígonos (null si la ciudad se levanta por celdas).</summary>
         public IReadOnlyList<BuildingPart> Parts => _parts;
 
+        /// <summary>Volúmenes que de verdad se levantan: sin los retirados ni los recortados por <see cref="SetClearAreas"/>.</summary>
+        public ICollection<BuildingPart> BuiltParts => _built;
+        private HashSet<BuildingPart> _built;
+
         /// <summary>Celdas que se recortan en cada esquina saliente; hay que llamar a <see cref="Build"/> después.</summary>
         public int CornerRoundingPasses
         {
@@ -195,9 +253,202 @@ namespace Qazrix.World
             wallMaterial = wall;
         }
 
+        // --- Malla V6 («Malla ciudad antigua»): la geometría son sus mallas tal cual; las huellas solo sirven a la lógica. ---
+        [SerializeField] private GameObject buildingModel;
+        [SerializeField] private GameObject wallModel;
+        [SerializeField] private TextAsset footprintData;
+        [SerializeField] private MeshCollider groundCollider;
+
+        [Serializable] private sealed class LoopData { public float[] p; }
+        [Serializable] private sealed class PartData
+        {
+            public string name;
+            public bool wall;
+            public float roof, area, cx, cz;
+            public LoopData[] loops;
+            public float[] xz;
+            public int[] tris;
+        }
+        [Serializable] private sealed class ModelData
+        {
+            public float westX, southZ, width, depth;
+            public PartData[] parts;
+            public int[] zoneCells;
+        }
+
+        private HashSet<(int, int)> _zoneCells;
+        private readonly List<int> _wallIds = new List<int>();
+
+        /// <summary>Índices de <see cref="Parts"/> que son muralla (solo con la malla V6).</summary>
+        public IReadOnlyList<int> WallPartIds => _wallIds;
+
+        public void ConfigureModel(GameObject buildings, GameObject walls, TextAsset data, MeshCollider ground, Material wall)
+        {
+            buildingModel = buildings;
+            wallModel = walls;
+            footprintData = data;
+            groundCollider = ground;
+            wallMaterial = wall;
+            roofMaterial = wall;
+        }
+
+        /// <summary>Los FBX de la V6 entran girados media vuelta respecto a las coordenadas de Z01.</summary>
+        public static readonly Quaternion ModelTurn = Quaternion.Euler(0f, 180f, 0f);
+
+        /// <summary>Cota del suelo en un punto local.</summary>
+        public float GroundAt(float x, float z)
+        {
+            if (groundCollider != null)
+                return groundCollider.Raycast(new Ray(new Vector3(x, 1000f, z), Vector3.down), out RaycastHit hit, 2000f)
+                    ? hit.point.y : groundCollider.bounds.min.y;
+            return terrain != null ? terrain.SampleHeight(new Vector3(x, 0f, z)) + terrain.transform.position.y : 0f;
+        }
+
         private void OnEnable()
         {
-            if (roofs != null && meta != null && ChunkCount == 0) Build();
+            if ((buildingModel != null || (roofs != null && meta != null)) && ChunkCount == 0) Build();
+        }
+
+        private void BuildModel(float start)
+        {
+            var data = JsonUtility.FromJson<ModelData>(footprintData.text);
+            _meta = new Meta
+            {
+                cellSize = 1f, localWestX = data.westX, localNorthZ = data.southZ + data.depth,
+                columns = Mathf.RoundToInt(data.width), rows = Mathf.RoundToInt(data.depth), rowOrder = "north-to-south"
+            };
+            _roofs = _openingRoofs = new float[0];
+            _cuts = null;
+            _parts = new List<BuildingPart>();
+            _wallIds.Clear();
+            var names = new Dictionary<BuildingPart, string>();
+            var walls = new List<BuildingPart>();
+            double area = 0;
+            foreach (PartData d in data.parts)
+            {
+                var part = new BuildingPart
+                {
+                    RoofHeight = d.roof, Area = d.area, VolumeArea = d.area, Centre = new Vec2(d.cx, d.cz),
+                    RoofXZ = d.xz, RoofTriangles = d.tris, RawVertexCount = d.loops[0].p.Length / 2
+                };
+                foreach (LoopData loop in d.loops)
+                {
+                    var points = new Vec2[loop.p.Length / 2];
+                    for (int i = 0; i < points.Length; i++) points[i] = new Vec2(loop.p[i * 2], loop.p[i * 2 + 1]);
+                    part.Loops.Add(points);
+                }
+                if (d.wall) { _wallIds.Add(_parts.Count); walls.Add(part); }
+                _parts.Add(part);
+                names[part] = d.name;
+                area += d.area;
+            }
+            BuiltCells = (int)area;
+            ExcludedPartCount = 0;
+            WallPartCount = walls.Count;
+            _built = new HashSet<BuildingPart>(_parts);
+            _index = new FootprintIndex(_parts);
+            _zoneCells = new HashSet<(int, int)>();
+            for (int i = 0; i + 1 < data.zoneCells.Length; i += 2) _zoneCells.Add((data.zoneCells[i], data.zoneCells[i + 1]));
+            _machicolations = new List<Machicolation>();
+            MachicolationCount = 0;
+
+            GameObject buildings = AddModel(buildingModel, "V6_Edificios", transform);
+            var wallRoot = new GameObject("Ciudad_Muralla") { hideFlags = HideFlags.DontSave, isStatic = true };
+            wallRoot.transform.SetParent(transform, false);
+            wallRoot.AddComponent<UnbreachableWall>();
+            if (wallModel != null) AddModel(wallModel, "V6_Muralla", wallRoot.transform);
+            if (withColliders) AddBarrier(walls, wallRoot.transform);
+
+            Func<double, double, float> ground = (x, z) => GroundAt((float)x, (float)z);
+            _doors.Clear();
+            foreach (Vector2 point in doorPoints)
+            {
+                DoorPlacement door = FindFreeDoor(point, walls, ground);
+                if (door == null)
+                {
+                    Debug.LogWarning($"[Qazrix] No hay pared libre donde abrir la puerta de ({point.x:0.0}, {point.y:0.0}).");
+                    continue;
+                }
+                _doors.Add(door);
+                // El edificio de la puerta se levanta desde su huella, que es la misma, para poder abrirle el hueco.
+                foreach (Transform t in buildings.GetComponentsInChildren<Transform>(true))
+                    if (t.name == names[door.Part]) t.gameObject.SetActive(false);
+                foreach (FootprintChunk chunk in FootprintMesher.Build(new List<BuildingPart> { door.Part }, ground, sinkBelowGround,
+                             chunkCells, 3f, 3.0, new Dictionary<BuildingPart, int>(), new List<double>(), _doors))
+                {
+                    var vertices = new float[chunk.Vertices.Length];
+                    Array.Copy(chunk.Vertices, vertices, vertices.Length);
+                    var triangles = new List<int>(chunk.RoofTriangles);
+                    triangles.AddRange(chunk.WallTriangles);
+                    Mesh mesh = MeshOf("V6_Edificio_con_puerta", vertices, chunk.Uvs, triangles.ToArray());
+                    var go = new GameObject(mesh.name) { hideFlags = HideFlags.DontSave, isStatic = true };
+                    go.transform.SetParent(transform, false);
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    go.AddComponent<MeshRenderer>().sharedMaterial = wallMaterial;
+                    if (withColliders) go.AddComponent<MeshCollider>().sharedMesh = mesh;
+                }
+                BuildDoor(door);
+            }
+
+            ChunkCount = GetComponentsInChildren<MeshFilter>().Length;
+            int total = 0;
+            foreach (MeshFilter filter in GetComponentsInChildren<MeshFilter>())
+                if (filter.sharedMesh != null) total += (int)(filter.sharedMesh.GetIndexCount(0) / 3);
+            TriangleCount = total;
+            BuildSeconds = Time.realtimeSinceStartup - start;
+        }
+
+        /// <summary>La puerta más cercana al punto con el paso libre delante: en la V6 hay volúmenes pegados o solapados.</summary>
+        private DoorPlacement FindFreeDoor(Vector2 point, List<BuildingPart> walls, Func<double, double, float> ground)
+        {
+            for (float ring = 0f; ring <= 30f; ring += 2f)
+                for (float angle = 0f; angle < 360f; angle += ring < 1f ? 360f : 30f)
+                {
+                    DoorPlacement door = DoorPlanner.Place(_index, point.x + ring * Mathf.Cos(angle * Mathf.Deg2Rad),
+                        point.y + ring * Mathf.Sin(angle * Mathf.Deg2Rad), ground);
+                    if (door == null || walls.Contains(door.Part)) continue;
+                    bool free = true;
+                    for (float ahead = 0.2f; free && ahead <= 2.4f; ahead += 0.2f)
+                        for (float side = -0.8f; free && side <= 0.8f; side += 0.4f)
+                            free = !_index.Contains(door.X + door.NormalX * ahead - door.NormalZ * side,
+                                door.Z + door.NormalZ * ahead + door.NormalX * side);
+                    if (free) return door;
+                }
+            return null;
+        }
+
+        private GameObject AddModel(GameObject source, string name, Transform parent)
+        {
+            GameObject copy = Instantiate(source, parent, false);
+            copy.name = name;
+            copy.transform.localRotation = ModelTurn * copy.transform.localRotation;
+            foreach (Transform t in copy.GetComponentsInChildren<Transform>(true))
+            {
+                t.gameObject.hideFlags = HideFlags.DontSave;
+                t.gameObject.isStatic = true;
+                var filter = t.GetComponent<MeshFilter>();
+                if (withColliders && filter != null) t.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+            }
+            return copy;
+        }
+
+        private void AddBarrier(List<BuildingPart> walls, Transform parent)
+        {
+            if (walls.Count == 0) return;
+            WallBarrierMesh barrier = WallBarrier.Build(walls);
+            if (barrier.VertexCount == 0) return;
+            var vertices = new Vector3[barrier.VertexCount];
+            for (int v = 0; v < vertices.Length; v++)
+                vertices[v] = new Vector3(barrier.Vertices[v * 3], barrier.Vertices[v * 3 + 1], barrier.Vertices[v * 3 + 2]);
+            var mesh = new Mesh { name = "Muralla_Barrera", hideFlags = HideFlags.DontSave };
+            if (vertices.Length > 65000) mesh.indexFormat = IndexFormat.UInt32;
+            mesh.vertices = vertices;
+            mesh.SetTriangles(barrier.Triangles, 0);
+            mesh.RecalculateBounds();
+            _meshes.Add(mesh);
+            var go = new GameObject(mesh.name) { hideFlags = HideFlags.DontSave, isStatic = true };
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshCollider>().sharedMesh = mesh;
         }
 
         private void OnDisable()
@@ -208,6 +459,11 @@ namespace Qazrix.World
         public void Build()
         {
             Clear();
+            if (buildingModel != null)
+            {
+                BuildModel(Time.realtimeSinceStartup);
+                return;
+            }
             if (roofs == null || meta == null) throw new InvalidOperationException("CityBlocks sin datos de tejados asignados.");
             float start = Time.realtimeSinceStartup;
 
@@ -349,7 +605,18 @@ namespace Qazrix.World
                 Step = roofStep > 0f ? roofStep : float.PositiveInfinity
             };
             _parts = BuildingFootprints.Extract(_roofs, _meta.columns, _meta.rows, _meta.cellSize, _meta.localWestX, _meta.localNorthZ, options);
-            _index = new FootprintIndex(_parts);
+            _clearAreas = null;
+            List<BuildingPart> active = _parts; // los volúmenes que se levantan (la lista completa conserva su numeración)
+            if (clearAreaData != null && clearAreaData.Length > 0)
+            {
+                var clears = new List<SanJorgeArea>();
+                foreach (TextAsset asset in clearAreaData) if (asset != null) clears.Add(SanJorgeData.Parse(asset.text).ToArea());
+                active = _parts.FindAll(p => !clears.Exists(c => c.Contains(p.Centre.X, p.Centre.Z)));
+                active = CarveSolidModels(active, clears, options);
+            }
+            ExcludedPartCount = _parts.Count - active.Count;
+            _built = new HashSet<BuildingPart>(active);
+            _index = new FootprintIndex(active);
 
             float fallback = lowest - 20f;
             Func<double, double, float> ground = (x, z) => terrain != null
@@ -381,10 +648,11 @@ namespace Qazrix.World
             // Murallas (índices de edificio de city_parts.json): van aparte, con su propio collider, para que ni se escalen ni se salven.
             var wallList = new List<BuildingPart>();
             foreach (int id in wallParts)
-                if (id >= 0 && id < _parts.Count && !wallList.Contains(_parts[id])) wallList.Add(_parts[id]);
+                if (id >= 0 && id < _parts.Count && !wallList.Contains(_parts[id])
+                    && !InClearRects((float)_parts[id].Centre.X, (float)_parts[id].Centre.Z)) wallList.Add(_parts[id]); // lo despejado no se levanta
             WallPartCount = wallList.Count;
             var wallSet = new HashSet<BuildingPart>(wallList);
-            List<BuildingPart> mainParts = wallSet.Count == 0 ? _parts : _parts.FindAll(p => !wallSet.Contains(p));
+            List<BuildingPart> mainParts = wallSet.Count == 0 ? active : active.FindAll(p => !wallSet.Contains(p));
 
             _doors.Clear();
             foreach (Vector2 point in doorPoints)
@@ -442,13 +710,13 @@ namespace Qazrix.World
             var towerRules = new FacadeOpeningRules();
             var machicolationRules = new MachicolationRules();
             List<Machicolation> machicolations = withMachicolations
-                ? MachicolationPlanner.Place(_parts, _index, ground, towerRules, machicolationRules)
+                ? MachicolationPlanner.Place(active, _index, ground, towerRules, machicolationRules)
                 : new List<Machicolation>();
             MachicolationCount = machicolations.Count;
             _machicolations = machicolations;
 
             // Sin ventanas dibujadas sobre las paredes que ya llevan la foto (la foto tiene las suyas).
-            var partsWithoutPhoto = _parts.FindAll(part => !photoParts.ContainsKey(part));
+            var partsWithoutPhoto = active.FindAll(part => !photoParts.ContainsKey(part));
             if (openingMaterial != null && terrain != null)
             {
                 List<FacadeOpening> openings = FootprintOpenings.Place(partsWithoutPhoto, ground, towerRules, 3.0, machicolations, machicolationRules);
@@ -726,6 +994,9 @@ namespace Qazrix.World
             WindowCount = 0;
             ArrowSlitCount = 0;
             _parts = null;
+            _zoneCells = null;
+            _wallIds.Clear();
+            _built = null;
             _index = null;
             _machicolations = null;
             MachicolationCount = 0;
@@ -774,6 +1045,8 @@ namespace Qazrix.World
         public bool HasBuildingAt(float x, float z)
         {
             if (_roofs == null) return false;
+            if (InClearRects(x, z)) return true;
+            if (_zoneCells != null && _zoneCells.Contains((Mathf.FloorToInt(x), Mathf.FloorToInt(z)))) return true;
             if (_index != null) return _index.Contains(x, z);
             int column = Mathf.FloorToInt((x - _meta.localWestX) / _meta.cellSize);
             int row = Mathf.FloorToInt((_meta.localNorthZ - z) / _meta.cellSize);

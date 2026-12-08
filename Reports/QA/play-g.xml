@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10,3673936">
+  <test-suite type="TestSuite" id="1069" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.367394" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1062" name="Qazrix.Tests.PlayMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.PlayMode.dll" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.354264" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10244" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1063" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.349917" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1064" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.346277" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1065" name="PlayMode" fullname="Qazrix.Tests.PlayMode" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.342305" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1041" name="Z01SceneTests" fullname="Qazrix.Tests.PlayMode.Z01SceneTests" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:25Z" duration="10.335159" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1049" name="CityGuards_PatrolTheWholeOldTown_FarFromThePlaza_AndOnTheNavMesh" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.CityGuards_PatrolTheWholeOldTown_FarFromThePlaza_AndOnTheNavMesh" methodname="CityGuards_PatrolTheWholeOldTown_FarFromThePlaza_AndOnTheNavMesh" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="239199689" result="Passed" start-time="2026-11-23 17:46:14Z" end-time="2026-11-23 17:46:17Z" duration="2.431030" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (8,0, 94,9), a 22 m del punto de salida
+[Qazrix] Guardias de ronda por la ciudad: 8
+]]></output>
+              </test-case>
+              <test-case id="1060" name="Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" methodname="Guard_PatrolsBetweenTheBuildings_FollowingTheNavMesh" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1198061815" result="Passed" start-time="2026-11-23 17:46:17Z" end-time="2026-11-23 17:46:23Z" duration="5.969476" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (26,5, 86,9), a 21 m del punto de salida
+[Qazrix] Guardia_Ciudad_8: sale de (183.40, -15.23, 209.19) y acaba en (180.09, -14.90, 203.67) · estado Patrol · sigue camino True · malla a 2 m: True ((180.09, -14.85, 203.67)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_3: sale de (58.98, 1.78, 34.28) y acaba en (56.13, 1.63, 28.51) · estado Patrol · sigue camino True · malla a 2 m: True ((56.13, 1.63, 28.51)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_6: sale de (63.21, -8.78, 117.10) y acaba en (60.02, -9.41, 122.69) · estado Patrol · sigue camino True · malla a 2 m: True ((60.02, -9.37, 122.69)) · sospecha 0,00
+[Qazrix] Guardia_2: sale de (33.19, -4.56, 58.92) y acaba en (29.11, -6.52, 63.86) · estado Patrol · sigue camino True · malla a 2 m: True ((29.11, -6.49, 63.86)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_7: sale de (28.08, -18.75, 202.17) y acaba en (22.20, -18.96, 204.77) · estado Patrol · sigue camino True · malla a 2 m: True ((22.20, -18.93, 204.77)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_5: sale de (-77.12, -9.59, 140.04) y acaba en (-72.30, -9.88, 135.77) · estado Patrol · sigue camino True · malla a 2 m: True ((-72.30, -9.86, 135.77)) · sospecha 0,00
+[Qazrix] Guardia: sale de (29.24, -7.38, 93.07) y acaba en (22.80, -6.93, 93.06) · estado Patrol · sigue camino True · malla a 2 m: True ((22.80, -6.84, 93.06)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_1: sale de (-43.21, 13.92, -216.79) y acaba en (-47.02, 13.63, -221.98) · estado Patrol · sigue camino True · malla a 2 m: True ((-47.02, 13.65, -221.98)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_4: sale de (145.63, -1.79, 92.32) y acaba en (148.75, -3.68, 97.96) · estado Patrol · sigue camino True · malla a 2 m: True ((148.75, -3.63, 97.96)) · sospecha 0,00
+[Qazrix] Guardia_Ciudad_2: sale de (-44.87, 6.78, -39.16) y acaba en (-49.28, 6.36, -34.48) · estado Patrol · sigue camino True · malla a 2 m: True ((-49.28, 6.40, -34.48)) · sospecha 0,00
+]]></output>
+              </test-case>
+              <test-case id="1048" name="PlazaMayor_HasTwoGuards_BothOnTheNavMesh_AndFarFromEachOther" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.PlazaMayor_HasTwoGuards_BothOnTheNavMesh_AndFarFromEachOther" methodname="PlazaMayor_HasTwoGuards_BothOnTheNavMesh_AndFarFromEachOther" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1244526026" result="Passed" start-time="2026-11-23 17:46:23Z" end-time="2026-11-23 17:46:25Z" duration="1.912048" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (-0,5, 55,8), a 21 m del punto de salida
+Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

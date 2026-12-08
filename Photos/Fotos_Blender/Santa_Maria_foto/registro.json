@@ -1,0 +1,34 @@
+{
+  "blender": "5.2.2 LTS",
+  "intervencion": 30,
+  "resolucion": [
+    2400,
+    1800
+  ],
+  "vistas": {
+    "NO": {
+      "posicion": [
+        -2.48,
+        27.89,
+        2.47
+      ],
+      "suelo_z": 0.67,
+      "distancia_m": 28.0,
+      "altura_m": 1.8,
+      "focal_mm": 23.9,
+      "desplazamiento_y": 0.2888
+    },
+    "SO": {
+      "posicion": [
+        -6.41,
+        -36.04,
+        5.25
+      ],
+      "suelo_z": 3.45,
+      "distancia_m": 28.0,
+      "altura_m": 1.8,
+      "focal_mm": 24.7,
+      "desplazamiento_y": 0.2714
+    }
+  }
+}

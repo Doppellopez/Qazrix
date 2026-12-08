@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13,5175271">
+  <test-suite type="TestSuite" id="1057" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="42" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.517527" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1050" name="Qazrix.Tests.PlayMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.PlayMode.dll" runstate="Runnable" testcasecount="42" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.505402" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16592" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1051" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="42" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.501770" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1052" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="42" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.498669" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1053" name="PlayMode" fullname="Qazrix.Tests.PlayMode" runstate="Runnable" testcasecount="42" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.495704" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="CharacterModelTests" fullname="Qazrix.Tests.PlayMode.CharacterModelTests" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:55Z" duration="13.489648" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="Cape_IsFlexible_AndMovesWhenWalkingAndJumping" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Cape_IsFlexible_AndMovesWhenWalkingAndJumping" methodname="Cape_IsFlexible_AndMovesWhenWalkingAndJumping" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="210867691" result="Passed" start-time="2026-11-18 06:39:41Z" end-time="2026-11-18 06:39:47Z" duration="5.842194" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="Cape_NeverCrossesTheBody_WhenJumping_AndOpensWhenFalling" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Cape_NeverCrossesTheBody_WhenJumping_AndOpensWhenFalling" methodname="Cape_NeverCrossesTheBody_WhenJumping_AndOpensWhenFalling" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="832387824" result="Passed" start-time="2026-11-18 06:39:47Z" end-time="2026-11-18 06:39:49Z" duration="2.069245" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="Characters_HaveTenTimesThePolygonsOfUnityPrimitives" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Characters_HaveTenTimesThePolygonsOfUnityPrimitives" methodname="Characters_HaveTenTimesThePolygonsOfUnityPrimitives" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="1020856330" result="Passed" start-time="2026-11-18 06:39:49Z" end-time="2026-11-18 06:39:50Z" duration="0.834250" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] hidalgo: 25760 → 740672 triángulos (28,8×), 1 piezas sin cambiar
+[Qazrix] guardia: 12754 → 368576 triángulos (28,9×), 1 piezas sin cambiar
+]]></output>
+              </test-case>
+              <test-case id="1008" name="Guard_IsATexturedFigure_WithACurvedSabre" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Guard_IsATexturedFigure_WithACurvedSabre" methodname="Guard_IsATexturedFigure_WithACurvedSabre" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="1105659126" result="Passed" start-time="2026-11-18 06:39:50Z" end-time="2026-11-18 06:39:51Z" duration="0.756481" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="Player_HasFace_Collar_Buttons_AndCuffs" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Player_HasFace_Collar_Buttons_AndCuffs" methodname="Player_HasFace_Collar_Buttons_AndCuffs" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="888459206" result="Passed" start-time="2026-11-18 06:39:51Z" end-time="2026-11-18 06:39:52Z" duration="0.890993" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="Player_IsATexturedHidalgo_WithWideBreeches" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Player_IsATexturedHidalgo_WithWideBreeches" methodname="Player_IsATexturedHidalgo_WithWideBreeches" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="1412926028" result="Passed" start-time="2026-11-18 06:39:52Z" end-time="2026-11-18 06:39:53Z" duration="0.840291" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="Player_LegsSwing_WhenWalking" fullname="Qazrix.Tests.PlayMode.CharacterModelTests.Player_LegsSwing_WhenWalking" methodname="Player_LegsSwing_WhenWalking" classname="Qazrix.Tests.PlayMode.CharacterModelTests" runstate="Runnable" seed="1494125310" result="Passed" start-time="2026-11-18 06:39:53Z" end-time="2026-11-18 06:39:55Z" duration="2.238393" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

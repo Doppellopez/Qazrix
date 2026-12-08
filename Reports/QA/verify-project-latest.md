@@ -1,9 +1,9 @@
 # VerifyProject
 
-- Fecha: 2026-11-25 17:38
+- Fecha: 2026-12-04 17:31
 - Unity: 6000.3.6f1
 - Modo: headless
-- Errores: 0 · Avisos: 1
+- Errores: 1 · Avisos: 1
 
 | Comprobación | Resultado | Detalle |
 |---|---|---|
@@ -19,4 +19,4 @@
 | Escenas de build | Ok | Prototype incluida y activa. |
 | Contenido de escena | Ok | Jugador, cámara orbital, luz, entrada, guardia y malla de navegación presentes; ningún script perdido. |
 | Documentación | Ok | README, CLAUDE.md, spec, DecisionLog y registros de fuentes/licencias presentes. |
-| Registro de licencias | Ok | Ningún activo de arte o audio sin fila en ASSET_LICENSES.csv. |
+| Registro de licencias | Error | 7 archivo(s) sin fila de licencia: Assets/_Qazrix/Art/Environment/SanJorge/SanJorge.fbx, Assets/_Qazrix/Art/Environment/SanJorge/Textures/cal_color.png, Assets/_Qazrix/Art/Environment/SanJorge/Textures/granito_plaza_color.png, Assets/_Qazrix/Art/Environment/SanJorge/Textures/madera_color.png, Assets/_Qazrix/Art/Environment/SanJorge/Textures/mamposteria_color.png |

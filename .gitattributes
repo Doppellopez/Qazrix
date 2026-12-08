@@ -185,3 +185,5 @@ LightingData.asset     binary
 
 # Qazrix: datos binarios de zona que lee el juego (rejillas de tejados)
 Assets/_Qazrix/Data/**/*.bytes  lfs
+*.dwg                   lfs
+*.DWG                   lfs

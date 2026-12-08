@@ -1,0 +1,14 @@
+QAZRIX - Cáceres intramuros / malla base v2
+Fuente: SIG Ayuntamiento de Cáceres, cartografía vuelo 2012, capas Relieve y Trama Urbana 3D, DXF.
+CRS ETRS89 UTM 29N (EPSG:25829), origen local E=726100, N=4372630, Z=400 m.
+Terreno de 1100 x 1100 m; selección manual de edificios intramuros y entorno inmediato de Plaza Mayor. No reproduce edificios modernos fuera de la selección. No es una reconstrucción histórica de una fecha determinada; parte de la cartografía de 2012.
+
+ABRIR EN BLENDER: importar Caceres.obj con eje vertical Z, o ejecutar desde la carpeta descomprimida:
+  blender -b --python crear_blend.py
+El script crea QAZRIX_Caceres_v2.blend con colecciones Terreno, Edificios y Muralla, objetos individuales, coordenadas locales en metros y materiales básicos. Blender no está instalado en el entorno de reconstrucción; no se ha podido probar el script con Blender.
+
+Geometría: contornos cerrados Edificio privado/singular, menos patios; subdivisión mediante Medianería, ajuste geométrico de 5 mm. Cubiertas planas a cotas derivadas de la cartografía o estimadas cuando no hay información fiable. Muralla esquemática de trazados cartográficos, no una reconstrucción arquitectónica de torres o fortificaciones. Las medianerías pueden subdividir cubiertas en más de un objeto por edificio. No se incluyen aleros ni detalles de tejados. La cobertura indicada se refiere únicamente a los contornos cerrados seleccionados, no a todo el inventario histórico.
+
+Validación del OBJ: 1194 objetos de edificio y 135 de muralla; todos tienen dos caras por arista y orientación coherente; ninguna cara degenerada detectada. Superficie proyectada de cubiertas 59276.93 m2 frente a 59278.57 m2 de contorno seleccionado (~99.997%). El terreno es una superficie abierta, no un sólido. No se ha comprobado intersección entre todos los sólidos ni fidelidad arquitectónica individual.
+
+Reproducibilidad: instalar numpy scipy shapely>=2.1 ezdxf matplotlib; ejecutar python extract.py <carpeta_con_dxf>; python build.py; python verify.py. render.py requiere vtk. Los DXF originales no se incluyen en el ZIP.
