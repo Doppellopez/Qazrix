@@ -412,9 +412,29 @@ namespace Qazrix.World
                         for (float side = -0.8f; free && side <= 0.8f; side += 0.4f)
                             free = !_index.Contains(door.X + door.NormalX * ahead - door.NormalZ * side,
                                 door.Z + door.NormalZ * ahead + door.NormalX * side);
+                    // Tampoco puede asomar otro volumen por dentro del hueco (en la V6 algunos se solapan).
+                    for (float inside = 0.2f; free && inside <= 1f; inside += 0.2f)
+                        for (float side = -0.8f; free && side <= 0.8f; side += 0.4f)
+                            free = !OtherPartAt(door.Part, door.X - door.NormalX * inside - door.NormalZ * side,
+                                door.Z - door.NormalZ * inside + door.NormalX * side);
                     if (free) return door;
                 }
             return null;
+        }
+
+        private bool OtherPartAt(BuildingPart own, double x, double z)
+        {
+            foreach (BuildingPart part in Parts)
+            {
+                if (part == own) continue;
+                Vec2[] loop = part.Loops[0];
+                bool inside = false;
+                for (int i = 0, j = loop.Length - 1; i < loop.Length; j = i++)
+                    if (loop[i].Z > z != loop[j].Z > z && x < loop[i].X + (z - loop[i].Z) / (loop[j].Z - loop[i].Z) * (loop[j].X - loop[i].X))
+                        inside = !inside;
+                if (inside) return true;
+            }
+            return false;
         }
 
         private GameObject AddModel(GameObject source, string name, Transform parent)

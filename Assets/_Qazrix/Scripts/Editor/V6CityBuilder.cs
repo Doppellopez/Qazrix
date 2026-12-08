@@ -24,7 +24,7 @@ namespace Qazrix.EditorTools
 
         [Serializable] private sealed class MaterialData
         {
-            public string name, texture;
+            public string name, texture, normal;
             public float[] color;
             public float smooth;
         }
@@ -110,14 +110,36 @@ namespace Qazrix.EditorTools
             Material material = Flat("V6Z_" + data.name.Replace('.', '_'), color, data.smooth);
             if (!string.IsNullOrEmpty(data.texture))
             {
-                string path = $"{Folder}/Textures/{data.texture}";
-                AssetDatabase.ImportAsset(path);
-                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                Texture2D texture = ZoneTexture(data.texture, false);
                 foreach (string property in new[] { "_BaseMap", "_MainTex" })
                     if (material.HasProperty(property)) material.SetTexture(property, texture);
                 EditorUtility.SetDirty(material);
             }
+            if (material.HasProperty("_BumpMap"))
+            {
+                bool relief = !string.IsNullOrEmpty(data.normal);
+                material.SetTexture("_BumpMap", relief ? ZoneTexture(data.normal, true) : null);
+                if (relief) material.EnableKeyword("_NORMALMAP");
+                else material.DisableKeyword("_NORMALMAP");
+                EditorUtility.SetDirty(material);
+            }
             return material;
+        }
+
+        private static Texture2D ZoneTexture(string file, bool normal)
+        {
+            string path = $"{Folder}/Textures/{file}";
+            AssetDatabase.ImportAsset(path);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            TextureImporterType type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            if (importer.textureType != type || importer.maxTextureSize < 4096 || importer.anisoLevel < 8)
+            {
+                importer.textureType = type;
+                importer.maxTextureSize = 4096; // 12,8 m por textura: con 2k se vería borrosa de cerca
+                importer.anisoLevel = 8;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         private static GameObject Import(string file, params (string Name, Material Material)[] materials)
@@ -250,6 +272,22 @@ namespace Qazrix.EditorTools
                 Shot("santa_maria", santaMaria + new Vector3(-55f, 45f, -55f), santaMaria);
                 Shot("san_jorge", sanJorge + new Vector3(-30f, 35f, 55f), sanJorge);
                 Shot("plaza_mayor", plaza + new Vector3(-50f, 25f, 15f), plaza);
+                // Vistas generales de la parte antigua, desde cuatro lados y en planta.
+                var old_ = new Vector3(80f, city.GroundAt(80f, -40f), -40f);
+                Shot("antigua_sur", old_ + new Vector3(0f, 220f, -330f), old_);
+                Shot("antigua_norte", old_ + new Vector3(0f, 220f, 330f), old_);
+                Shot("antigua_este", old_ + new Vector3(330f, 220f, 0f), old_);
+                Shot("antigua_oeste", old_ + new Vector3(-330f, 220f, 0f), old_);
+                Shot("antigua_planta", old_ + new Vector3(0f, 520f, -1f), old_);
+                // Primeros planos de los edificios singulares (texturas y volúmenes de debajo).
+                string[] names = { "arco", "santa_maria_cerca", "carvajal", "golfines_abajo", "san_jorge_cerca", "sande", "golfines_arriba" };
+                for (int i = 0; i < Visits.Length; i++)
+                {
+                    var v = Visits[i];
+                    var target = new Vector3(v.X, city.GroundAt(v.X, v.Z) + 7f, v.Z);
+                    float angle = (v.Angle + 50f) * Mathf.Deg2Rad, r = v.Radius * 0.7f;
+                    Shot(names[i], target + new Vector3(Mathf.Cos(angle) * r, r * 0.55f, Mathf.Sin(angle) * r), target);
+                }
                 var player = UnityEngine.Object.FindFirstObjectByType<Qazrix.Prototype.PrototypePlayerController>();
                 Vector3 at = player.transform.position;
                 Shot("salida", at + new Vector3(-4f, 2.5f, -7f), at + new Vector3(10f, 2f, 8f));
