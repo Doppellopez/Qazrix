@@ -183,13 +183,16 @@ namespace Qazrix.EditorTools
             (-28f, -120f, 150f, 45f),  // Golfines de Arriba
         };
 
+        private const int SandeVisit = 5;
+
         /// <summary>
         /// -executeMethod Qazrix.EditorTools.V6CityBuilder.VideoBatch (sin -nographics): fotogramas a 25 por segundo en la
-        /// carpeta de la variable QAZRIX_FRAMES. En cada edificio gira 100° en 4,5 s y vuela 2 s hasta el siguiente.
+        /// carpeta de la variable QAZRIX_FRAMES. A cada edificio se acerca en 7 s, desde el rumbo en que mejor se ve, y vuela
+        /// 2 s hasta el siguiente.
         /// </summary>
         public static void VideoBatch()
         {
-            const int width = 1280, height = 720, orbit = 112, flight = 50;
+            const int width = 1280, height = 720, approach = 175, flight = 50;
             int code = 0;
             try
             {
@@ -199,13 +202,56 @@ namespace Qazrix.EditorTools
                 EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
                 var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
                 if (city.Parts == null) city.Build();
+                Physics.SyncTransforms();
+                Transform zones = GameObject.Find(ZonesName).transform;
 
-                (Vector3 Eye, Vector3 Target) View(int i, float u)
+                Vector3 Target(int i) => new Vector3(Visits[i].X, city.GroundAt(Visits[i].X, Visits[i].Z) + 8f, Visits[i].Z);
+
+                // u = 0: lejos y alto; u = 1: cerca. Gira 40° mientras se acerca.
+                Vector3 Eye(int i, float heading, float u)
                 {
-                    var v = Visits[i];
-                    float angle = (v.Angle + 100f * u) * Mathf.Deg2Rad;
-                    var target = new Vector3(v.X, city.GroundAt(v.X, v.Z) + 9f, v.Z);
-                    return (target + new Vector3(Mathf.Cos(angle) * v.Radius, v.Radius * 0.62f, Mathf.Sin(angle) * v.Radius), target);
+                    float t = Mathf.SmoothStep(0f, 1f, u);
+                    float angle = (heading - 40f * (1f - t)) * Mathf.Deg2Rad;
+                    float radius = Visits[i].Radius * Mathf.Lerp(2.4f, 0.8f, t);
+                    float rise = radius * Mathf.Lerp(0.62f, 0.48f, t) * (i == SandeVisit ? 1.6f : 1f); // entre casas altas
+                    return Target(i) + new Vector3(Mathf.Cos(angle) * radius, rise, Mathf.Sin(angle) * radius);
+                }
+
+                // Parte del edificio que se ve desde el recorrido: rayos a una rejilla de puntos que no tapen otros volúmenes.
+                float Visibility(int i, float heading)
+                {
+                    float seen = 0f, total = 0f;
+                    foreach (float u in new[] { 0.35f, 0.65f, 0.85f, 1f })
+                    {
+                        Vector3 eye = Eye(i, heading, u), target = Target(i);
+                        Vector3 side = Vector3.Cross(Vector3.up, target - eye).normalized;
+                        for (int x = -2; x <= 2; x++)
+                            for (int y = -1; y <= 2; y++)
+                            {
+                                Vector3 to = target + side * (x * 5f) + Vector3.up * (y * 4f) - eye;
+                                float weight = u > 0.8f ? 2f : 1f;
+                                total += weight;
+                                if (!Physics.Raycast(eye, to.normalized, out RaycastHit hit, to.magnitude, ~0, QueryTriggerInteraction.Ignore)
+                                    || hit.transform.IsChildOf(zones))
+                                    seen += weight;
+                            }
+                    }
+                    return seen / total;
+                }
+
+                var headings = new float[Visits.Length];
+                for (int i = 0; i < Visits.Length; i++)
+                {
+                    float best = -1f;
+                    for (int d = 0; d < 360; d += 10)
+                    {
+                        // La Torre de Sande, siempre por la fachada de la hiedra y las ventanas.
+                        if (i == SandeVisit && Mathf.Abs(Mathf.DeltaAngle(d, 250f)) > 30f) continue;
+                        // A igualdad de visión, el rumbo más parecido al previsto.
+                        float score = Visibility(i, d) - 0.0003f * Mathf.Abs(Mathf.DeltaAngle(d, Visits[i].Angle));
+                        if (score > best) { best = score; headings[i] = d; }
+                    }
+                    Debug.Log($"[Qazrix] Vídeo: edificio {i} desde {headings[i]:0}° (visible {best:0.00})");
                 }
 
                 var cam = new GameObject("VideoCam") { hideFlags = HideFlags.HideAndDontSave }.AddComponent<Camera>();
@@ -227,19 +273,15 @@ namespace Qazrix.EditorTools
 
                 for (int i = 0; i < Visits.Length; i++)
                 {
-                    for (int f = 0; f < orbit; f++)
-                    {
-                        var view = View(i, f / (orbit - 1f));
-                        Shoot(view.Eye, view.Target);
-                    }
+                    for (int f = 0; f < approach; f++)
+                        Shoot(Eye(i, headings[i], Mathf.Min(1f, f / (approach - 26f))), Target(i)); // acaba parado 1 s
                     if (i == Visits.Length - 1) break;
-                    var from = View(i, 1f);
-                    var to = View(i + 1, 0f);
+                    Vector3 from = Eye(i, headings[i], 1f), to = Eye(i + 1, headings[i + 1], 0f);
                     for (int f = 1; f <= flight; f++)
                     {
                         float u = Mathf.SmoothStep(0f, 1f, f / (flight + 1f));
                         Vector3 lift = Vector3.up * (Mathf.Sin(u * Mathf.PI) * 25f);
-                        Shoot(Vector3.Lerp(from.Eye, to.Eye, u) + lift, Vector3.Lerp(from.Target, to.Target, u));
+                        Shoot(Vector3.Lerp(from, to, u) + lift, Vector3.Lerp(Target(i), Target(i + 1), u));
                     }
                 }
                 RenderTexture.active = null;
@@ -287,6 +329,13 @@ namespace Qazrix.EditorTools
                     var target = new Vector3(v.X, city.GroundAt(v.X, v.Z) + 7f, v.Z);
                     float angle = (v.Angle + 50f) * Mathf.Deg2Rad, r = v.Radius * 0.7f;
                     Shot(names[i], target + new Vector3(Mathf.Cos(angle) * r, r * 0.55f, Mathf.Sin(angle) * r), target);
+                }
+                // Santa María y San Jorge desde los cuatro costados (norte = +z, este = +x).
+                foreach (var (building, x, z, back, up) in new[] { ("santa_maria", 121f, 9f, 58f, 52f), ("san_jorge", 102f, -87f, 82f, 74f) })
+                {
+                    var target = new Vector3(x, city.GroundAt(x, z) + 9f, z);
+                    foreach (var (side, dir) in new[] { ("norte", Vector3.forward), ("este", Vector3.right), ("sur", Vector3.back), ("oeste", Vector3.left) })
+                        Shot($"{building}_lado_{side}", target + dir * back + Vector3.up * up, target);
                 }
                 var player = UnityEngine.Object.FindFirstObjectByType<Qazrix.Prototype.PrototypePlayerController>();
                 Vector3 at = player.transform.position;
