@@ -81,16 +81,15 @@ namespace Qazrix.EditorTools
             Scene scene = EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
             GameObject[] roots = scene.GetRootGameObjects();
             CityBlocks city = roots.FirstOrDefault(r => r.name == Z01GeoBuilder.CityName)?.GetComponent<CityBlocks>();
-            Terrain terrain = roots.Select(r => r.GetComponentInChildren<Terrain>()).FirstOrDefault(t => t != null);
             PrototypePlayerController player = roots.Select(r => r.GetComponentInChildren<PrototypePlayerController>())
                 .FirstOrDefault(p => p != null);
-            if (city == null || terrain == null || player == null)
+            if (city == null || player == null)
                 throw new InvalidOperationException("Z01 no tiene ciudad, terreno o jugador: créala con Qazrix → Mapa.");
             if (city.Parts == null) city.Build();
 
             foreach (GameObject old in roots.Where(r => r.name == RootName)) UnityEngine.Object.DestroyImmediate(old);
             Vector3 start = player.transform.position;
-            List<GargoyleSpot> spots = Place(city, terrain, new Vector2(start.x, start.z));
+            List<GargoyleSpot> spots = Place(city, new Vector2(start.x, start.z));
 
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene))
@@ -99,19 +98,22 @@ namespace Qazrix.EditorTools
         }
 
         /// <summary>Instancia los prefabs en la escena abierta, bajo el objeto «Gargolas».</summary>
-        public static List<GargoyleSpot> Place(CityBlocks city, Terrain terrain, Vector2 spawn)
+        public static List<GargoyleSpot> Place(CityBlocks city, Vector2 spawn)
         {
             var parts = city.Parts.ToList();
-            float Ground(double x, double z) =>
-                terrain.SampleHeight(new Vector3((float)x, 0f, (float)z)) + terrain.transform.position.y;
+            float Ground(double x, double z) => city.GroundAt((float)x, (float)z);
 
             var index = new FootprintIndex(parts);
-            // El volumen del LiDAR que contiene la nave (en el juego va unido a sus vecinos).
             int nave = parts.IndexOf(index.At(Concatedral.x, Concatedral.y));
-            if (nave < 0) throw new InvalidOperationException("No hay edificio en el punto de la Concatedral.");
             List<GargoyleGroup> groups = Groups(spawn, nave);
-            List<GargoyleSpot> spots = GargoylePlanner.Place(parts, index, Ground, groups,
-                new HashSet<int>(Z01GeoBuilder.CityWallParts), city.Machicolations);
+            // La Concatedral tiene su propio modelo con sus gárgolas: no se cuelgan las 8 de aquí.
+            if (AssetDatabase.LoadAssetAtPath<TextAsset>(SantaMariaBuilder.DataPath) != null)
+                groups.RemoveAll(g => g.Name == "Concatedral");
+            // Ni en la muralla ni en volúmenes retirados o recortados para un modelo propio: su pared ya no está ahí.
+            var excluded = new HashSet<int>(city.WallPartIds);
+            for (int n = 0; n < parts.Count; n++)
+                if (!city.BuiltParts.Contains(parts[n])) excluded.Add(n);
+            List<GargoyleSpot> spots = GargoylePlanner.Place(parts, index, Ground, groups, excluded, city.Machicolations);
 
             Dictionary<int, GargoyleBuilder.Entry> catalog = GargoyleBuilder.ReadCatalog().ToDictionary(e => e.Id);
             Transform root = new GameObject(RootName).transform;

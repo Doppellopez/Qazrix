@@ -32,7 +32,7 @@ namespace Qazrix.EditorTools
             public float Score;
         }
 
-        public static string Place(Transform parent, CityBlocks city, Terrain terrain, Vector2 prefer,
+        public static string Place(Transform parent, CityBlocks city, Vector2 prefer,
             Material poleMaterial, Material hayMaterial)
         {
             Physics.SyncTransforms();
@@ -42,21 +42,24 @@ namespace Qazrix.EditorTools
             float roofY = top.y;
 
             var candidates = new List<Candidate>();
-            for (int i = 0; i < 16; i++)
+            // La torre tiene almenas: además de la dirección se prueba a correr la salida de lado hasta dar con un vano.
+            for (int i = 0; i < 64 * 17; i++)
             {
-                float angle = Mathf.PI * 2f * i / 16f;
+                float angle = Mathf.PI * 2f * (i % 64) / 64f;
                 var d = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                Vector3 from = top + new Vector3(-d.z, 0f, d.x) * ((i / 64 - 8) * 0.25f);
+                if (!IsRoofAt(city, from, roofY)) continue;
 
                 float walked = 0f;
-                while (walked + StepSize <= MaxWalk && IsRoofAt(city, top + d * (walked + StepSize), roofY)) walked += StepSize;
+                while (walked + StepSize <= MaxWalk && IsRoofAt(city, from + d * (walked + StepSize), roofY)) walked += StepSize;
                 if (walked < 3f || walked >= MaxWalk) continue; // sin sitio para correr, o sin borde a la vista
-                Vector3 edge = top + d * walked;
+                Vector3 edge = from + d * walked;
 
                 for (float reach = 9f; reach <= 13f; reach += 1f)
                 {
                     Vector3 hayXZ = edge + d * reach;
                     if (!city.IsClear(hayXZ.x, hayXZ.z, 2.5f)) continue;
-                    float ground = terrain.SampleHeight(hayXZ) + terrain.transform.position.y;
+                    float ground = city.GroundAt(hayXZ.x, hayXZ.z);
                     var hay = new Vector3(hayXZ.x, ground, hayXZ.z);
 
                     Vector3 launch = new Vector3(edge.x, roofY, edge.z) - d * 0.8f;
@@ -87,14 +90,7 @@ namespace Qazrix.EditorTools
             var root = new GameObject(RootName).transform;
             root.SetParent(parent, false);
 
-            // Mástil visible desde la plaza; sin collider para no estorbar.
-            GameObject mast = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            mast.name = "Mastil";
-            UnityEngine.Object.DestroyImmediate(mast.GetComponent<Collider>());
-            mast.transform.SetParent(root, false);
-            mast.transform.position = new Vector3(top.x, roofY + 3f, top.z);
-            mast.transform.localScale = new Vector3(0.25f, 3f, 0.25f);
-            mast.GetComponent<MeshRenderer>().sharedMaterial = pole;
+            // Sin mástil: las barras naranjas se quitaron a petición de Jorge (2026-12-08).
 
             // Sincronización: zona sobre la azotea con el punto de reaparición a ras de suelo.
             var viewpoint = new GameObject("Sincronizacion");
@@ -144,7 +140,7 @@ namespace Qazrix.EditorTools
                 {
                     var from = new Vector3(center.x + dx, 300f, center.y + dz);
                     if (!Physics.Raycast(from, Vector3.down, out RaycastHit hit, 600f, ~0, QueryTriggerInteraction.Ignore)) continue;
-                    if (hit.collider.GetComponentInParent<CityBlocks>() != city || hit.normal.y < 0.9f) continue;
+                    if (!IsBuilding(hit.collider, city) || hit.normal.y < 0.9f) continue;
                     if (!found || hit.point.y > best.y) { best = hit.point; found = true; }
                 }
             }
@@ -152,11 +148,15 @@ namespace Qazrix.EditorTools
             return best;
         }
 
+        /// <summary>La torre puede ser de la ciudad o de una zona detallada.</summary>
+        private static bool IsBuilding(Collider collider, CityBlocks city) =>
+            collider.GetComponentInParent<CityBlocks>() == city || collider.transform.root.name == V6CityBuilder.ZonesName;
+
         private static bool IsRoofAt(CityBlocks city, Vector3 position, float roofY)
         {
             var from = new Vector3(position.x, roofY + 5f, position.z);
             return Physics.Raycast(from, Vector3.down, out RaycastHit hit, 40f, ~0, QueryTriggerInteraction.Ignore)
-                   && hit.collider.GetComponentInParent<CityBlocks>() == city
+                   && IsBuilding(hit.collider, city)
                    && Mathf.Abs(hit.point.y - roofY) <= RoofTolerance;
         }
 
@@ -165,7 +165,7 @@ namespace Qazrix.EditorTools
             float duration = LeapRules.FlightTime(launch.y - landing.y, limits);
             var start = new Float3(launch.x, launch.y, launch.z);
             var end = new Float3(landing.x, landing.y, landing.z);
-            const int samples = 16;
+            const int samples = 96; // fino: las almenas son estrechas y con pocas muestras se cuelan entre dos
             for (int i = 1; i <= samples; i++)
             {
                 Float3 p = LeapRules.Position(start, end, duration, duration * i / samples, limits);

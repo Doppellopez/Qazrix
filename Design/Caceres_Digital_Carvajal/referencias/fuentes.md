@@ -1,0 +1,37 @@
+
+# Fotos de referencia (Wikimedia Commons)
+
+- `c01.jpg`: Cáceres - Palacio y Torre de Carvajal 01.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_01.jpg
+- `c02.jpg`: Cáceres - Palacio y Torre de Carvajal 02.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_02.jpg
+- `c03.jpg`: Cáceres - Palacio y Torre de Carvajal 03.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_03.jpg
+- `c04.jpg`: Cáceres - Palacio y Torre de Carvajal 04.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_04.jpg
+- `c05.jpg`: Cáceres - Palacio y Torre de Carvajal 05.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_05.jpg
+- `c06.jpg`: Cáceres - Palacio y Torre de Carvajal 06.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_06.jpg
+- `c07.jpg`: Cáceres - Palacio y Torre de Carvajal 07.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_07.jpg
+- `c08.jpg`: Cáceres - Palacio y Torre de Carvajal 08.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_08.jpg
+- `c09.jpg`: Cáceres - Palacio y Torre de Carvajal 09.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_09.jpg
+- `c10.jpg`: Cáceres - Palacio y Torre de Carvajal 10.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_10.jpg
+- `c11.jpg`: Cáceres - Palacio y Torre de Carvajal 11.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_11.jpg
+- `c12.jpg`: Cáceres - Palacio y Torre de Carvajal 12.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_12.jpg
+- `c13.jpg`: Cáceres - Palacio y Torre de Carvajal 13.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_13.jpg
+- `c14.jpg`: Cáceres - Palacio y Torre de Carvajal 14.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_14.jpg
+- `c15.jpg`: Cáceres - Palacio y Torre de Carvajal 15.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_15.jpg
+- `c16.jpg`: Cáceres - Palacio y Torre de Carvajal 16.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Palacio_y_Torre_de_Carvajal_16.jpg
+- `c17.jpg`: Cáceres - Patio del Palacio de Carvajal 1.jpg · Zarateman · CC0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres_-_Patio_del_Palacio_de_Carvajal_1.jpg
+- `c18.jpg`: Patio del Palacio de Carvajal (Cáceres).jpg · José Luis Filpo Cabana · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Patio_del_Palacio_de_Carvajal_(C%C3%A1ceres).jpg
+- `c19.jpg`: Casa de Carvajal (Cáceres). Patio.jpg · José Luis Filpo Cabana · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Casa_de_Carvajal_(C%C3%A1ceres)._Patio.jpg
+- `c20.jpg`: Caceres - Casa y Torre de Carvajal 1.jpg · Zarateman · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Caceres_-_Casa_y_Torre_de_Carvajal_1.jpg
+- `c21.jpg`: Caceres - Casa y Torre de Carvajal 2.jpg · Zarateman · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Caceres_-_Casa_y_Torre_de_Carvajal_2.jpg
+- `c22.jpg`: Palacio de Carvajal.jpg · Elemaki · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Palacio_de_Carvajal.jpg
+- `c23.jpg`: Cáceres, Palacio de Carvajal.JPG · Jesusccastillo · CC BY-SA 3.0 es · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres,_Palacio_de_Carvajal.JPG
+- `c24.jpg`: Palacio de Carvajal, portada.JPG · Jesusccastillo · CC BY-SA 3.0 es · https://commons.wikimedia.org/wiki/File:Palacio_de_Carvajal,_portada.JPG
+- `c25.jpg`: Torre de Carvajal, Cáceres.JPG · Jesusccastillo · CC BY-SA 3.0 es · https://commons.wikimedia.org/wiki/File:Torre_de_Carvajal,_C%C3%A1ceres.JPG
+- `c26.jpg`: Torre del palacio de Carvajal. .jpg · Angeleiden · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Torre_del_palacio_de_Carvajal._.jpg
+- `c27.jpg`: J29 200 Palacio de Carvajal.jpg · Falk2 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:J29_200_Palacio_de_Carvajal.jpg
+- `c28.jpg`: Jardín del Palacio Carvajal.jpg · Cuxipandi · CC BY-SA 3.0 es · https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_del_Palacio_Carvajal.jpg
+- `c29.jpg`: Blasón en alfiz de Carvajal..jpg · Angeleiden · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Blas%C3%B3n_en_alfiz_de_Carvajal..jpg
+- `c30.jpg`: Cáceres-conjunto-monumental-2009.jpg · Luistxo · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres-conjunto-monumental-2009.jpg
+- `c31.jpg`: Cáceres-conjunto-monumental-2028.jpg · Luistxo · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres-conjunto-monumental-2028.jpg
+- `c32.jpg`: Cáceres-conjunto-monumental-2056.jpg · Luistxo · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres-conjunto-monumental-2056.jpg
+- `c33.jpg`: Cáceres, Cáceres, Spain - panoramio (11).jpg · Ben Bender · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres,_C%C3%A1ceres,_Spain_-_panoramio_(11).jpg
+- `c34.jpg`: Cáceres, Cáceres, Spain - panoramio (12).jpg · Ben Bender · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:C%C3%A1ceres,_C%C3%A1ceres,_Spain_-_panoramio_(12).jpg

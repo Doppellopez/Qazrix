@@ -23,6 +23,7 @@
 - No instalar software, paquetes de pago ni dependencias externas sin permiso explícito.
 - Decisiones estructurales o de alcance → una línea en `Design/DecisionLog.md`.
 - Decisión irreversible (diseño, licencia, coste, recurso externo): explica alternativas y para **esa** decisión; sigue con lo demás.
+- Subida a GitHub (repo público): cada 20 minutos, hacer commit y push solo de los archivos con licencia comprobada, sin tocar las exclusiones (textura con marca de Adobe Stock, `Assets/Resources/Santa María.*`, `RedPol_2009_WEB`, `Design/Caceres_Digital_Santa_Maria` y todo lo que no tenga fila en `Research/ASSET_LICENSES.csv`), y anotar en el informe lo que se ha subido.
 
 ## Verificación
 - Con Unity disponible: ejecuta `VerifyProject.RunBatch` y los tests EditMode (comandos en README) y adjunta el resumen.

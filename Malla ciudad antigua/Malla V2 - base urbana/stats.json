@@ -1,0 +1,17 @@
+{
+  "survey": 802,
+  "outline": 335,
+  "estimated": 57,
+  "wall": 135,
+  "outlines": 103,
+  "cells": 1194,
+  "buildings": 1194,
+  "terrain_triangles": 113660,
+  "footprint_area_m2": 59278.57,
+  "footprint_coverage": 0.9999813897727949,
+  "origin": [
+    726100,
+    4372630,
+    400
+  ]
+}

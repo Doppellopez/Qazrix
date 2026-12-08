@@ -58,14 +58,18 @@ namespace Qazrix.Tests.PlayMode
         /// </summary>
         private bool FindTallFacade(Vector3 from, out RaycastHit wall)
         {
-            for (float dx = -20f; dx <= 20f; dx += 2f)
-            {
-                var origin = new Vector3(from.x + dx, from.y + 1.3f, from.z);
-                if (!Physics.Raycast(origin, Vector3.forward, out wall, 150f)) continue;
-                if (wall.collider.GetComponentInParent<CityBlocks>() != _city || wall.normal.z >= -0.9f) continue;
-                Vector3 above = wall.point + Vector3.forward * 0.5f + Vector3.up * 80f;
-                if (Physics.Raycast(above, Vector3.down, out RaycastHit roof, 160f) && roof.point.y > from.y + 9f) return true;
-            }
+            // En la malla V6 las calles no van en ejes: se busca cerca de la plaza una calle con sitio delante del muro.
+            for (float ring = 0f; ring <= 150f; ring += 3f)
+                for (float angle = 0f; angle < 360f; angle += ring < 1f ? 360f : 6f)
+                {
+                    float x = from.x + ring * Mathf.Cos(angle * Mathf.Deg2Rad), z = from.z + ring * Mathf.Sin(angle * Mathf.Deg2Rad);
+                    if (!_city.IsClear(x, z, 1f)) continue;
+                    float y = _city.GroundAt(x, z);
+                    if (!Physics.Raycast(new Vector3(x, y + 1.3f, z), Vector3.forward, out wall, 6f)) continue;
+                    if (wall.distance < 2f || wall.collider.GetComponentInParent<CityBlocks>() != _city || wall.normal.z >= -0.85f) continue;
+                    Vector3 above = wall.point + Vector3.forward * 0.5f + Vector3.up * 80f;
+                    if (Physics.Raycast(above, Vector3.down, out RaycastHit roof, 160f) && roof.point.y > y + 8f && roof.point.y < y + 20f) return true;
+                }
             wall = default;
             return false;
         }
@@ -527,7 +531,8 @@ namespace Qazrix.Tests.PlayMode
             Assert.IsTrue(door.Opened);
             yield return new WaitForSeconds(Qazrix.Gameplay.DoorPortal.OpenSeconds + 0.3f);
             Assert.AreEqual(Qazrix.Gameplay.DoorPortal.OpenDegrees, door.Angle, 0.5f, "la hoja ha girado del todo");
-            Assert.IsFalse(Blocked(1.2f), "abierta, se puede pasar por el hueco");
+            bool stillBlocked = Physics.Raycast(threshold + normal * 2f + Vector3.up * 1.2f, -normal, out RaycastHit obstacle, 2.6f, ~0, QueryTriggerInteraction.Ignore);
+            Assert.IsFalse(stillBlocked, "abierta, se puede pasar por el hueco" + (stillBlocked ? $": tapa {obstacle.collider.name} a {obstacle.distance:0.00} m, normal {obstacle.normal}, parte en ({placement.Part.Centre.X:0.0}, {placement.Part.Centre.Z:0.0}), puerta ({placement.X:0.0}, {placement.GroundY:0.0}, {placement.Z:0.0})" : ""));
             Assert.IsTrue(Blocked((float)placement.Height + 0.6f), "el dintel sigue ahí");
             Assert.IsFalse(door.CanInteract, "una vez abierta ya no hay nada que pulsar");
         }
@@ -546,8 +551,8 @@ namespace Qazrix.Tests.PlayMode
             Vector2 alcazar = Qazrix.Gameplay.MapPoints.OldAlcazar;
             Assert.AreEqual(3, tunnel.Route.Count, "alcázar, bajo la muralla y huerta");
             Assert.Less(Vector2.Distance(tunnel.Route[0], alcazar), 12f, "empieza tras la puerta del alcázar");
-            BuildingPart wall = _city.Parts[Z01GeoBuilder_PassageWall];
-            Assert.Less(Vector2.Distance(tunnel.Route[1], new Vector2((float)wall.Centre.X, (float)wall.Centre.Z)), 0.01f, "pasa por debajo de la muralla");
+            Assert.IsTrue(_city.WallPartIds.Any(id => Vector2.Distance(tunnel.Route[1],
+                new Vector2((float)_city.Parts[id].Centre.X, (float)_city.Parts[id].Centre.Z)) < 0.01f), "pasa por debajo de la muralla");
             Assert.Less(Vector2.Distance(tunnel.Route[2], orchard), 0.01f, "acaba en la huerta");
             Assert.Greater(tunnel.Length, 500f, "es un pasadizo largo de verdad");
 
@@ -639,8 +644,6 @@ namespace Qazrix.Tests.PlayMode
             yield return null;
             yield return null;
         }
-
-        private const int Z01GeoBuilder_PassageWall = 170;
 
         [UnityTest]
         public IEnumerator TouchingTheCaptain_HeGivesHimTheKey_AndHeTakesItAndPocketsIt()
@@ -1305,7 +1308,7 @@ namespace Qazrix.Tests.PlayMode
                     nextSample += 0.15f;
                 }
                 peak = Mathf.Max(peak, p.y);
-                farthest = Mathf.Max(farthest, hang.z - p.z);
+                farthest = Mathf.Max(farthest, Vector3.Dot(p - hang, new Vector3(wall.normal.x, 0f, wall.normal.z).normalized));
                 grabbedAgain |= _player.IsClimbing;
                 yield return null;
             }

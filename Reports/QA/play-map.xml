@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-23 17:07:02Z" end-time="2026-11-23 17:07:12Z" duration="9,7884847">
+  <test-suite type="TestSuite" id="1068" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-11-23 17:07:02Z" end-time="2026-11-23 17:07:12Z" duration="9.788485" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1061" name="Qazrix.Tests.PlayMode.dll" fullname="C:/Users/Propietario/Qazrix/Library/ScriptAssemblies/Qazrix.Tests.PlayMode.dll" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-11-23 17:07:02Z" end-time="2026-11-23 17:07:12Z" duration="9.775809" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24036" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1062" name="Qazrix" fullname="Qazrix" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-11-23 17:07:03Z" end-time="2026-11-23 17:07:12Z" duration="9.771614" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1063" name="Tests" fullname="Qazrix.Tests" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-11-23 17:07:03Z" end-time="2026-11-23 17:07:12Z" duration="9.767684" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1064" name="PlayMode" fullname="Qazrix.Tests.PlayMode" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-11-23 17:07:03Z" end-time="2026-11-23 17:07:12Z" duration="9.763706" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1041" name="Z01SceneTests" fullname="Qazrix.Tests.PlayMode.Z01SceneTests" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-23 17:07:03Z" end-time="2026-11-23 17:07:12Z" duration="9.758158" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1047" name="Map_OpensWithM_BlocksMovement_AndClosesAgain" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.Map_OpensWithM_BlocksMovement_AndClosesAgain" methodname="Map_OpensWithM_BlocksMovement_AndClosesAgain" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="1076806029" result="Passed" start-time="2026-11-23 17:07:03Z" end-time="2026-11-23 17:07:05Z" duration="2.691292" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (9,2, 55,0), a 18 m del punto de salida
+[Qazrix] Mapa: 973 celdas exploradas, 1 guardias vistos, 1 cartas vistas
+]]></output>
+              </test-case>
+              <test-case id="1046" name="SelectingTheLetterInTheInventory_OpensTheMapWithARedCross" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.SelectingTheLetterInTheInventory_OpensTheMapWithARedCross" methodname="SelectingTheLetterInTheInventory_OpensTheMapWithARedCross" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="547129420" result="Passed" start-time="2026-11-23 17:07:05Z" end-time="2026-11-23 17:07:09Z" duration="3.665763" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (-2,1, 55,5), a 22 m del punto de salida
+[Qazrix] Objetivo del mapa en (164,6, 17,1), a 163 m de la salida
+[Qazrix] X roja a 163 m del jugador, en (164,6, 17,1)
+]]></output>
+              </test-case>
+              <test-case id="1045" name="TheMap_MarksAnObjectiveFarFromThePlaza_OnlyAfterPickingUpTheLetter" fullname="Qazrix.Tests.PlayMode.Z01SceneTests.TheMap_MarksAnObjectiveFarFromThePlaza_OnlyAfterPickingUpTheLetter" methodname="TheMap_MarksAnObjectiveFarFromThePlaza_OnlyAfterPickingUpTheLetter" classname="Qazrix.Tests.PlayMode.Z01SceneTests" runstate="Runnable" seed="2038754389" result="Passed" start-time="2026-11-23 17:07:09Z" end-time="2026-11-23 17:07:12Z" duration="3.382826" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Qazrix] Carta al azar en (-10,9, 69,2), a 22 m del punto de salida
+[Qazrix] Objetivo del mapa en (174,3, 135,2), a 175 m de la salida
+Saving results to: C:/Users/Propietario/AppData/LocalLow/DefaultCompany/Qazrix\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,265 @@
+using System;
+using System.IO;
+using System.Linq;
+using Qazrix.Gameplay;
+using Qazrix.Simulation.World;
+using Qazrix.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Qazrix.EditorTools
+{
+    /// <summary>
+    /// Monta en Z01 la malla V6 de «Malla ciudad antigua» (terreno, río, edificios y muralla) y las siete zonas detalladas
+    /// del piloto, exportadas por <c>Tools/Art/malla_v6/export_v6.py</c>.
+    /// </summary>
+    public static class V6CityBuilder
+    {
+        public const string Folder = "Assets/_Qazrix/Art/Environment/V6";
+        public const string FootprintsPath = "Assets/_Qazrix/Data/Zones/Z01/z01_v6_huellas.json";
+        public const string TerrainName = "V6_Terreno";
+        public const string WaterName = "V6_Agua";
+        public const string ZonesName = "V6_Zonas";
+
+        [Serializable] private sealed class MaterialData
+        {
+            public string name, texture;
+            public float[] color;
+            public float smooth;
+        }
+        [Serializable] private sealed class Materials { public MaterialData[] materials; }
+
+        public static CityBlocks Create()
+        {
+            // Terreno y río con los colores del propio script de la V6; edificios blancos como en el piloto.
+            Material ground = Flat("V6_terreno", new Color(0.62f, 0.63f, 0.55f), 0.02f);
+            Material water = Flat("V6_agua", new Color(0.19f, 0.39f, 0.39f), 0.85f);
+            Material building = Flat("V6_edificio", new Color(0.84f, 0.83f, 0.81f), 0.05f);
+            Material wall = Flat("V6_muralla", new Color(0.74f, 0.70f, 0.62f), 0.05f);
+
+            GameObject terrainModel = Import("V6_Terreno.fbx", ("V6_terreno", ground));
+            GameObject terrain = Place(terrainModel, TerrainName);
+            MeshFilter groundFilter = terrain.GetComponentInChildren<MeshFilter>();
+            var groundCollider = groundFilter.gameObject.AddComponent<MeshCollider>();
+            groundCollider.sharedMesh = groundFilter.sharedMesh;
+            Place(Import("V6_Agua.fbx", ("V6_agua", water)), WaterName); // sin colisionador
+
+            Materials list = JsonUtility.FromJson<Materials>(File.ReadAllText($"{Folder}/v6_materiales.json"));
+            (string, Material)[] zoneMaterials = list.materials.Select(m => (m.name, ZoneMaterial(m))).ToArray();
+            GameObject zones = Place(Import("V6_Zonas.fbx", zoneMaterials), ZonesName);
+            int colliders = 0;
+            foreach (MeshFilter filter in zones.GetComponentsInChildren<MeshFilter>())
+            {
+                string name = filter.gameObject.name;
+                if (name.Contains("hiedra") || name.Contains("vidrio") || name.Contains("hoja")) continue;
+                filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+                colliders++;
+            }
+            Physics.SyncTransforms();
+
+            GameObject buildings = Import("V6_Edificios.fbx", ("V6_edificio", building));
+            GameObject walls = Import("V6_Muralla.fbx", ("V6_muralla", wall));
+            var city = new GameObject(Z01GeoBuilder.CityName).AddComponent<CityBlocks>();
+            city.ConfigureModel(buildings, walls, AssetDatabase.LoadAssetAtPath<TextAsset>(FootprintsPath), groundCollider, building);
+            city.SetDoors(new[] { MapPoints.OldAlcazar });
+            city.Build();
+            EditorUtility.SetDirty(city);
+
+            int crossed = PassageWall(city);
+            var passage = new GameObject("Pasadizo").AddComponent<PassageTunnel>();
+            passage.Configure(city, CityWallMaterial.Ensure(), crossed, MapPoints.TreasureOrchard);
+            EditorUtility.SetDirty(passage);
+
+            foreach (string zone in new[] { "Concatedral_detallada", "SanJorge_plaza", "Arco_Estrella" })
+            {
+                Bounds b = zones.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith(zone, StringComparison.Ordinal))
+                    .Select(r => r.bounds).Aggregate((a, c) => { a.Encapsulate(c); return a; });
+                Debug.Log($"[Qazrix] Zona {zone}: x {b.min.x:0}..{b.max.x:0}, z {b.min.z:0}..{b.max.z:0}, y {b.min.y:0.0}..{b.max.y:0.0}, " +
+                          $"suelo en su centro {city.GroundAt(b.center.x, b.center.z):0.0}");
+            }
+            Debug.Log($"[Qazrix] Malla V6: {city.Parts.Count} volúmenes ({city.WallPartCount} de muralla), {city.Doors.Count} puertas, " +
+                      $"muralla del pasadizo {crossed}; zonas: {zones.GetComponentsInChildren<MeshFilter>().Length} piezas, {colliders} colisionadores");
+            return city;
+        }
+
+        /// <summary>El tramo de muralla que menos desvía el camino del alcázar a la huerta: bajo él pasa el pasadizo.</summary>
+        private static int PassageWall(CityBlocks city)
+        {
+            return city.WallPartIds
+                .OrderBy(id =>
+                {
+                    var centre = new Vector2((float)city.Parts[id].Centre.X, (float)city.Parts[id].Centre.Z);
+                    return Vector2.Distance(MapPoints.OldAlcazar, centre) + Vector2.Distance(centre, MapPoints.TreasureOrchard);
+                })
+                .DefaultIfEmpty(-1).First();
+        }
+
+        private static Material Flat(string name, Color color, float smoothness)
+        {
+            Material material = PrototypeSceneBuilder.GetOrCreateMaterial(name, color, Folder + "/Materials");
+            if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
+            if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static Material ZoneMaterial(MaterialData data)
+        {
+            var color = new Color(data.color[0], data.color[1], data.color[2]);
+            Material material = Flat("V6Z_" + data.name.Replace('.', '_'), color, data.smooth);
+            if (!string.IsNullOrEmpty(data.texture))
+            {
+                string path = $"{Folder}/Textures/{data.texture}";
+                AssetDatabase.ImportAsset(path);
+                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                foreach (string property in new[] { "_BaseMap", "_MainTex" })
+                    if (material.HasProperty(property)) material.SetTexture(property, texture);
+                EditorUtility.SetDirty(material);
+            }
+            return material;
+        }
+
+        private static GameObject Import(string file, params (string Name, Material Material)[] materials)
+        {
+            string path = $"{Folder}/{file}";
+            if (!File.Exists(path)) throw new FileNotFoundException($"Falta {path}: ejecuta Tools/Art/malla_v6/export_v6.py.");
+            AssetDatabase.ImportAsset(path);
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            importer.importAnimation = false;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.importBlendShapes = false;
+            importer.isReadable = true; // los colisionadores de la ciudad se crean al jugar
+            importer.preserveHierarchy = true;
+            foreach ((string name, Material material) in materials)
+                importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), name), material);
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        }
+
+        private static GameObject Place(GameObject model, string name)
+        {
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            instance.name = name;
+            instance.transform.rotation = CityBlocks.ModelTurn * instance.transform.rotation;
+            foreach (Transform t in instance.GetComponentsInChildren<Transform>()) t.gameObject.isStatic = true;
+            return instance;
+        }
+
+        /// <summary>Edificios clave en orden de visita: centro (x, z), rumbo desde el que se llega (0 = este, 90 = norte) y distancia.</summary>
+        private static readonly (float X, float Z, float Angle, float Radius)[] Visits =
+        {
+            (50f, 60f, 150f, 62f),     // Arco de la Estrella y Torre de Bujaco
+            (121f, 8f, 200f, 62f),     // Concatedral de Santa María
+            (148f, 42f, 30f, 55f),     // Palacio de Carvajal
+            (160f, -62f, -40f, 55f),   // Golfines de Abajo
+            (104f, -88f, 80f, 68f),    // San Jorge
+            (33f, -136f, 200f, 45f),   // Torre de Sande
+            (-28f, -120f, 150f, 45f),  // Golfines de Arriba
+        };
+
+        /// <summary>
+        /// -executeMethod Qazrix.EditorTools.V6CityBuilder.VideoBatch (sin -nographics): fotogramas a 25 por segundo en la
+        /// carpeta de la variable QAZRIX_FRAMES. En cada edificio gira 100° en 4,5 s y vuela 2 s hasta el siguiente.
+        /// </summary>
+        public static void VideoBatch()
+        {
+            const int width = 1280, height = 720, orbit = 112, flight = 50;
+            int code = 0;
+            try
+            {
+                string folder = Environment.GetEnvironmentVariable("QAZRIX_FRAMES");
+                if (string.IsNullOrEmpty(folder)) throw new InvalidOperationException("Falta la variable QAZRIX_FRAMES.");
+                Directory.CreateDirectory(folder);
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+
+                (Vector3 Eye, Vector3 Target) View(int i, float u)
+                {
+                    var v = Visits[i];
+                    float angle = (v.Angle + 100f * u) * Mathf.Deg2Rad;
+                    var target = new Vector3(v.X, city.GroundAt(v.X, v.Z) + 9f, v.Z);
+                    return (target + new Vector3(Mathf.Cos(angle) * v.Radius, v.Radius * 0.62f, Mathf.Sin(angle) * v.Radius), target);
+                }
+
+                var cam = new GameObject("VideoCam") { hideFlags = HideFlags.HideAndDontSave }.AddComponent<Camera>();
+                cam.fieldOfView = 50f;
+                cam.farClipPlane = 4000f;
+                var rt = new RenderTexture(width, height, 24) { antiAliasing = 4 };
+                var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+                cam.targetTexture = rt;
+                int frame = 0;
+                void Shoot(Vector3 eye, Vector3 target)
+                {
+                    cam.transform.position = eye;
+                    cam.transform.LookAt(target);
+                    cam.Render();
+                    RenderTexture.active = rt;
+                    tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                    File.WriteAllBytes($"{folder}/f{frame++:0000}.png", tex.EncodeToPNG());
+                }
+
+                for (int i = 0; i < Visits.Length; i++)
+                {
+                    for (int f = 0; f < orbit; f++)
+                    {
+                        var view = View(i, f / (orbit - 1f));
+                        Shoot(view.Eye, view.Target);
+                    }
+                    if (i == Visits.Length - 1) break;
+                    var from = View(i, 1f);
+                    var to = View(i + 1, 0f);
+                    for (int f = 1; f <= flight; f++)
+                    {
+                        float u = Mathf.SmoothStep(0f, 1f, f / (flight + 1f));
+                        Vector3 lift = Vector3.up * (Mathf.Sin(u * Mathf.PI) * 25f);
+                        Shoot(Vector3.Lerp(from.Eye, to.Eye, u) + lift, Vector3.Lerp(from.Target, to.Target, u));
+                    }
+                }
+                RenderTexture.active = null;
+                cam.targetTexture = null;
+                Debug.Log($"[Qazrix] Vídeo: {frame} fotogramas en {folder}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.CaptureBatch (sin -nographics)</summary>
+        public static void CaptureBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                void Shot(string name, Vector3 eye, Vector3 target) =>
+                    PrototypePreview.Capture($"Reports/QA/v6_{name}.png", eye, target, 4000f);
+                var santaMaria = new Vector3(121f, city.GroundAt(121f, 9f) + 8f, 9f);
+                var sanJorge = new Vector3(104f, city.GroundAt(104f, -91f) + 8f, -91f);
+                var plaza = new Vector3(20f, city.GroundAt(20f, 75f) + 4f, 75f);
+                Shot("conjunto", new Vector3(-260f, 280f, -380f), new Vector3(60f, 20f, -20f));
+                Shot("santa_maria", santaMaria + new Vector3(-55f, 45f, -55f), santaMaria);
+                Shot("san_jorge", sanJorge + new Vector3(-30f, 35f, 55f), sanJorge);
+                Shot("plaza_mayor", plaza + new Vector3(-50f, 25f, 15f), plaza);
+                var player = UnityEngine.Object.FindFirstObjectByType<Qazrix.Prototype.PrototypePlayerController>();
+                Vector3 at = player.transform.position;
+                Shot("salida", at + new Vector3(-4f, 2.5f, -7f), at + new Vector3(10f, 2f, 8f));
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+    }
+}
