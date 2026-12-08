@@ -2,14 +2,15 @@
  "materials": [
   {
    "name": "Granito_silleria_concatedral",
-   "texture": "concatedral_silleria_foto_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1,
-    1,
-    1
+    1.0158,
+    1.0174,
+    1.0199
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "Teja_arabe_cubiertas",
@@ -20,7 +21,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Piedra_azotea",
@@ -31,18 +33,20 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Granito_liso_concatedral",
-   "texture": "concatedral_granito_foto_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1,
-    1,
-    1
+    0.9839,
+    0.9837,
+    0.9813
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Vidrio_oscuro_SE",
@@ -53,7 +57,8 @@
     0.1601
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_W4_NO",
@@ -64,7 +69,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_NE_lancetas",
@@ -75,7 +81,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Puerta_foto_NO",
@@ -86,7 +93,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Puerta_foto_SO",
@@ -97,7 +105,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Roseton_foto_SO",
@@ -108,7 +117,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Bronce_provisional",
@@ -119,7 +129,8 @@
     0.206
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Hueco_oscuro_provisional",
@@ -130,7 +141,8 @@
     0.0258
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Medallon_foto_NO",
@@ -141,7 +153,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Medallon_foto_SO",
@@ -152,7 +165,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Hierro_provisional",
@@ -163,7 +177,8 @@
     0.0861
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Madera_provisional",
@@ -174,7 +189,8 @@
     0.1177
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_torre_NO",
@@ -185,7 +201,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_W1_NO",
@@ -196,7 +213,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_W2_NO",
@@ -207,7 +225,8 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "Cristalera_W3_NO",
@@ -218,18 +237,20 @@
     1
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_granito_plaza",
-   "texture": "san_jorge_granito_plaza_color.png",
+   "texture": "texturas_enlosado_grande_color.jpg",
    "color": [
-    1.0781,
-    1.0399,
-    0.9723
+    1.0596,
+    0.9792,
+    0.8419
    ],
    "box": 0.3333333432674408,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_hierro",
@@ -240,7 +261,8 @@
     0.1517
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_bronce",
@@ -251,29 +273,32 @@
     0.2717
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_silleria",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.2204,
-    1.1267,
-    0.9909
+    1.1038,
+    1.0453,
+    0.8868
    ],
    "box": 0.3333333432674408,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "SJ_mamposteria",
-   "texture": "san_jorge_mamposteria_color.png",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.4011,
-    1.2556,
-    1.0656
+    0.8999,
+    0.7987,
+    0.6694
    ],
    "box": 0.3333333432674408,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "SJ_vidrio_oscuro",
@@ -284,18 +309,20 @@
     0.2478
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_teja",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1,
-    1,
-    1
+    0.7365,
+    0.5361,
+    0.4531
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "SJ_chapitel",
@@ -306,18 +333,20 @@
     0.4731
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_cal_blanca",
-   "texture": "san_jorge_cal_color.png",
+   "texture": "texturas_cal_grande_color.jpg",
    "color": [
-    1,
-    1,
-    1
+    0.9794,
+    0.9796,
+    1.0068
    ],
    "box": 0.4000000059604645,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_puerta",
@@ -328,7 +357,8 @@
     1
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_bronce_patina",
@@ -339,7 +369,8 @@
     0.39
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "SJ_terreno_seco",
@@ -350,18 +381,20 @@
     0.4366
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "AE_mamposteria",
-   "texture": "san_jorge_mamposteria_color.png",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.431,
-    1.2896,
-    1.1462
+    0.9191,
+    0.8203,
+    0.7201
    ],
    "box": 0.38461539149284363,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "AE_hueco",
@@ -372,29 +405,32 @@
     0.1517
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "AE_silleria",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.2204,
-    1.1653,
-    1.0656
+    1.1038,
+    1.0812,
+    0.9536
    ],
    "box": 0.20000000298023224,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "AE_teja",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1.1068,
-    1.0443,
-    1.0
+    0.8152,
+    0.5598,
+    0.4531
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "AE_ladrillo",
@@ -405,7 +441,8 @@
     0.2934
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "AE_vidrio",
@@ -416,29 +453,32 @@
     0.2934
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "AE_suelo",
-   "texture": "san_jorge_granito_plaza_color.png",
+   "texture": "texturas_enlosado_grande_color.jpg",
    "color": [
-    0.9288,
-    0.9035,
-    0.8774
+    0.9129,
+    0.8508,
+    0.7597
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_mamposteria",
-   "texture": "san_jorge_mamposteria_color.png",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.3063,
-    1.184,
-    1.0656
+    0.839,
+    0.7531,
+    0.6694
    ],
    "box": 0.38461539149284363,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "TS_enfoscado",
@@ -449,7 +489,8 @@
     0.3318
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_hoja_0",
@@ -460,7 +501,8 @@
     0.1121
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_hoja_1",
@@ -471,7 +513,8 @@
     0.1428
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_hoja_2",
@@ -482,7 +525,8 @@
     0.1718
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_hueco",
@@ -493,29 +537,32 @@
     0.0861
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_silleria",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.1462,
-    1.0781,
-    0.977
+    1.0367,
+    1.0003,
+    0.8743
    ],
    "box": 0.25,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "TS_teja",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1.0864,
-    1.0224,
-    0.977
+    0.8002,
+    0.5481,
+    0.45
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "TS_hierro",
@@ -526,7 +573,8 @@
     0.1284
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "TS_vidrio",
@@ -537,73 +585,80 @@
     0.2478
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_mamposteria",
-   "texture": "san_jorge_mamposteria_color.png",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.3388,
-    1.2204,
-    1.0864
+    0.8599,
+    0.7763,
+    0.6825
    ],
    "box": 0.3571428656578064,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "GA_enlucido",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.0781,
-    0.9909,
-    0.8827
+    0.9751,
+    0.9193,
+    0.7899
    ],
    "box": 0.2222222238779068,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "GA_silleria",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.184,
-    1.1148,
-    1.0
+    1.0709,
+    1.0343,
+    0.8949
    ],
    "box": 0.2222222238779068,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "GA_dovela0",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.1068,
-    1.0443,
-    0.9435
+    1.0089,
+    0.9796,
+    0.8606
    ],
    "box": 0.09090909361839294,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_dovela1",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.0,
-    0.9532,
-    0.8721
+    0.9116,
+    0.8941,
+    0.7955
    ],
    "box": 0.09090909361839294,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_dovela2",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.184,
-    1.1108,
-    0.9909
+    1.0793,
+    1.0419,
+    0.9039
    ],
    "box": 0.09090909361839294,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_hierro",
@@ -614,7 +669,8 @@
     0.1232
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_hueco",
@@ -625,7 +681,8 @@
     0.0861
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_mortero",
@@ -636,7 +693,8 @@
     0.3133
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_madera",
@@ -647,29 +705,32 @@
     0.8774
    ],
    "box": 0.625,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_talla",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.2382,
-    1.1653,
-    1.0356
+    1.1287,
+    1.0931,
+    0.9447
    ],
    "box": 0.1111111119389534,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "GA_teja",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1.0864,
-    1.0224,
-    0.977
+    0.8002,
+    0.5481,
+    0.45
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "GA_vidrio",
@@ -680,18 +741,20 @@
     0.2478
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "mamposteria",
-   "texture": "san_jorge_mamposteria_color.png",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.4161,
-    1.2382,
-    1.0529
+    0.9095,
+    0.7876,
+    0.6614
    ],
    "box": 0.4000000059604645,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "cortina",
@@ -702,7 +765,8 @@
     0.7484
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "hierro",
@@ -713,7 +777,8 @@
     0.1232
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "ladrillo",
@@ -724,7 +789,8 @@
     0.2934
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "madera",
@@ -735,7 +801,8 @@
     0.8047
    ],
    "box": 0.625,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "hueco",
@@ -746,7 +813,8 @@
     0.0861
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "pizarra",
@@ -757,40 +825,44 @@
     0.3811
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "silleria",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.1267,
-    1.0443,
-    0.9238
+    1.0191,
+    0.9689,
+    0.8267
    ],
    "box": 0.25,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "talla",
-   "texture": "san_jorge_silleria_color.png",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.2024,
-    1.1187,
-    0.9863
+    1.0961,
+    1.0493,
+    0.8997
    ],
    "box": 0.1111111119389534,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "teja",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1.0864,
-    1.0,
-    0.9288
+    0.8002,
+    0.5361,
+    0.45
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "vidrio",
@@ -801,29 +873,32 @@
     0.2717
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "mamposteria.001",
-   "texture": "texturas_commons_mamp_c11_tile.jpg",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.3388,
-    1.184,
-    1.0224
+    0.9424,
+    0.9438,
+    1.1017
    ],
    "box": 0.699999988079071,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   },
   {
    "name": "cal",
-   "texture": "san_jorge_cal_color.png",
+   "texture": "texturas_cal_grande_color.jpg",
    "color": [
-    1.0224,
-    1.0135,
-    0.9909
+    1.0013,
+    0.9928,
+    0.9977
    ],
    "box": 0.3333333432674408,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "cesped",
@@ -834,18 +909,20 @@
     0.1718
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "dovela",
-   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.0864,
-    1.0,
-    0.8827
+    0.5456,
+    0.6504,
+    0.7346
    ],
    "box": 0.6000000238418579,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "hierro.001",
@@ -856,7 +933,8 @@
     0.1177
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "junta",
@@ -867,7 +945,8 @@
     0.3133
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "madera.001",
@@ -878,7 +957,8 @@
     0.7297
    ],
    "box": 0.625,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "hueco.001",
@@ -889,40 +969,44 @@
     0.0861
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "silleria.001",
-   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "texture": "texturas_silleria_grande_color.jpg",
    "color": [
-    1.1267,
-    1.0356,
-    0.9035
+    0.5614,
+    0.6662,
+    0.7377
    ],
    "box": 0.6000000238418579,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
   },
   {
    "name": "talla.001",
-   "texture": "texturas_commons_sillar_c03_tile.jpg",
+   "texture": "texturas_granito_grande_color.jpg",
    "color": [
-    1.184,
-    1.0946,
-    0.9628
+    0.5946,
+    0.7119,
+    0.8012
    ],
    "box": 0.6000000238418579,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "teja.001",
-   "texture": "san_jorge_teja_color.png",
+   "texture": "cubiertas_teja_arabe_color.png",
    "color": [
-    1.1068,
-    1.0224,
-    0.9288
+    0.8152,
+    0.5481,
+    0.45
    ],
    "box": 0.5,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
    "name": "vidrio.001",
@@ -933,18 +1017,20 @@
     0.2478
    ],
    "box": 0.0,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": ""
   },
   {
    "name": "mamposteria.002",
-   "texture": "texturas_commons_torre_c20_tile.jpg",
+   "texture": "texturas_mamposteria_grande_color.jpg",
    "color": [
-    1.3388,
-    1.184,
-    1.0224
+    1.0782,
+    0.9708,
+    0.945
    ],
    "box": 0.699999988079071,
-   "smooth": 0.08
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
   }
  ]
 }

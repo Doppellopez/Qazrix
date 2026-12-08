@@ -550,7 +550,8 @@ namespace Qazrix.Tests.PlayMode
             Vector2 orchard = Qazrix.Gameplay.MapPoints.TreasureOrchard;
             Vector2 alcazar = Qazrix.Gameplay.MapPoints.OldAlcazar;
             Assert.AreEqual(3, tunnel.Route.Count, "alcázar, bajo la muralla y huerta");
-            Assert.Less(Vector2.Distance(tunnel.Route[0], alcazar), 12f, "empieza tras la puerta del alcázar");
+            var door = _city.Doors[0];
+            Assert.Less(Vector2.Distance(tunnel.Route[0], new Vector2((float)door.X, (float)door.Z)), 12f, "empieza tras la puerta del alcázar");
             Assert.IsTrue(_city.WallPartIds.Any(id => Vector2.Distance(tunnel.Route[1],
                 new Vector2((float)_city.Parts[id].Centre.X, (float)_city.Parts[id].Centre.Z)) < 0.01f), "pasa por debajo de la muralla");
             Assert.Less(Vector2.Distance(tunnel.Route[2], orchard), 0.01f, "acaba en la huerta");

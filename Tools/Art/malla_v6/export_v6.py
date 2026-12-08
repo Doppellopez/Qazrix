@@ -7,10 +7,12 @@ Todo sale de las mallas tal cual: terreno y rio de V6, edificios y muralla de V6
 y las siete zonas detalladas. Coordenadas Unity de Z01 = (x_v6 + 6, z_v6 - 40, y_v6 - 102).
 """
 import bpy, json, math, shutil
+import numpy as np
 from collections import defaultdict
 from pathlib import Path
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import delaunay_2d_cdt
 
 QAZRIX = Path(__file__).resolve().parents[3]
 OBJ = QAZRIX / "Malla ciudad antigua" / "Malla V6 - completa" / "Caceres.obj"
@@ -67,6 +69,225 @@ for nombre, o in objetos.items():
             continue
     volumenes.append((nombre, o["mat"] == "Muralla", verts, caras))
 
+# ---------------------------------------------------------------- recorte bajo los edificios singulares
+tv, tc = del_obj(next(n for n, o in objetos.items() if o["mat"] == "Terreno"))
+suelo = BVHTree.FromPolygons(tv, tc)
+
+
+def cota_suelo(x, y):
+    hit = suelo.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
+    return hit.z if hit else 0.0
+
+
+def celdas_de_zonas(lado):
+    """Celdas (en coordenadas V6) con algo de las zonas a mas de 2 m sobre el terreno."""
+    ocupadas, piso = set(), {}
+    for zona in ZONAS:
+        for o in bpy.data.collections[zona].all_objects:
+            if o.type != "MESH" or "hiedra" in o.name:
+                continue
+            mw = o.matrix_world
+            o.data.calc_loop_triangles()
+            W = [mw @ v.co for v in o.data.vertices]
+            for t in o.data.loop_triangles:
+                a, b, c = (W[i] for i in t.vertices)
+                n = min(200, max(1, int(max((a - b).length, (b - c).length, (c - a).length) / (lado * 0.5))))
+                for i in range(n + 1):
+                    for j in range(n + 1 - i):
+                        q = a + (b - a) * (i / n) + (c - a) * (j / n)
+                        celda = (math.floor(q.x / lado), math.floor(q.y / lado))
+                        if celda in ocupadas:
+                            continue
+                        if celda not in piso:
+                            piso[celda] = cota_suelo((celda[0] + 0.5) * lado, (celda[1] + 0.5) * lado)
+                        if q.z > piso[celda] + 2.0:
+                            ocupadas.add(celda)
+    return ocupadas
+
+
+LADO = 0.5
+mascara = celdas_de_zonas(LADO)
+mascara |= {(x + i, y + j) for x, y in mascara for i in (-1, 0, 1) for j in (-1, 0, 1)}   # margen de 0,5 m
+
+# Los patios y huecos interiores pequenos (< 150 m2) tambien son del edificio.
+x0, x1 = min(c[0] for c in mascara) - 1, max(c[0] for c in mascara) + 1
+y0, y1 = min(c[1] for c in mascara) - 1, max(c[1] for c in mascara) + 1
+vistas = set()
+for x in range(x0, x1 + 1):
+    for y in range(y0, y1 + 1):
+        if (x, y) in mascara or (x, y) in vistas:
+            continue
+        grupo, pila, abierto = [], [(x, y)], False
+        vistas.add((x, y))
+        while pila:
+            a, b = pila.pop()
+            grupo.append((a, b))
+            for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if not (x0 <= c <= x1 and y0 <= d <= y1):
+                    abierto = True
+                elif (c, d) not in mascara and (c, d) not in vistas:
+                    vistas.add((c, d))
+                    pila.append((c, d))
+        if not abierto and len(grupo) * LADO * LADO < 150.0:
+            mascara.update(grupo)
+
+
+def simplificar(pts, tol):
+    if len(pts) < 3:
+        return pts
+    a, b = Vector(pts[0]), Vector(pts[-1])
+    ab = b - a
+    mejor, donde = -1.0, 0
+    for i in range(1, len(pts) - 1):
+        q = Vector(pts[i]) - a
+        t = max(0.0, min(1.0, q.dot(ab) / ab.length_squared)) if ab.length_squared else 0.0
+        d = (q - ab * t).length
+        if d > mejor:
+            mejor, donde = d, i
+    if mejor <= tol:
+        return [pts[0], pts[-1]]
+    return simplificar(pts[:donde + 1], tol)[:-1] + simplificar(pts[donde:], tol)
+
+
+def contornos(celdas):
+    sig = defaultdict(list)
+    for x, y in celdas:
+        for vecina, a, b in (((x, y - 1), (x, y), (x + 1, y)), ((x + 1, y), (x + 1, y), (x + 1, y + 1)),
+                             ((x, y + 1), (x + 1, y + 1), (x, y + 1)), ((x - 1, y), (x, y + 1), (x, y))):
+            if vecina not in celdas:
+                sig[a].append(b)
+    lazos = []
+    while sig:
+        a = inicio = next(iter(sig))
+        lazo = []
+        while a in sig:
+            lazo.append((a[0] * LADO, a[1] * LADO))
+            b = sig[a].pop()
+            if not sig[a]:
+                del sig[a]
+            a = b
+            if a == inicio:
+                break
+        if len(lazo) < 4:
+            continue
+        lejos = max(range(len(lazo)), key=lambda i: (Vector(lazo[i]) - Vector(lazo[0])).length_squared)
+        l = simplificar(lazo[:lejos + 1], 0.45)[:-1] + simplificar(lazo[lejos:] + lazo[:1], 0.45)[:-1]
+        if len(l) >= 3:
+            lazos.append(l)
+    return lazos
+
+
+corte = [(l, min(p[0] for p in l), max(p[0] for p in l), min(p[1] for p in l), max(p[1] for p in l))
+         for l in contornos(mascara)]
+
+
+def cruces(x, y, lazo):
+    n = 0
+    for k in range(len(lazo)):
+        (ax, ay), (bx, by) = lazo[k], lazo[(k + 1) % len(lazo)]
+        if (ay > y) != (by > y) and x < ax + (y - ay) / (by - ay) * (bx - ax):
+            n += 1
+    return n
+
+
+def recortar(nombre, verts, caras):
+    """El volumen (un prisma) menos la huella de las zonas. None si no la toca; si la toca, los trozos que quedan."""
+    xa, xb = min(v.x for v in verts), max(v.x for v in verts)
+    ya, yb = min(v.y for v in verts), max(v.y for v in verts)
+    cerca = [c for c in corte if c[1] <= xb and c[2] >= xa and c[3] <= yb and c[4] >= ya]
+    if not cerca:
+        return None
+    base, cota = min(v.z for v in verts), max(v.z for v in verts)
+    # Huella: aristas de borde de las caras horizontales de arriba.
+    aristas = defaultdict(int)
+    for f in caras:
+        if all(verts[i].z > cota - 0.05 for i in f):
+            for k in range(len(f)):
+                a, b = f[k], f[(k + 1) % len(f)]
+                aristas[(min(a, b), max(a, b))] += 1
+    borde = [((verts[a].x, verts[a].y), (verts[b].x, verts[b].y)) for (a, b), n in aristas.items() if n == 1]
+    if not borde:
+        return None
+
+    def dentro_huella(x, y):
+        return sum(1 for (ax, ay), (bx, by) in borde if (ay > y) != (by > y) and x < ax + (y - ay) / (by - ay) * (bx - ax)) % 2 == 1
+
+    puntos, segmentos = [], []
+    for a, b in borde:
+        segmentos.append((len(puntos), len(puntos) + 1))
+        puntos += [Vector(a), Vector(b)]
+    for l, *_ in cerca:
+        n = len(puntos)
+        puntos += [Vector(q) for q in l]
+        segmentos += [(n + k, n + (k + 1) % len(l)) for k in range(len(l))]
+    pv, _, pf, *_ = delaunay_2d_cdt(puntos, segmentos, [], 0, 1e-4)
+    quedan, quitado, total = [], 0.0, 0.0
+    for f in pf:
+        a, b, c = (pv[i] for i in f)
+        area = (b - a).cross(c - a) * 0.5
+        cx, cy = (a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3
+        if abs(area) < 1e-6 or not dentro_huella(cx, cy):
+            continue
+        total += abs(area)
+        if sum(cruces(cx, cy, l) for l, xl, xr, yl, yr in cerca if xl <= cx <= xr and yl <= cy <= yr) % 2:
+            quitado += abs(area)
+        else:
+            quedan.append(list(f) if area > 0 else list(f)[::-1])
+    if quitado < 1.0:
+        return None
+    if total - quitado < 0.25 * total:
+        return []
+    # Trozos conexos.
+    de_arista = {}
+    for n, f in enumerate(quedan):
+        for k in range(3):
+            de_arista[(f[k], f[(k + 1) % 3])] = n
+    hechos, trozos = set(), []
+    for n in range(len(quedan)):
+        if n in hechos:
+            continue
+        grupo, pila = [], [n]
+        hechos.add(n)
+        while pila:
+            m = pila.pop()
+            grupo.append(quedan[m])
+            f = quedan[m]
+            for k in range(3):
+                otro = de_arista.get((f[(k + 1) % 3], f[k]))
+                if otro is not None and otro not in hechos:
+                    hechos.add(otro)
+                    pila.append(otro)
+        area = sum(abs((pv[f[1]] - pv[f[0]]).cross(pv[f[2]] - pv[f[0]])) * 0.5 for f in grupo)
+        libres = [(f[k], f[(k + 1) % 3]) for f in grupo for k in range(3)]
+        juntos = set(libres)
+        libres = [(a, b) for a, b in libres if (b, a) not in juntos]
+        perimetro = sum((pv[b] - pv[a]).length for a, b in libres)
+        if area < 12.0 or 2 * area / perimetro < 1.2:      # esquirlas y laminas: fuera
+            continue
+        usados = sorted({i for f in grupo for i in f})
+        mapa = {i: k for k, i in enumerate(usados)}
+        m = len(usados)
+        nv = [Vector((pv[i].x, pv[i].y, cota)) for i in usados] + [Vector((pv[i].x, pv[i].y, base)) for i in usados]
+        nc = [[mapa[i] for i in f] for f in grupo]
+        nc += [[mapa[b], mapa[a], mapa[a] + m, mapa[b] + m] for a, b in libres]
+        trozos.append((nv, nc))
+    return trozos
+
+
+recortados, eliminados, resultado = 0, 0, []
+for nombre, muro, verts, caras in volumenes:
+    trozos = None if muro else recortar(nombre, verts, caras)
+    if trozos is None:
+        resultado.append((nombre, muro, verts, caras))
+    elif not trozos:
+        eliminados += 1
+    else:
+        recortados += 1
+        for k, (v, c) in enumerate(trozos):
+            resultado.append((nombre if k == 0 else f"{nombre}_{k}", muro, v, c))
+volumenes = resultado
+print("RECORTE: volumenes recortados", recortados, "eliminados", eliminados)
+
 salida = bpy.data.collections.new("SALIDA")
 bpy.context.scene.collection.children.link(salida)
 D = Vector((DX, DY, DZ))
@@ -100,7 +321,6 @@ def exportar(objs, fichero):
         add_leaf_bones=False, bake_anim=False, use_custom_props=False)
 
 
-tv, tc = del_obj(next(n for n, o in objetos.items() if o["mat"] == "Terreno"))
 exportar([malla("V6_terreno", tv, tc, material_v6("V6_terreno"))], "V6_Terreno.fbx")
 av, ac = del_obj(next(n for n, o in objetos.items() if o["mat"] == "Agua"))
 exportar([malla("V6_agua", av, ac, material_v6("V6_agua"))], "V6_Agua.fbx")
@@ -179,37 +399,8 @@ for nombre, muro, verts, caras in volumenes:
         h.update(name=nombre, wall=muro)
         partes.append(h)
 
-# Zonas detalladas: celdas de 1 m ocupadas por algo que levanta mas de 2 m sobre el terreno.
-suelo = BVHTree.FromPolygons(tv, tc)
-
-
-def cota_suelo(x, y):
-    hit = suelo.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
-    return hit.z if hit else 0.0
-
-
-ocupadas, piso = set(), {}
-for zona in ZONAS:
-    for o in bpy.data.collections[zona].all_objects:
-        if o.type != "MESH" or "hiedra" in o.name:
-            continue
-        mw = o.matrix_world
-        o.data.calc_loop_triangles()
-        W = [mw @ v.co for v in o.data.vertices]
-        for t in o.data.loop_triangles:
-            a, b, c = (W[i] for i in t.vertices)
-            n = max(1, int(max((a - b).length, (b - c).length, (c - a).length) / 0.5))
-            n = min(n, 200)
-            for i in range(n + 1):
-                for j in range(n + 1 - i):
-                    q = a + (b - a) * (i / n) + (c - a) * (j / n)
-                    celda = (math.floor(q.x + DX), math.floor(q.y + DY))
-                    if celda in ocupadas:
-                        continue
-                    if celda not in piso:
-                        piso[celda] = cota_suelo(celda[0] + 0.5 - DX, celda[1] + 0.5 - DY)
-                    if q.z > piso[celda] + 2.0:
-                        ocupadas.add(celda)
+# Zonas detalladas: celdas de 1 m (en coordenadas Unity) ocupadas por algo que levanta mas de 2 m sobre el terreno.
+ocupadas = {(math.floor((x + 0.5) * LADO + DX), math.floor((y + 0.5) * LADO + DY)) for x, y in celdas_de_zonas(LADO)}
 
 xs = [v.x + DX for v in tv]
 zs = [v.y + DY for v in tv]
@@ -223,23 +414,62 @@ def srgb(c):
     return [round(12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055, 4) for x in c[:3]]
 
 
-materiales, copiadas = {}, {}
+materiales, copiadas, escalas, escalas_uv = {}, {}, {}, {}
+
+
+# Texturas extensas (texturas_grandes.py): metros que cubre cada una. La teja es la buena de Santa Maria.
+GRANDES = Path(__file__).resolve().parent / "texturas"
+CUBIERTAS = QAZRIX / "Design" / "Caceres_Digital_Santa_Maria" / "texturas" / "cubiertas"
+SUSTITUTAS = {"silleria": (GRANDES / "silleria_grande", 12.8, 12.8), "mamposteria": (GRANDES / "mamposteria_grande", 12.8, 12.8),
+              "granito": (GRANDES / "granito_grande", 12.8, 12.8), "enlosado": (GRANDES / "enlosado_grande", 12.8, 12.8),
+              "cal": (GRANDES / "cal_grande", 12.8, 12.8), "teja": (CUBIERTAS / "teja_arabe", 3.84, 3.6)}
+medias = {}
+
+
+def sustituta(material, textura):
+    if "talla" in material or "dovela" in material:
+        return "granito"                              # piezas sueltas: sin juntas
+    for clave, nombre in (("san_jorge_mamposteria", "mamposteria"), ("commons_mamp", "mamposteria"),
+                          ("commons_torre", "mamposteria"), ("san_jorge_silleria", "silleria"),
+                          ("commons_sillar", "silleria"), ("concatedral_silleria", "silleria"),
+                          ("concatedral_granito", "granito"), ("san_jorge_granito_plaza", "enlosado"),
+                          ("san_jorge_cal", "cal"), ("san_jorge_teja", "teja")):
+        if clave in textura:
+            return nombre
+    return None
+
+
+def media(ruta):
+    if ruta not in medias:
+        img = bpy.data.images.load(str(ruta), check_existing=False)
+        w, h = img.size
+        px = np.empty(w * h * 4, np.float32)
+        img.pixels.foreach_get(px)
+        bpy.data.images.remove(img)
+        medias[ruta] = px.reshape(-1, 4)[::7, :3].mean(axis=0)
+    return medias[ruta]
+
+
+def copiar(ruta):
+    if ruta not in copiadas:
+        copiadas[ruta] = f"{ruta.parent.name}_{ruta.name}"
+        shutil.copyfile(ruta, TEX / copiadas[ruta])
+    return copiadas[ruta]
 
 
 def describir(m):
     if m.name in materiales:
         return materiales[m.name]
-    d = {"name": m.name, "texture": "", "color": [1, 1, 1], "box": 0.0, "smooth": 0.08}
+    d = {"name": m.name, "texture": "", "color": [1, 1, 1], "box": 0.0, "smooth": 0.08, "normal": ""}
+    original = None
     nodos = m.node_tree.nodes if m.use_nodes else []
     bsdf = next((n for n in nodos if n.type == "BSDF_PRINCIPLED"), None)
     img = next((n for n in nodos if n.type == "TEX_IMAGE" and n.image), None)
     if img:
         ruta = Path(bpy.path.abspath(img.image.filepath)).resolve()
         if ruta.exists():
-            if ruta not in copiadas:
-                copiadas[ruta] = f"{ruta.parent.name}_{ruta.name}"
-                shutil.copyfile(ruta, TEX / copiadas[ruta])
-            d["texture"] = copiadas[ruta]
+            original = ruta
+            d["texture"] = f"{ruta.parent.name}_{ruta.name}"
         if img.projection == "BOX":
             mp = next((n for n in nodos if n.type == "MAPPING"), None)
             d["box"] = mp.inputs["Scale"].default_value[0] if mp else 1.0
@@ -258,6 +488,26 @@ def describir(m):
             d["color"] = srgb(base.default_value)
         else:
             d["color"] = srgb(m.diffuse_color)
+    if original:
+        clave = sustituta(m.name, d["texture"])
+        if clave:
+            base, ancho, alto = SUSTITUTAS[clave]
+            nueva = next(base.parent.glob(f"{base.name}_color.*"))
+            # El tinte se recalcula para que cada edificio conserve su tono.
+            d["color"] = [round(float(min(1.15, max(0.45, a * t / b))), 4)
+                          for a, t, b in zip(media(original), d["color"], media(nueva))]
+            d["texture"] = copiar(nueva)
+            normal = next(base.parent.glob(f"{base.name}_normal.*"), None)
+            if normal:
+                d["normal"] = copiar(normal)
+            if d["box"]:
+                escalas[m.name] = (1.0 / ancho, 1.0 / alto)
+            elif "concatedral_silleria" in original.name or original.name == "silleria_foto_color.png":
+                escalas_uv[m.name] = (6.4 / ancho, 3.2 / alto)
+            elif original.name == "granito_foto_color.png":
+                escalas_uv[m.name] = (3.2 / ancho, 3.2 / alto)
+        else:
+            d["texture"] = copiar(original)
     materiales[m.name] = d
     return d
 
@@ -279,7 +529,16 @@ for zona in ZONAS:
                 i, j = ((1, 2), (0, 2), (0, 1))[ax]
                 for li in p.loop_indices:
                     co = me.vertices[me.loops[li].vertex_index].co
-                    uv.data[li].uv = (co[i] * d["box"], co[j] * d["box"])
+                    su, sv = escalas.get(d["name"], (d["box"], d["box"]))
+                    uv.data[li].uv = (co[i] * su, co[j] * sv)
+        if me.uv_layers.active:
+            for p in me.polygons:
+                d = mats[p.material_index] if p.material_index < len(mats) else None
+                if d and d["name"] in escalas_uv:
+                    su, sv = escalas_uv[d["name"]]
+                    for li in p.loop_indices:
+                        c = me.uv_layers.active.data[li]
+                        c.uv = (c.uv[0] * su, c.uv[1] * sv)
         mw = o.matrix_world.copy()
         me.transform(Matrix.Translation(D) @ mw)
         if mw.determinant() < 0:
