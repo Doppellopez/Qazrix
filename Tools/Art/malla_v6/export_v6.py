@@ -6,7 +6,7 @@ Ejecutar con Blender 5.3 sobre el piloto (no lo guarda ni lo modifica):
 Todo sale de las mallas tal cual: terreno y rio de V6, edificios y muralla de V6 (con los recortes y huecos del piloto)
 y las siete zonas detalladas. Coordenadas Unity de Z01 = (x_v6 + 6, z_v6 - 40, y_v6 - 102).
 """
-import bpy, json, math, shutil
+import bpy, bmesh, json, math, shutil
 import numpy as np
 from collections import defaultdict
 from pathlib import Path
@@ -107,7 +107,18 @@ def celdas_de_zonas(lado):
 
 LADO = 0.5
 mascara = celdas_de_zonas(LADO)
-mascara |= {(x + i, y + j) for x, y in mascara for i in (-1, 0, 1) for j in (-1, 0, 1)}   # margen de 0,5 m
+
+
+def ampliar(celdas, r):
+    for _ in range(r):
+        celdas = celdas | {(x + i, y + j) for x, y in celdas for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    return celdas
+
+
+# Se cierran los entrantes de hasta 6 m (entre contrafuertes) para que no queden dientes, y se deja 0,5 m de margen.
+ancha = ampliar(mascara, 6)
+fuera = {(x + i, y + j) for x, y in ancha for i in (-1, 0, 1) for j in (-1, 0, 1)} - ancha
+mascara = (ancha - ampliar(fuera, 6)) | ampliar(mascara, 1)
 
 # Los patios y huecos interiores pequenos (< 150 m2) tambien son del edificio.
 x0, x1 = min(c[0] for c in mascara) - 1, max(c[0] for c in mascara) + 1
@@ -171,7 +182,7 @@ def contornos(celdas):
         if len(lazo) < 4:
             continue
         lejos = max(range(len(lazo)), key=lambda i: (Vector(lazo[i]) - Vector(lazo[0])).length_squared)
-        l = simplificar(lazo[:lejos + 1], 0.45)[:-1] + simplificar(lazo[lejos:] + lazo[:1], 0.45)[:-1]
+        l = simplificar(lazo[:lejos + 1], 1.1)[:-1] + simplificar(lazo[lejos:] + lazo[:1], 1.1)[:-1]
         if len(l) >= 3:
             lazos.append(l)
     return lazos
@@ -274,8 +285,40 @@ def recortar(nombre, verts, caras):
     return trozos
 
 
+cerca3, cerca8 = ampliar(mascara, 6), ampliar(mascara, 16)
+
+# Recinto de cada zona (suelo incluido): dentro, cualquier volumen diminuto sobra.
+recintos = []
+for zona in ZONAS:
+    W = [o.matrix_world @ v.co for o in bpy.data.collections[zona].all_objects if o.type == "MESH" for v in o.data.vertices]
+    recintos.append((min(v.x for v in W), max(v.x for v in W), min(v.y for v in W), max(v.y for v in W)))
+
+
+def resto(verts, caras):
+    """Laminas y migajas que dejaron recortes anteriores junto a los edificios singulares."""
+    area, aristas = 0.0, defaultdict(int)
+    for f in caras:
+        p = [verts[i] for i in f]
+        n = Vector((0, 0, 0))
+        for k in range(len(p)):
+            n += p[k].cross(p[(k + 1) % len(p)])
+        if n.length > 1e-9 and n.z / n.length > 0.99:
+            area += n.z * 0.5
+            for k in range(len(f)):
+                a, b = f[k], f[(k + 1) % len(f)]
+                aristas[(min(a, b), max(a, b))] += 1
+    perimetro = sum((verts[a].xy - verts[b].xy).length for (a, b), n in aristas.items() if n == 1)
+    celdas = [(math.floor(v.x / LADO), math.floor(v.y / LADO)) for v in verts]
+    fino = area < 12.0 or (perimetro > 0 and 2 * area / perimetro < 1.2)
+    suelta = area < 8.0 and any(xa <= v.x <= xb and ya <= v.y <= yb for v in verts for xa, xb, ya, yb in recintos)
+    return suelta or (fino and any(c in cerca3 for c in celdas)) or (area < 12.0 and any(c in cerca8 for c in celdas))
+
+
 recortados, eliminados, resultado = 0, 0, []
 for nombre, muro, verts, caras in volumenes:
+    if not muro and resto(verts, caras):
+        eliminados += 1
+        continue
     trozos = None if muro else recortar(nombre, verts, caras)
     if trozos is None:
         resultado.append((nombre, muro, verts, caras))
@@ -285,7 +328,44 @@ for nombre, muro, verts, caras in volumenes:
         recortados += 1
         for k, (v, c) in enumerate(trozos):
             resultado.append((nombre if k == 0 else f"{nombre}_{k}", muro, v, c))
-volumenes = resultado
+
+
+def planta(verts, caras):
+    """Superficie en planta y aristas (en 2D) de un volumen."""
+    area, lados = 0.0, []
+    for f in caras:
+        p = [verts[i].xy for i in f]
+        a = sum(p[k].cross(p[(k + 1) % len(p)]) for k in range(len(p))) * 0.5
+        if a > 0 and max(verts[i].z for i in f) - min(verts[i].z for i in f) < 0.05:
+            area += a
+        lados += [(p[k], p[(k + 1) % len(p)]) for k in range(len(p))]
+    return area, lados
+
+
+def separacion(puntos, lados):
+    mejor = 1e9
+    for q in puntos:
+        for a, b in lados:
+            ab = b - a
+            t = max(0.0, min(1.0, (q - a).dot(ab) / ab.length_squared)) if ab.length_squared else 0.0
+            mejor = min(mejor, (q - a - ab * t).length)
+    return mejor
+
+
+# Casetas sueltas en mitad de una zona (plazas y patios): sobran.
+plantas = [(planta(v, c), (min(q.x for q in v), max(q.x for q in v), min(q.y for q in v), max(q.y for q in v)))
+           for _, _, v, c in resultado]
+sueltas = set()
+for n, (nombre, muro, verts, caras) in enumerate(resultado):
+    (area, _), (x0v, x1v, y0v, y1v) = plantas[n]
+    if muro or area >= 40.0 or not any(xa <= x0v and x1v <= xb and ya <= y0v and y1v <= yb for xa, xb, ya, yb in recintos):
+        continue
+    puntos = [v.xy for v in verts]
+    if all(separacion(puntos, plantas[m][0][1]) > 2.0 for m, (_, (a, b, c, d)) in enumerate(plantas)
+           if m != n and a < x1v + 2 and b > x0v - 2 and c < y1v + 2 and d > y0v - 2):
+        sueltas.add(n)
+volumenes = [v for n, v in enumerate(resultado) if n not in sueltas]
+print("SUELTAS fuera:", len(sueltas), [resultado[n][0] for n in sorted(sueltas)])
 print("RECORTE: volumenes recortados", recortados, "eliminados", eliminados)
 
 salida = bpy.data.collections.new("SALIDA")
@@ -543,6 +623,13 @@ for zona in ZONAS:
         me.transform(Matrix.Translation(D) @ mw)
         if mw.determinant() < 0:
             me.flip_normals()
+        # Un solido cerrado con las caras hacia dentro (volumen negativo) Unity lo dibuja hueco: se le da la vuelta.
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        if bm.faces and all(len(e.link_faces) == 2 for e in bm.edges) and bm.calc_volume(signed=True) < -0.01:
+            me.flip_normals()
+            print("DEL REVES", zona, o.name)
+        bm.free()
         nuevo = bpy.data.objects.new(f"{zona}__{o.name}", me)
         salida.objects.link(nuevo)
         zonas.append(nuevo)
