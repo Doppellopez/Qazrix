@@ -444,11 +444,11 @@ namespace Qazrix.Tests.PlayMode
             float off = Vector3.Cross(along, toTip).magnitude;
             Assert.Greater(off, 0.15f, "la punta debe desviarse de la recta de la empuñadura");
 
-            // Es fuerte y con barriga, pero no una bola: su vientre es ancho (más de 0,40 m) y no pasa de 1,3 veces el sayo del hidalgo (D77).
+            // Delgado y nervudo (D75, de nuevo el 2026-12-09): vientre estrecho, sin llegar a un palo, y nunca más ancho que el sayo del hidalgo.
             float guardWidth = parts.First(p => p.name == "Vientre").bounds.size.x;
             float playerWidth = _player.GetComponentsInChildren<Renderer>().First(p => p.name == "Sayo").bounds.size.x;
-            Assert.Greater(guardWidth, 0.40f, "el guardia tiene barriga");
-            Assert.Less(guardWidth, playerWidth * 1.3f, "pero sin exagerar");
+            Assert.Greater(guardWidth, 0.20f, "el guardia no es un palo");
+            Assert.Less(guardWidth, playerWidth, "pero es delgado");
 
             yield return new WaitForEndOfFrame();
             Vector3 target = _guard.transform.position + Vector3.up * 1.0f;

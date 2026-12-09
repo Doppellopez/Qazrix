@@ -1,0 +1,9 @@
+0,00	4,50	Torre de Bujaco
+7,50	12,00	Torre del Arco del Cristo
+15,00	19,50	Torre de los Pozos
+22,50	27,00	Torre Mochada
+30,00	34,50	Torre Redonda
+37,50	42,00	Torre del Aver o del Postigo
+45,00	49,50	Torre del Horno
+52,50	57,00	Torre de la Yerba
+60,00	64,50	Torre de los Púlpitos

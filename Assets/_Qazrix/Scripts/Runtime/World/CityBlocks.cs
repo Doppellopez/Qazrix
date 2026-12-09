@@ -256,6 +256,7 @@ namespace Qazrix.World
         // --- Malla V6 («Malla ciudad antigua»): la geometría son sus mallas tal cual; las huellas solo sirven a la lógica. ---
         [SerializeField] private GameObject buildingModel;
         [SerializeField] private GameObject wallModel;
+        [SerializeField] private GameObject wallTowersModel;
         [SerializeField] private TextAsset footprintData;
         [SerializeField] private MeshCollider groundCollider;
 
@@ -282,10 +283,12 @@ namespace Qazrix.World
         /// <summary>Índices de <see cref="Parts"/> que son muralla (solo con la malla V6).</summary>
         public IReadOnlyList<int> WallPartIds => _wallIds;
 
-        public void ConfigureModel(GameObject buildings, GameObject walls, TextAsset data, MeshCollider ground, Material wall)
+        public void ConfigureModel(GameObject buildings, GameObject walls, TextAsset data, MeshCollider ground, Material wall,
+            GameObject wallTowers = null)
         {
             buildingModel = buildings;
             wallModel = walls;
+            wallTowersModel = wallTowers;
             footprintData = data;
             groundCollider = ground;
             wallMaterial = wall;
@@ -356,7 +359,9 @@ namespace Qazrix.World
             var wallRoot = new GameObject("Ciudad_Muralla") { hideFlags = HideFlags.DontSave, isStatic = true };
             wallRoot.transform.SetParent(transform, false);
             wallRoot.AddComponent<UnbreachableWall>();
-            if (wallModel != null) AddModel(wallModel, "V6_Muralla", wallRoot.transform);
+            if (wallModel != null) AddModel(wallModel, "V6_Muralla", wallRoot.transform, 3f);
+            // Almenas, torres del lienzo y torres albarranas (Tools/Art/malla_v6/murallas_1229.py): mismo trato que la muralla.
+            if (wallTowersModel != null) AddModel(wallTowersModel, "V6_Muralla_Torres", wallRoot.transform);
             if (withColliders) AddBarrier(walls, wallRoot.transform);
 
             Func<double, double, float> ground = (x, z) => GroundAt((float)x, (float)z);
@@ -437,9 +442,10 @@ namespace Qazrix.World
             return false;
         }
 
-        private GameObject AddModel(GameObject source, string name, Transform parent)
+        private GameObject AddModel(GameObject source, string name, Transform parent, float uvMetres = 0f)
         {
             GameObject copy = Instantiate(source, parent, false);
+            if (uvMetres > 0f) AddTriplanarUvs(copy, uvMetres);
             copy.name = name;
             copy.transform.localRotation = ModelTurn * copy.transform.localRotation;
             foreach (Transform t in copy.GetComponentsInChildren<Transform>(true))
@@ -450,6 +456,53 @@ namespace Qazrix.World
                 if (withColliders && filter != null) t.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
             }
             return copy;
+        }
+
+        /// <summary>
+        /// Los FBX de la muralla de la V6 no traen UV: se copia cada malla con una proyección triplanar (la cara decide el plano)
+        /// a <paramref name="metres"/> metros por repetición de la textura, para que lleve la misma piedra que el resto.
+        /// </summary>
+        private void AddTriplanarUvs(GameObject root, float metres)
+        {
+            foreach (MeshFilter filter in root.GetComponentsInChildren<MeshFilter>(true))
+            {
+                Mesh source = filter.sharedMesh;
+                if (source == null || !source.isReadable) continue;
+                // Cada triángulo con sus tres vértices propios y la normal de su cara: así el plano de proyección es el mismo en los tres
+                // y las normales suavizadas de la importación no deforman la textura.
+                Vector3[] sv = source.vertices;
+                var vertices = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var mesh = new Mesh { name = source.name + "_uv", hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32 };
+                mesh.subMeshCount = source.subMeshCount;
+                var triangles = new List<int>[source.subMeshCount];
+                for (int sm = 0; sm < source.subMeshCount; sm++)
+                {
+                    int[] tri = source.GetTriangles(sm);
+                    triangles[sm] = new List<int>(tri.Length);
+                    for (int t = 0; t + 2 < tri.Length; t += 3)
+                    {
+                        Vector3 p0 = sv[tri[t]], p1 = sv[tri[t + 1]], p2 = sv[tri[t + 2]];
+                        Vector3 n = Vector3.Cross(p1 - p0, p2 - p0);
+                        float ax = Mathf.Abs(n.x), ay = Mathf.Abs(n.y), az = Mathf.Abs(n.z);
+                        foreach (Vector3 p in new[] { p0, p1, p2 })
+                        {
+                            triangles[sm].Add(vertices.Count);
+                            vertices.Add(p);
+                            uvs.Add(ay >= ax && ay >= az ? new Vector2(p.x, p.z) / metres
+                                  : ax >= az ? new Vector2(p.z, p.y) / metres : new Vector2(p.x, p.y) / metres);
+                        }
+                    }
+                }
+                mesh.SetVertices(vertices);
+                mesh.SetUVs(0, uvs);
+                for (int sm = 0; sm < triangles.Length; sm++) mesh.SetTriangles(triangles[sm], sm);
+                mesh.RecalculateNormals();
+                mesh.RecalculateTangents();
+                mesh.RecalculateBounds();
+                _meshes.Add(mesh);
+                filter.sharedMesh = mesh;
+            }
         }
 
         private void AddBarrier(List<BuildingPart> walls, Transform parent)
