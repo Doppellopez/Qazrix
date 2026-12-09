@@ -285,6 +285,14 @@ def recortar(nombre, verts, caras):
     return trozos
 
 
+# Torres de la muralla (murallas_1229.py): los edificios tambien se recortan bajo ellas.
+TORRES = QAZRIX / "Reports" / "QA" / "murallas_1229" / "huellas_torres.json"
+if TORRES.exists():
+    for lazo in json.load(open(TORRES)):
+        corte.append(([tuple(q) for q in lazo], min(q[0] for q in lazo), max(q[0] for q in lazo),
+                      min(q[1] for q in lazo), max(q[1] for q in lazo)))
+    print("TORRES: huellas de torre anadidas al recorte:", len(corte))
+
 cerca3, cerca8 = ampliar(mascara, 6), ampliar(mascara, 16)
 
 # Recinto de cada zona (suelo incluido): dentro, cualquier volumen diminuto sobra.

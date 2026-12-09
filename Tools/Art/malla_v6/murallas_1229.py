@@ -1,0 +1,454 @@
+"""Completa la muralla de la V6 (Caceres, 1229): almenas en toda la cortina, torres cuadradas del lienzo y torres albarranas.
+
+Ejecutar con Blender 5.3, sin abrir ningun .blend (no toca nada de la malla V6 ni del piloto):
+  blender -b -P Tools/Art/malla_v6/murallas_1229.py
+
+Entrada: Malla ciudad antigua/Malla V6 - completa/Caceres.obj (terreno, edificios y muralla de la V6).
+Salida: Assets/_Qazrix/Art/Environment/V6/V6_Muralla_Torres.fbx (mismo sistema de coordenadas que export_v6.py:
+        Unity de Z01 = (x_v6 + 6, z_v6 - 40, y_v6 - 102)) y Reports/QA/murallas_1229/plan.json con los emplazamientos.
+
+Criterio (a revisar con Jorge): la cortina es la hipotesis de la V4 (repair_wall.py) y no se mueve. Se anaden:
+  - almenas a ambos lados de toda la cortina (1 m de largo, 0,55 de grueso, 1,1 de alto);
+  - torres cuadradas del lienzo cada ~32 m, salvo donde el levantamiento ya trae torre o espigon;
+  - torres albarranas: exentas, a ~11 m delante del lienzo, unidas a su adarve por un puente de un arco. Se eligen donde el
+    levantamiento no trae ninguna torre exterior. Los emplazamientos son hipotesis de proyecto, no un dato historico.
+"""
+import bpy, bmesh, json, math
+from pathlib import Path
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import tessellate_polygon
+
+QAZRIX = Path(__file__).resolve().parents[3]
+OBJ = QAZRIX / "Malla ciudad antigua" / "Malla V6 - completa" / "Caceres.obj"
+ARTE = QAZRIX / "Assets" / "_Qazrix" / "Art" / "Environment" / "V6"
+PLAN = QAZRIX / "Reports" / "QA" / "murallas_1229"
+D = Vector((6.0, -102.0, -40.0))
+
+# Cortina hipotetica de la V4 (repair_wall.py): ejes en metros locales de la V6, anillo cerrado, 2,1 m de grueso y 7 m de alto.
+RING = [(-91, -94), (-84, -70), (-69, -20), (-57, -2), (-39, 29), (-27, 49), (-17, 68), (5, 103), (25, 136), (45, 168), (58, 187),
+        (72, 207), (93, 223), (110, 226), (132, 216), (155, 197), (178, 178), (201, 155), (223, 134), (239, 119), (237, 104),
+        (229, 79), (220, 52), (212, 25), (204, 0), (199, -26), (200, -52), (200, -77), (195, -105), (192, -123), (176, -118),
+        (163, -130), (148, -151), (136, -160), (110, -169), (89, -170), (64, -171), (43, -170), (24, -167), (2, -164), (-23, -159),
+        (-47, -151), (-70, -143), (-98, -133), (-91, -94)]
+WALL_BASE, WALL_H, WALL_W = -0.25, 7.0, 2.1       # como repair_wall.py: base = suelo - 0,25
+TOP = WALL_BASE + WALL_H                           # cota del adarve sobre el suelo
+TOWER_STEP, TOWER_W, TOWER_OUT, TOWER_IN, TOWER_UP = 32.0, 5.6, 3.8, 1.3, 3.2
+# 2026-12-09: Jorge corrigio que las torres nuevas del lienzo y las albarranas eran inventadas (emplazamiento geometrico, sin fuente).
+# Solo quedan las torres del levantamiento municipal; se ponen a False/0 y no se vuelven a activar sin una fuente por torre.
+TORRES_NUEVAS = False
+ALB_W, ALB_GAP, ALB_UP, ALB_COUNT = 6.4, 11.0, 5.8, 0
+BRIDGE_W = 2.2
+
+# ---------------------------------------------------------------- lectura de la V6
+V, objetos, actual = [], {}, None
+for linea in open(OBJ, encoding="utf-8"):
+    p = linea.split()
+    if not p:
+        continue
+    if p[0] == "o":
+        actual = objetos[p[1]] = {"mat": "", "caras": []}
+    elif p[0] == "v":
+        V.append(Vector((float(p[1]), float(p[2]), float(p[3]))))
+    elif p[0] == "usemtl":
+        actual["mat"] = p[1]
+    elif p[0] == "f":
+        actual["caras"].append([int(t.split("/")[0]) - 1 for t in p[1:]])
+
+
+def del_obj(nombre):
+    o = objetos[nombre]
+    ids = sorted({i for f in o["caras"] for i in f})
+    mapa = {i: n for n, i in enumerate(ids)}
+    return [V[i].copy() for i in ids], [[mapa[i] for i in f] for f in o["caras"]]
+
+
+def bvh(nombres):
+    verts, caras = [], []
+    for n in nombres:
+        v, c = del_obj(n)
+        caras += [[i + len(verts) for i in f] for f in c]
+        verts += v
+    return BVHTree.FromPolygons(verts, caras)
+
+
+terreno = bvh([n for n, o in objetos.items() if o["mat"] == "Terreno"])
+edificios = bvh([n for n, o in objetos.items() if o["mat"] not in ("Terreno", "Agua", "Muralla")])
+
+
+def suelo(x, y):
+    hit = terreno.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
+    return hit.z if hit else 0.0
+
+
+def ocupado(x, y):
+    """Hay un edificio de la V6 en (x, y) a mas de 1 m sobre el suelo."""
+    hit = edificios.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
+    return bool(hit) and hit.z > suelo(x, y) + 1.0
+
+
+# Torres que ya trae el levantamiento: volumenes compactos (3,5-20 m de lado) y altos (>= 10 m) de muralla que no son la cortina.
+torres_dato, torres_hull = [], []
+for nombre, o in objetos.items():
+    if o["mat"] != "Muralla" or "Cortina" in nombre:
+        continue
+    v, _ = del_obj(nombre)
+    dx = max(q.x for q in v) - min(q.x for q in v)
+    dy = max(q.y for q in v) - min(q.y for q in v)
+    alto = max(q.z for q in v) - min(q.z for q in v)
+    if alto >= 10.0 and 3.5 <= min(dx, dy) and max(dx, dy) <= 20.0:
+        torres_dato.append(Vector(((max(q.x for q in v) + min(q.x for q in v)) / 2, (max(q.y for q in v) + min(q.y for q in v)) / 2)))
+    if alto >= 8.0 and 3.5 <= min(dx, dy) and max(dx, dy) <= 20.0:
+        torres_hull.append((nombre, v))
+
+# ---------------------------------------------------------------- recorrido de la cortina
+P = [Vector(p) for p in RING]
+LONG = [0.0]
+for a, b in zip(P, P[1:]):
+    LONG.append(LONG[-1] + (b - a).length)
+TOTAL = LONG[-1]
+area = sum(a.x * b.y - b.x * a.y for a, b in zip(P, P[1:]))
+SENT = 1.0 if area > 0 else -1.0                  # antihorario: la normal exterior es (ty, -tx)
+
+
+def en(s):
+    """Punto, tangente y normal exterior de la cortina a distancia s del origen."""
+    s %= TOTAL
+    for k in range(len(P) - 1):
+        if LONG[k + 1] >= s:
+            a, b = P[k], P[k + 1]
+            t = (b - a).normalized()
+            return a + t * (s - LONG[k]), t, Vector((t.y, -t.x)) * SENT
+    return P[-1], (P[-1] - P[-2]).normalized(), Vector((0, 0))
+
+
+def distancia_a(p, puntos):
+    return min((p - q).length for q in puntos) if puntos else 1e9
+
+
+# ---------------------------------------------------------------- constructores de volumen
+class Malla:
+    def __init__(self, nombre):
+        self.nombre, self.v, self.f = nombre, [], []
+
+    def caja(self, c, t, n, z0, z1, a, dentro, fuera):
+        """Caja orientada: centro c, ancho total 2a a lo largo de t, de -dentro a +fuera a lo largo de n."""
+        esq = [c + t * (-a) + n * (-dentro), c + t * a + n * (-dentro), c + t * a + n * fuera, c + t * (-a) + n * fuera]
+        k = len(self.v)
+        self.v += [Vector((q.x, q.y, z0)) for q in esq] + [Vector((q.x, q.y, z1)) for q in esq]
+        self.f += [[k, k + 1, k + 2, k + 3], [k + 4, k + 5, k + 6, k + 7], [k, k + 1, k + 5, k + 4], [k + 1, k + 2, k + 6, k + 5],
+                   [k + 2, k + 3, k + 7, k + 6], [k + 3, k, k + 4, k + 7]]
+
+    def prisma(self, perfil, ancho, origen, u, w):
+        """Extruye un perfil (u, z) a lo ancho (w): origen + u*d + z; d = direccion del perfil, w = direccion transversal."""
+        tri = tessellate_polygon([[Vector((p[0], p[1], 0)) for p in perfil]])
+        k, m = len(self.v), len(perfil)
+        for lado in (-ancho / 2, ancho / 2):
+            for pu, pz in perfil:
+                q = origen + u * pu + w * lado
+                self.v.append(Vector((q.x, q.y, pz)))
+        self.f += [[k + a, k + b, k + c] for a, b, c in tri] + [[k + m + c, k + m + b, k + m + a] for a, b, c in tri]
+        self.f += [[k + i, k + (i + 1) % m, k + m + (i + 1) % m, k + m + i] for i in range(m)]
+
+
+def casco(pts):
+    """Casco convexo antihorario (Andrew) de una lista de Vector 2D."""
+    p = sorted({(round(q.x, 3), round(q.y, 3)) for q in pts})
+    if len(p) < 3:
+        return []
+    cruz = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    bajo, alto_ = [], []
+    for q in p:
+        while len(bajo) >= 2 and cruz(bajo[-2], bajo[-1], q) <= 0:
+            bajo.pop()
+        bajo.append(q)
+    for q in reversed(p):
+        while len(alto_) >= 2 and cruz(alto_[-2], alto_[-1], q) <= 0:
+            alto_.pop()
+        alto_.append(q)
+    return [Vector(q) for q in bajo[:-1] + alto_[:-1]]
+
+
+def poligono_puntos(h, crece):
+    n = len(h)
+    pts = []
+    for i in range(n):
+        a, b, c = h[i - 1], h[i], h[(i + 1) % n]
+        n1 = Vector(((b - a).y, -(b - a).x)).normalized()
+        n2 = Vector(((c - b).y, -(c - b).x)).normalized()
+        bis = n1 + n2
+        q = b + bis * (crece / max(0.3, bis.length_squared / 2.0))
+        pts.append([round(q.x, 2), round(q.y, 2)])
+    return pts
+
+
+def poligono(m, h, z0, z1, crece=0.0):
+    """Prisma sobre el casco h (antihorario), con tapa y fondo; crece = desplazamiento hacia fuera de las caras."""
+    n = len(h)
+    pts = []
+    for i in range(n):
+        a, b, c = h[i - 1], h[i], h[(i + 1) % n]
+        n1 = Vector(((b - a).y, -(b - a).x)).normalized()
+        n2 = Vector(((c - b).y, -(c - b).x)).normalized()
+        bis = (n1 + n2)
+        pts.append(b + bis * (crece / max(0.3, bis.length_squared / 2.0)) if crece else b)
+    k = len(m.v)
+    m.v += [Vector((q.x, q.y, z0)) for q in pts] + [Vector((q.x, q.y, z1)) for q in pts]
+    m.f += [[k + i, k + (i + 1) % n, k + n + (i + 1) % n, k + n + i] for i in range(n)]
+    m.f += [[k + n + i for i in range(n)], [k + i for i in reversed(range(n))]]
+
+
+def almenas_en_rectangulo(m, c, t, n, z, a, dentro, fuera, paso=1.7, retranqueo=0.3):
+    """Almenas sobre el borde de una torre (centro c, mitad de ancho a, de -dentro a +fuera), retranqueadas del borde."""
+    aa, di, fu = a - retranqueo, dentro - retranqueo, fuera - retranqueo
+    lados = [(c + n * fu, t, n, aa), (c - n * di, t, n, aa),                    # frente y trasera
+             (c + t * aa + n * ((fu - di) / 2), n, t, (fu + di) / 2), (c - t * aa + n * ((fu - di) / 2), n, t, (fu + di) / 2)]
+    for centro, along, perp, medio in lados:
+        cuantas = max(2, int(2 * medio / paso))
+        for i in range(cuantas):
+            q = centro + along * (-medio + (i + 0.5) * 2 * medio / cuantas)
+            m.caja(q, along, perp, z - 0.2, z + 1.1, 0.5, 0.27, 0.27)
+
+
+def saetera(c, t, n, z0, _):
+    """Saetera: ranura oscura de 0,18 x 1,2 m saliente 5 cm de la cara cuya normal exterior es n (centro c sobre la cara)."""
+    saeteras.caja(c, t, n, z0, z0 + 1.2, 0.09, 0.1, 0.05)
+
+
+# ---------------------------------------------------------------- emplazamientos
+albarranas, torres, muerto = [], [], []   # (s, centro, t, n)
+
+
+def libre_exterior(c, t, n, a, fuera, dentro=0.0):
+    for i in (-1, 0, 1):
+        for j in (0.0, 0.5, 1.0):
+            q = c + t * (a * i) + n * (fuera * j - dentro * (1 - j))
+            if ocupado(q.x, q.y):
+                return False
+    return True
+
+
+# Albarranas: los puntos del anillo mas lejos de cualquier torre del levantamiento, con sitio libre y separadas entre si.
+cand = []
+s = 0.0
+while s < TOTAL:
+    c, t, n = en(s)
+    centro = c + n * ALB_GAP
+    if libre_exterior(centro, t, n, ALB_W / 2, ALB_W / 2 + 0.5, ALB_W / 2 + 0.5) and not ocupado(c.x, c.y):
+        cand.append((distancia_a(c, torres_dato), s))
+    s += 2.0
+cand.sort(reverse=True)
+for d, s in cand:
+    if len(albarranas) >= ALB_COUNT or d < 28.0:
+        break
+    c, t, n = en(s)
+    if all(min(abs(s - q[0]), TOTAL - abs(s - q[0])) > 85.0 for q in albarranas):
+        albarranas.append((s, c, t, n))
+
+# Torres del lienzo: una cada ~32 m donde no haya torre del levantamiento (20 m) ni albarrana (puente, 14 m).
+s = 5.0
+while TORRES_NUEVAS and s < TOTAL - 8.0:
+    for desvio in (0.0, 4.0, -4.0, 8.0, -8.0):
+        c, t, n = en(s + desvio)
+        if distancia_a(c, torres_dato) < 20.0 or any(abs((s + desvio) - q[0]) < 14.0 for q in albarranas):
+            continue
+        if not libre_exterior(c + n * ((TOWER_OUT - TOWER_IN) / 2), t, n, TOWER_W / 2, TOWER_OUT + 0.4, 0.0):
+            continue
+        torres.append((s + desvio, c, t, n))
+        break
+    s += TOWER_STEP
+
+# ---------------------------------------------------------------- geometria
+huellas_torres = []     # huellas (V6, antihorarias) de todas las torres, 0,3 m mas grandes: export_v6.py recorta los edificios bajo ellas
+muro = Malla("Muralla_Torres")
+almenas = Malla("Muralla_Almenas")
+alb = Malla("Muralla_Albarranas")
+saeteras = Malla("Muralla_Saeteras")
+puentes = Malla("Muralla_Puentes")
+en_torre = [(q[0], 3.6) for q in torres] + [(q[0], 3.9) for q in albarranas]
+
+# almenas en la cortina (dos hileras a 0,78 m del eje)
+s = 0.4
+while s < TOTAL:
+    if not any(min(abs(s - e), TOTAL - abs(s - e)) < r for e, r in en_torre):
+        c, t, n = en(s)
+        z = suelo(c.x, c.y) + TOP
+        for lado in (-1, 1):
+            almenas.caja(c + n * (0.78 * lado), t, n, z - 0.25, z + 1.1, 0.5, 0.27, 0.27)
+    s += 1.9
+
+# torres del lienzo: cuerpo, losa volada y almenas
+for s, c, t, n in torres:
+    esq = [c + t * i * TOWER_W / 2 + n * j for i in (-1, 1) for j in (-TOWER_IN, TOWER_OUT)]
+    base = min(suelo(q.x, q.y) for q in esq + [c]) - 1.5
+    cima = suelo(c.x, c.y) + TOP + TOWER_UP
+    muro.caja(c, t, n, base, cima, TOWER_W / 2, TOWER_IN, TOWER_OUT)
+    huellas_torres.append([[round(q.x, 2), round(q.y, 2)] for q in
+                           (c + t * (-TOWER_W / 2 - 0.3) + n * (-TOWER_IN - 0.3), c + t * (TOWER_W / 2 + 0.3) + n * (-TOWER_IN - 0.3),
+                            c + t * (TOWER_W / 2 + 0.3) + n * (TOWER_OUT + 0.3), c + t * (-TOWER_W / 2 - 0.3) + n * (TOWER_OUT + 0.3))])
+    muro.caja(c, t, n, cima, cima + 0.55, TOWER_W / 2 + 0.3, TOWER_IN + 0.3, TOWER_OUT + 0.3)
+    almenas_en_rectangulo(almenas, c, t, n, cima + 0.55, TOWER_W / 2 + 0.05, TOWER_IN + 0.05, TOWER_OUT + 0.05)
+    z0 = suelo(c.x, c.y) + TOP + 0.9
+    saetera(c + n * TOWER_OUT, t, n, z0, 0.0)                                       # al frente
+    for sg in (-1, 1):                                                              # y a los lados
+        saetera(c + t * (sg * TOWER_W / 2) + n * ((TOWER_OUT - TOWER_IN) / 2), n, t * sg, z0, 0.0)
+
+# Torres con nombre y fuente. Posicion: coordenadas oficiales de turismo.caceres.es (Ayuntamiento) pasadas a UTM 29N local de la V6;
+# cada una se empareja con la torre del levantamiento mas cercana (a menos de 8 m). Almenas por cara y remate segun las fichas:
+#   Horno: cuadrada, 6 almenas por cara; Yerba: cuadrada, 5; Redonda: octogonal, 3 por lado; Cristo: cubica, 4 por cara;
+#   Mochada (desmochada): octogonal, sin almenas ni remate; Pozos: sin remate (solo queda la terraza).
+# Fuentes: es.hispanopedia.com/wiki/Muralla_de_C%C3%A1ceres, sig.caceres.es (ficha torreYerba), chdetrujillo.com (torres monumentales).
+NOMBRADAS = [("Horno", (-28.1, 52.5), 6, True), ("Yerba", (-3.8, 117.4), 5, True), ("Pozos", (195.1, -128.7), 0, False),
+             ("Redonda", (-115.3, -139.1), 3, True), ("Mochada", (86.5, -186.6), 0, False), ("Arco del Cristo", (204.1, -0.6), 4, True)]
+nombres_usados = []
+ganadora = {}           # para cada nombre, la huella mas cercana a su coordenada (las demas piezas del conjunto no llevan su regla)
+previas = []
+for nombre, v in torres_hull:
+    hh = casco([Vector((q.x, q.y)) for q in v])
+    if len(hh) >= 3:
+        cc = sum(hh, Vector((0, 0))) / len(hh)
+        if any((cc - o).length < 3.0 for o in previas):      # misma deduplicacion que el bucle de abajo
+            continue
+        previas.append(cc)
+        for q in NOMBRADAS:
+            d = (cc - Vector(q[1])).length
+            if d < 8.0 and d < ganadora.get(q[0], (9e9, None))[0]:
+                ganadora[q[0]] = (d, nombre)
+
+
+def nombrada(cen):
+    mejor = min(NOMBRADAS, key=lambda q: (cen - Vector(q[1])).length)
+    return mejor if (cen - Vector(mejor[1])).length < 8.0 else None
+
+
+# torres del levantamiento: se cierran (casco extruido 3 cm hacia fuera hasta la cima y tapa), se coronan y llevan saeteras
+remates = Malla("Muralla_Remates")
+hechas = []
+for nombre, v in torres_hull:
+    h = casco([Vector((q.x, q.y)) for q in v])
+    if len(h) < 3:
+        continue
+    cen = sum(h, Vector((0, 0))) / len(h)
+    if any((cen - o).length < 3.0 for o in hechas):
+        continue
+    hechas.append(cen)
+    zmax = max(q.z for q in v)
+    zmin = min(min(q.z for q in v), min(suelo(p.x, p.y) for p in h)) - 1.0
+    poligono(remates, h, zmin, zmax + 0.02, 0.03)
+    huellas_torres.append(poligono_puntos(h, 0.3))
+    nom = nombrada(cen)
+    if nom and ganadora.get(nom[0], (0, None))[1] != nombre:
+        nom = None
+    corona = nom[3] if nom else True
+    por_cara = nom[2] if nom else 0
+    if nom:
+        nombres_usados.append(nom[0])
+    if corona:
+        poligono(remates, h, zmax, zmax + 0.55, 0.28)                   # losa volada
+    for i in range(len(h)):
+        a, b = h[i], h[(i + 1) % len(h)]
+        e = b - a
+        largo = e.length
+        if largo < 1.2:
+            continue
+        t = e / largo
+        no = Vector((t.y, -t.x))
+        cuantas = por_cara if por_cara else max(2, int((largo - 0.6) / 1.7))
+        for j in range(cuantas if corona else 0):
+            q = a + t * (0.3 + (j + 0.5) * (largo - 0.6) / cuantas) - no * 0.05
+            almenas.caja(q, t, no, zmax + 0.35, zmax + 1.65, 0.5 if not por_cara else min(0.5, (largo - 0.6) / cuantas * 0.5), 0.27, 0.27)
+        if largo >= 2.5:
+            mid = a + t * (largo / 2) + no * 0.03
+            for zq in ([zmax - 3.3] + ([zmax - 6.6] if zmax - zmin > 11.0 else [])):
+                saeteras.caja(mid, t, no, zq, zq + 1.2, 0.09, 0.1, 0.05)
+
+# albarranas: torre exenta mas alta y puente de un arco hasta el adarve
+for s, c, t, n in albarranas:
+    centro = c + n * ALB_GAP
+    a = ALB_W / 2
+    esq = [centro + t * i * a + n * j * a for i in (-1, 1) for j in (-1, 1)]
+    base = min(suelo(q.x, q.y) for q in esq + [centro]) - 1.5
+    cima = suelo(c.x, c.y) + TOP + ALB_UP
+    alb.caja(centro, t, n, base, cima, a, a, a)
+    huellas_torres.append([[round(q.x, 2), round(q.y, 2)] for q in
+                           (centro + t * (-a - 0.4) + n * (-a - 0.4), centro + t * (a + 0.4) + n * (-a - 0.4),
+                            centro + t * (a + 0.4) + n * (a + 0.4), centro + t * (-a - 0.4) + n * (a + 0.4))])
+    alb.caja(centro, t, n, cima, cima + 0.7, a + 0.4, a + 0.4, a + 0.4)             # losa volada (matacanes)
+    almenas_en_rectangulo(almenas, centro, t, n, cima + 0.7, a + 0.15, a + 0.15, a + 0.15)
+    for zq in (suelo(c.x, c.y) + TOP + 0.9, suelo(c.x, c.y) + TOP + 3.3):
+        for off in (-1.3, 1.3):
+            saetera(centro + n * a + t * off, t, n, zq, 0.0)
+        for sg in (-1, 1):
+            saetera(centro + t * (sg * a), n, t * sg, zq, 0.0)
+        saetera(centro - n * a + t * 1.3, t, -n, zq, 0.0)
+        saetera(centro - n * a - t * 1.3, t, -n, zq, 0.0)
+    # puente: del paramento exterior de la cortina (u = 0) a la cara de la torre (u = largo)
+    u0 = WALL_W / 2 - 0.3
+    largo = ALB_GAP - a - u0
+    z_adarve = suelo(c.x, c.y) + TOP
+    z_base = min(suelo(*(c + n * (u0 + x)).xy) for x in (0.0, largo / 2, largo)) - 1.2
+    z_arranque = z_adarve - 2.5
+    z_base = min(z_base, z_arranque - 0.4)
+    ax, bz = (largo - 2.0) / 2, 1.5
+    perfil = [(0.0, z_base), (0.0, z_adarve), (largo, z_adarve), (largo, z_base), (largo - 1.0, z_base), (largo - 1.0, z_arranque)]
+    for g in range(15, 180, 15):                   # intrados del arco, de derecha a izquierda
+        ang = math.radians(g)
+        perfil.append((largo / 2 + ax * math.cos(ang), z_arranque + bz * math.sin(ang)))
+    perfil += [(1.0, z_arranque), (1.0, z_base)]
+    puentes.prisma(perfil, BRIDGE_W, c + n * u0, n, t)
+    # antepechos del puente
+    for lado in (-1, 1):
+        almenas.caja(c + n * (u0 + largo / 2) + t * (BRIDGE_W / 2 - 0.2) * lado, n, t, z_adarve - 0.1, z_adarve + 0.9, largo / 2, 0.2, 0.2)
+
+# ---------------------------------------------------------------- escena y FBX
+bpy.ops.wm.read_factory_settings(use_empty=True)
+mat = bpy.data.materials.new("V6_muralla")
+mat_saetera = bpy.data.materials.new("V6_saetera")
+salida = bpy.data.collections.new("Muralla_1229")
+bpy.context.scene.collection.children.link(salida)
+objs = []
+for m in (muro, almenas, alb, puentes, saeteras, remates):
+    if not m.f:
+        continue
+    me = bpy.data.meshes.new(m.nombre)
+    me.from_pydata([v + D for v in m.v], [], m.f)
+    me.update()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # UV de proyeccion triplanar en metros del mundo: 3 m por repeticion de la textura de piedra (como la muralla del juego)
+    uv = bm.loops.layers.uv.new("UVMap")
+    for cara in bm.faces:
+        nx, ny, nz = abs(cara.normal.x), abs(cara.normal.y), abs(cara.normal.z)
+        for lazo in cara.loops:
+            p = lazo.vert.co + D
+            u, v = (p.y, p.z) if nx >= ny and nx >= nz else (p.x, p.z) if ny >= nz else (p.x, p.y)
+            lazo[uv].uv = (u / 3.0, v / 3.0)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat_saetera if m is saeteras else mat)
+    o = bpy.data.objects.new(m.nombre, me)
+    salida.objects.link(o)
+    objs.append(o)
+bpy.ops.object.select_all(action="DESELECT")
+for o in objs:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = objs[0]
+bpy.ops.export_scene.fbx(
+    filepath=str(ARTE / "V6_Muralla_Torres.fbx"), use_selection=True, object_types={"MESH"},
+    apply_unit_scale=True, apply_scale_options="FBX_SCALE_UNITS", global_scale=1.0,
+    axis_forward="-Z", axis_up="Y", use_space_transform=True, bake_space_transform=True,
+    mesh_smooth_type="FACE", use_tspace=False, path_mode="STRIP", embed_textures=False,
+    add_leaf_bones=False, bake_anim=False, use_custom_props=False)
+
+PLAN.mkdir(parents=True, exist_ok=True)
+json.dump(huellas_torres, open(PLAN / "huellas_torres.json", "w"))
+unity = lambda q: [round(q.x + D.x, 1), round(q.y + D.y, 1)]      # (x_v6 + 6, y_v6 - 102) = (x, z) de Unity antes del giro del modelo
+json.dump({
+    "cortina_m": round(TOTAL, 1),
+    "torres_del_levantamiento": [[round(q.x, 1), round(q.y, 1)] for q in torres_dato],
+    "torres_del_lienzo": [{"s": round(s, 1), "v6": [round(c.x, 1), round(c.y, 1)]} for s, c, t, n in torres],
+    "albarranas": [{"s": round(s, 1), "v6": [round((c + n * ALB_GAP).x, 1), round((c + n * ALB_GAP).y, 1)]} for s, c, t, n in albarranas],
+}, open(PLAN / "plan.json", "w"), indent=1)
+print(f"[murallas_1229] cortina {TOTAL:.0f} m; torres del levantamiento {len(torres_dato)}; torres nuevas del lienzo {len(torres)}; "
+      f"albarranas nuevas {len(albarranas)}; almenas {len(almenas.f) // 6}; vertices {sum(len(m.v) for m in (muro, almenas, alb, puentes, saeteras, remates))}; torres cerradas {len(hechas)}; con nombre {sorted(nombres_usados)}")

@@ -59,9 +59,11 @@ namespace Qazrix.EditorTools
             Physics.SyncTransforms();
 
             GameObject buildings = Import("V6_Edificios.fbx", ("V6_edificio", building));
-            GameObject walls = Import("V6_Muralla.fbx", ("V6_muralla", wall));
+            GameObject walls = Import("V6_Muralla.fbx", ("V6_muralla", CityWallMaterial.Ensure()));
+            GameObject wallTowers = Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
+                ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)));
             var city = new GameObject(Z01GeoBuilder.CityName).AddComponent<CityBlocks>();
-            city.ConfigureModel(buildings, walls, AssetDatabase.LoadAssetAtPath<TextAsset>(FootprintsPath), groundCollider, building);
+            city.ConfigureModel(buildings, walls, AssetDatabase.LoadAssetAtPath<TextAsset>(FootprintsPath), groundCollider, building, wallTowers);
             city.SetDoors(new[] { MapPoints.OldAlcazar });
             city.Build();
             EditorUtility.SetDirty(city);

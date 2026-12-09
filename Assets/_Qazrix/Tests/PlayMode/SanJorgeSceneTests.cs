@@ -22,6 +22,7 @@ namespace Qazrix.Tests.PlayMode
             SceneManager.LoadScene(ScenePath, LoadSceneMode.Single);
             for (int i = 0; i < 10; i++) yield return null;
             Physics.SyncTransforms();
+            if (GameObject.Find("SJ_san_jorge_estatuilla") == null) Assert.Ignore("San Jorge se retiró de Z01 por decisión de Jorge (archivado en Design/…/qazrix_integracion); el test vuelve cuando se reintegre.");
 
 #if UNITY_EDITOR
             SanJorgeData data = SanJorgeData.Parse(UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(DataPath).text);
