@@ -1,9 +1,19 @@
-0,00	4,50	Torre de Bujaco
-7,50	12,00	Torre del Arco del Cristo
-15,00	19,50	Torre de los Pozos
-22,50	27,00	Torre Mochada
-30,00	34,50	Torre Redonda
-37,50	42,00	Torre del Aver o del Postigo
-45,00	49,50	Torre del Horno
-52,50	57,00	Torre de la Yerba
-60,00	64,50	Torre de los Púlpitos
+0,00	2,60	Torre de Bujaco
+4,20	6,80	Torre sin nombre en las fuentes
+8,40	11,00	Torre del Socorro
+12,60	15,20	Torre del Aire
+16,80	19,40	Torre sin nombre en las fuentes
+21,00	23,60	Torre sin nombre en las fuentes
+25,20	27,80	Torre del Arco del Cristo
+29,40	32,00	Torre del Río
+33,60	36,20	Torre de los Pozos
+37,80	40,40	Torre del Olivar
+42,00	44,60	Torre a la entrada del Olivar
+46,20	48,80	Torre Mochada
+50,40	53,00	Torre Redonda
+54,60	57,20	Torre del Aver
+58,80	61,40	Torre sin nombre en las fuentes
+63,00	65,60	Torre del Postigo de Santa Ana
+67,20	69,80	Torre del Horno
+71,40	74,00	Torre de la Yerba
+75,60	78,20	Torre de los Púlpitos
