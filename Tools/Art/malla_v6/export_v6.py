@@ -9,7 +9,10 @@ y las siete zonas detalladas. Coordenadas Unity de Z01 = (x_v6 + 6, z_v6 - 40, y
 import bpy, bmesh, json, math, shutil
 import numpy as np
 from collections import defaultdict
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plantas_plano import PLANTAS, PIEZAS, meter_dentro
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
@@ -68,6 +71,19 @@ for nombre, o in objetos.items():
             quitados += 1
             continue
     volumenes.append((nombre, o["mat"] == "Muralla", verts, caras))
+
+# Entre la torre de los Pulpitos y Bujaco el lienzo hipotetico duplica, desalineado, la muralla del Arco de la Estrella: fuera.
+for n, (nombre, muro, verts, caras) in enumerate(volumenes):
+    if "Cortina" in nombre:
+        centros = [sum((verts[i] for i in f), Vector()) / len(f) for f in caras]
+        volumenes[n] = (nombre, muro, verts, [f for f, c in zip(caras, centros) if not (136.5 < c.y < 183 and 20 < c.x < 60)])
+
+# Torres ajustadas al plano: sus piezas macizas se meten dentro de la planta nueva (siguen contando para el juego).
+de_torre = {pieza: PLANTAS[torre] for torre, piezas in PIEZAS.items() for pieza in piezas}
+for nombre, muro, verts, caras in volumenes:
+    if nombre in de_torre:
+        for q in verts:
+            q.x, q.y = meter_dentro(q.x, q.y, de_torre[nombre])
 
 # ---------------------------------------------------------------- recorte bajo los edificios singulares
 tv, tc = del_obj(next(n for n, o in objetos.items() if o["mat"] == "Terreno"))

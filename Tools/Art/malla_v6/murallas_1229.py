@@ -14,7 +14,10 @@ Criterio (a revisar con Jorge): la cortina es la hipotesis de la V4 (repair_wall
     levantamiento no trae ninguna torre exterior. Los emplazamientos son hipotesis de proyecto, no un dato historico.
 """
 import bpy, bmesh, json, math, random
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plantas_plano import PLANTAS
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import tessellate_polygon
@@ -262,16 +265,62 @@ while TORRES_NUEVAS and s < TOTAL - 8.0:
 huellas_torres = []     # huellas (V6, antihorarias) de todas las torres, 0,3 m mas grandes: export_v6.py recorta los edificios bajo ellas
 muro = Malla("Muralla_Torres")
 almenas = Malla("Muralla_Almenas")
+remates = Malla("Muralla_Remates")
+sillar = Malla("Muralla_Sillar")
+del_arco = Malla("Muralla_Arco")
+tapial = Malla("Muralla_Tapial")
 alb = Malla("Muralla_Albarranas")
 saeteras = Malla("Muralla_Saeteras")
 puentes = Malla("Muralla_Puentes")
 en_torre = [(q[0], 3.6) for q in torres] + [(q[0], 3.9) for q in albarranas]
+
+# Cuerpo real del lienzo: el de V6_Muralla.fbx (export_v6.py), con los huecos de las zonas. Sin cuerpo no hay almenas ni capas.
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.fbx(filepath=str(ARTE / "V6_Muralla.fbx"))
+_v, _f = [], []
+for o in bpy.data.objects:
+    if o.type == "MESH" and "Cortina" in o.name:
+        k = len(_v)
+        _v += [o.matrix_world @ q.co - D for q in o.data.vertices]
+        _f += [[k + i for i in poli.vertices] for poli in o.data.polygons]
+cuerpo = BVHTree.FromPolygons(_v, _f)
+
+
+def con_cuerpo(c):
+    return cuerpo.ray_cast(Vector((c.x, c.y, 500.0)), Vector((0, 0, -1)))[0] is not None
+
+
+# Tres epocas (idea de Jorge, 2026-12-10): basamento de sillares romanos en todo el lienzo; tapial almohade junto a las torres
+# de adobe; y por encima, la mamposteria y las almenas rehechas por los cristianos (el cuerpo de siempre, que queda a la vista).
+TORRES_DE_TAPIAL = [(-34, 57), (-6.6, 111), (195, -127), (90, -191), (-71, 10), (-98, -69), (147, -170), (160, -141),
+                    (208, -24), (218, 155)]
+ALCANCE_TAPIAL, PASO, PIEL = 28.0, 1.0, 1.09
+s = PASO / 2
+while s < TOTAL:
+    c, t, n = en(s)
+    if con_cuerpo(c):
+        piso = suelo(c.x, c.y)
+        azar = random.Random(1229 + int(s // 3.0))                       # tramos de 3 m: bordes quebrados, no una raya
+        romano = piso + 0.55 * azar.choice((3, 3, 4))
+        sillar.caja(c, t, n, piso - 0.8, romano, PASO / 2 + 0.05, PIEL + 0.03, PIEL + 0.03)
+        cerca = min((c - Vector(q)).length for q in TORRES_DE_TAPIAL)
+        if cerca < ALCANCE_TAPIAL:
+            reparo = azar.uniform(1.0, 2.2)                              # cuanto rehicieron los cristianos por arriba
+            if cerca > ALCANCE_TAPIAL - 7.0:                             # hacia el final del tramo el tapial se pierde
+                reparo += (cerca - (ALCANCE_TAPIAL - 7.0)) * 0.55
+            cima_tapial = piso + TOP - reparo
+            if cima_tapial > romano + 0.4:
+                tapial.caja(c, t, n, romano - 0.05, cima_tapial, PASO / 2 + 0.05, PIEL, PIEL)
+    s += PASO
 
 # almenas en la cortina (dos hileras a 0,78 m del eje)
 s = 0.4
 while s < TOTAL:
     if not any(min(abs(s - e), TOTAL - abs(s - e)) < r for e, r in en_torre):
         c, t, n = en(s)
+        if not con_cuerpo(c):
+            s += 1.9
+            continue
         z = suelo(c.x, c.y) + TOP
         for lado in (-1, 1):
             almenas.caja(c + n * (0.78 * lado), t, n, z - 0.25, z + 1.1, 0.5, 0.27, 0.27)
@@ -321,8 +370,6 @@ def nombrada(cen):
 # Fotos y autores en Photos/Albarranas_Commons/fuentes.md; solo se miran formas, no se copian pixeles. Se ven en las fotos: numero de
 # almenas por cara, remate, ventanas, arco y puerta, mechinales y tipo de fabrica. Plantas y alturas: volumenes del levantamiento.
 # Las medidas de huecos y almenas son estimadas a ojo. Pozos y Mochada muestran su estado posterior (sin almenas), no el de 1229.
-remates = Malla("Muralla_Remates")
-tapial = Malla("Muralla_Tapial")
 azar = random.Random(1229)
 
 
@@ -448,7 +495,7 @@ for nombre, (piezas, lados, fabrica, talud, por_cara, zocalo) in FOTOGRAFIADAS.i
         if dentro and abs(max(q.z for q in v_otra) - cima) < 1.0:
             piezas.append(otra)
     print("[torre]", nombre, piezas)
-    h = planta(piezas, lados)
+    h = [Vector(q) for q in PLANTAS[nombre]] if nombre in PLANTAS else planta(piezas, lados)
     zmax = max(q.z for n in piezas for q in del_obj(n)[0]) + 0.05
     suelos = [suelo(q.x, q.y) for q in h]
     z0, pie = min(suelos) - 1.0, sum(suelos) / len(suelos)
@@ -535,6 +582,32 @@ for nombre, centro, lado, fabrica in (("Aire", (218.0, 155.4), 8.0, tapial), ("S
 # piezas del levantamiento que no llevan almenas porque en las fotos no las hay
 SIN_CORONA = {"Muralla_035_0", "Muralla_085_0", "Muralla_009_0", "Muralla_028_0", "Muralla_029_0"}
 
+# La torre de Bujaco (con matacanes, balcon, esquinas de silleria y almenas en piramide) la pone la zona del Arco de la
+# Estrella. La extrusion de esta pieza del levantamiento la tapaba por delante con una carcasa lisa.
+DE_LA_ZONA = {"Muralla_135_0"}
+
+# El Arco de la Estrella es un hueco EN la muralla (correccion de Jorge, 2026-12-10). Las extrusiones de estas piezas metian el
+# lienzo sur en el vano y rellenaban en triangulo los recodos del norte: en su lugar van lienzos rectos que entran en el muro
+# del arco (zona) a ras de su cara. El vano va de 141,3 a 148,8 m medidos a lo largo del muro, que ocupa de 49,7 a 52,9 m.
+DE_LA_ZONA |= {"Muralla_046_0", "Muralla_115_0", "Muralla_116_0", "Muralla_117_0", "Muralla_123_0"}
+for desde, hasta, grueso, cima in (((27.8, 137.5), (37.4, 145.55), 3.0, 46.9),      # Pulpitos -> jamba sur del arco
+                                   ((45.4, 157.4), (49.8, 171.6), 3.0, 46.9),       # muro del arco -> recodo norte
+                                   ((49.8, 171.4), (41.4, 176.3), 2.4, 45.4),       # recodo -> Bujaco
+                                   ((49.8, 171.4), (55.6, 181.4), 2.4, 45.4)):      # recodo -> lienzo norte
+    a, z_ = Vector(desde), Vector(hasta)
+    t = (z_ - a).normalized()
+    no = Vector((-t.y, t.x))
+    largo = (z_ - a).length
+    medio = (a + z_) / 2
+    pie = min(suelo(a.x, a.y), suelo(z_.x, z_.y))
+    del_arco.caja(medio, t, no, pie - 1.0, cima, largo / 2, grueso / 2, grueso / 2)
+    sillar.caja(medio, t, no, pie - 1.0, pie + 1.65, largo / 2, grueso / 2 + 0.07, grueso / 2 + 0.07)
+    cuantas = max(1, int(largo / 1.9))
+    for j in range(cuantas):
+        c = a + t * ((j + 0.5) * largo / cuantas)
+        for lado in (-1, 1):
+            del_arco.caja(c + no * ((grueso / 2 - 0.27) * lado), t, no, cima - 0.05, cima + 1.1, 0.5, 0.27, 0.27)
+
 # torres del levantamiento: se cierran (casco extruido 3 cm hacia fuera hasta la cima y tapa), se coronan y llevan saeteras
 # las piezas duplicadas de una torre rehecha no se vuelven a extruir (taparian la fabrica nueva)
 hechas = []
@@ -544,7 +617,7 @@ for pieza in rehechas:
 cerradas_antes = len(hechas)
 for nombre, v in torres_hull:
     h = casco([Vector((q.x, q.y)) for q in v])
-    if nombre in rehechas:
+    if nombre in rehechas or nombre in DE_LA_ZONA:
         continue
     if len(h) < 3:
         continue
@@ -555,6 +628,9 @@ for nombre, v in torres_hull:
     zmax = max(q.z for q in v)
     zmin = min(min(q.z for q in v), min(suelo(p.x, p.y) for p in h)) - 1.0
     poligono(remates, h, zmin, zmax + 0.02, 0.03)
+    romano = sum(suelo(p.x, p.y) for p in h) / len(h) + 1.65
+    if romano < zmax - 1.5:
+        poligono(sillar, h, zmin, romano, 0.07)
     huellas_torres.append(poligono_puntos(h, 0.3))
     nom = nombrada(cen)
     if nom and ganadora.get(nom[0], (0, None))[1] != nombre:
@@ -625,10 +701,12 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 mat = bpy.data.materials.new("V6_muralla")
 mat_saetera = bpy.data.materials.new("V6_saetera")
 mat_tapial = bpy.data.materials.new("V6_tapial")
+mat_sillar = bpy.data.materials.new("V6_sillar")
+mat_arco = bpy.data.materials.new("V6_arco")
 salida = bpy.data.collections.new("Muralla_1229")
 bpy.context.scene.collection.children.link(salida)
 objs = []
-for m in (muro, almenas, alb, puentes, saeteras, remates, tapial):
+for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco):
     if not m.f:
         continue
     me = bpy.data.meshes.new(m.nombre)
@@ -638,7 +716,7 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial):
     bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     # UV de proyeccion triplanar en metros del mundo: 3 m por repeticion en la piedra y 24 m en el tapial (sin mosaico visible)
-    metros = 24.0 if m is tapial else 3.0
+    metros = 24.0 if m is tapial or m is sillar else 12.8 if m is del_arco else 3.0
     uv = bm.loops.layers.uv.new("UVMap")
     for cara in bm.faces:
         nx, ny, nz = abs(cara.normal.x), abs(cara.normal.y), abs(cara.normal.z)
@@ -648,7 +726,7 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial):
             lazo[uv].uv = (u / metros, v / metros)
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mat_saetera if m is saeteras else mat_tapial if m is tapial else mat)
+    me.materials.append(mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
     o = bpy.data.objects.new(m.nombre, me)
     salida.objects.link(o)
     objs.append(o)
