@@ -366,6 +366,7 @@ namespace Qazrix.World
 
             Func<double, double, float> ground = (x, z) => GroundAt((float)x, (float)z);
             _doors.Clear();
+            var facades = new List<MeshFilter>();
             foreach (Vector2 point in doorPoints)
             {
                 DoorPlacement door = FindFreeDoor(point, walls, ground);
@@ -388,12 +389,17 @@ namespace Qazrix.World
                     Mesh mesh = MeshOf("V6_Edificio_con_puerta", vertices, chunk.Uvs, triangles.ToArray());
                     var go = new GameObject(mesh.name) { hideFlags = HideFlags.DontSave, isStatic = true };
                     go.transform.SetParent(transform, false);
-                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var doorFilter = go.AddComponent<MeshFilter>();
+                    doorFilter.sharedMesh = mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterial = wallMaterial;
                     if (withColliders) go.AddComponent<MeshCollider>().sharedMesh = mesh;
+                    facades.Add(doorFilter);
                 }
                 BuildDoor(door);
             }
+
+            foreach (MeshFilter filter in buildings.GetComponentsInChildren<MeshFilter>()) facades.Add(filter);
+            AddFacadeUvs(facades);
 
             ChunkCount = GetComponentsInChildren<MeshFilter>().Length;
             int total = 0;
@@ -497,6 +503,141 @@ namespace Qazrix.World
                 mesh.SetVertices(vertices);
                 mesh.SetUVs(0, uvs);
                 for (int sm = 0; sm < triangles.Length; sm++) mesh.SetTriangles(triangles[sm], sm);
+                mesh.RecalculateNormals();
+                mesh.RecalculateTangents();
+                mesh.RecalculateBounds();
+                _meshes.Add(mesh);
+                filter.sharedMesh = mesh;
+            }
+        }
+
+        /// <summary>
+        /// Textura de fachada: 8,1 x 30 m, se repite a lo ancho y no a lo alto. El suelo está a 6 m del borde de abajo.
+        /// </summary>
+        private const float FacadeWidth = 8.1f, FacadeHeight = 30f, FacadeBelowGround = 6f;
+
+        private sealed class FacadeFace
+        {
+            public Vector3 Normal, Right, A, B; // A y B: extremos izquierdo y derecho
+            public float Ground;
+            public bool Done;
+            public Vector3[] City;
+            public Vector2[] Uvs;
+            public readonly List<int> Corners = new List<int>();
+        }
+
+        /// <summary>
+        /// UV de fachada de los edificios. Los tramos seguidos en una misma línea, aunque sean de volúmenes distintos,
+        /// comparten origen a lo ancho y cota (se escalona si el suelo cambia más de 1,2 m). Las azoteas usan la zona lisa.
+        /// </summary>
+        private void AddFacadeUvs(List<MeshFilter> filters)
+        {
+            var walls = new List<FacadeFace>();
+            var meshes = new List<(MeshFilter Filter, Vector3[] Vertices, Vector2[] Uvs)>();
+            foreach (MeshFilter filter in filters)
+            {
+                Mesh source = filter.sharedMesh;
+                if (source == null || !source.isReadable) continue;
+                Vector3[] sv = source.vertices;
+                int[] tri = source.triangles;
+                var vertices = new Vector3[tri.Length];
+                var city = new Vector3[tri.Length];
+                var uvs = new Vector2[tri.Length];
+                float south = float.MaxValue;
+                for (int i = 0; i < tri.Length; i++)
+                {
+                    vertices[i] = sv[tri[i]];
+                    city[i] = transform.InverseTransformPoint(filter.transform.TransformPoint(vertices[i]));
+                    south = Mathf.Min(south, city[i].z);
+                }
+                var planes = new Dictionary<(int, int, int), FacadeFace>();
+                for (int i = 0; i + 2 < tri.Length; i += 3)
+                {
+                    Vector3 n = Vector3.Cross(city[i + 1] - city[i], city[i + 2] - city[i]).normalized;
+                    if (Mathf.Abs(n.y) > 0.7f)
+                    {
+                        for (int k = i; k < i + 3; k++)
+                            uvs[k] = new Vector2(city[k].x / FacadeWidth, 0.45f + (city[k].z - south) / FacadeHeight);
+                        continue;
+                    }
+                    var key = (Mathf.RoundToInt(n.x * 100f), Mathf.RoundToInt(n.z * 100f), Mathf.RoundToInt(Vector3.Dot(n, city[i]) * 4f));
+                    if (!planes.TryGetValue(key, out FacadeFace wall))
+                    {
+                        var flat = new Vector3(n.x, 0f, n.z).normalized;
+                        planes[key] = wall = new FacadeFace
+                        {
+                            Normal = flat, Right = Vector3.Cross(Vector3.up, -flat), City = city, Uvs = uvs, A = city[i], B = city[i]
+                        };
+                    }
+                    for (int k = i; k < i + 3; k++)
+                    {
+                        wall.Corners.Add(k);
+                        if (Vector3.Dot(city[k], wall.Right) < Vector3.Dot(wall.A, wall.Right)) wall.A = city[k];
+                        if (Vector3.Dot(city[k], wall.Right) > Vector3.Dot(wall.B, wall.Right)) wall.B = city[k];
+                    }
+                }
+                foreach (FacadeFace wall in planes.Values)
+                {
+                    wall.Ground = 0.5f * (GroundAt(wall.A.x, wall.A.z) + GroundAt(wall.B.x, wall.B.z));
+                    walls.Add(wall);
+                }
+                meshes.Add((filter, vertices, uvs));
+            }
+
+            // De la pared más larga a la más corta, cada una arrastra a las que la continúan en su misma línea.
+            walls.Sort((p, q) => (q.B - q.A).sqrMagnitude.CompareTo((p.B - p.A).sqrMagnitude));
+            foreach (FacadeFace seed in walls)
+            {
+                if (seed.Done) continue;
+                seed.Done = true;
+                var line = new List<FacadeFace> { seed };
+                float from = Vector3.Dot(seed.A, seed.Right), to = Vector3.Dot(seed.B, seed.Right);
+                for (bool grown = true; grown;)
+                {
+                    grown = false;
+                    foreach (FacadeFace wall in walls)
+                    {
+                        if (wall.Done || Vector3.Dot(wall.Normal, seed.Normal) < 0.995f) continue;
+                        if (Mathf.Abs(Vector3.Dot(wall.A - seed.A, seed.Normal)) > 0.6f ||
+                            Mathf.Abs(Vector3.Dot(wall.B - seed.A, seed.Normal)) > 0.6f) continue;
+                        float a = Vector3.Dot(wall.A, seed.Right), b = Vector3.Dot(wall.B, seed.Right);
+                        if (a > to + 1f || b < from - 1f) continue;
+                        from = Mathf.Min(from, a);
+                        to = Mathf.Max(to, b);
+                        wall.Done = grown = true;
+                        line.Add(wall);
+                    }
+                }
+
+                line.Sort((p, q) => Vector3.Dot(p.A + p.B, seed.Right).CompareTo(Vector3.Dot(q.A + q.B, seed.Right)));
+                for (int first = 0; first < line.Count;)
+                {
+                    float low = line[first].Ground, high = low;
+                    int end = first + 1;
+                    while (end < line.Count && Mathf.Max(high, line[end].Ground) - Mathf.Min(low, line[end].Ground) <= 1.2f)
+                    {
+                        low = Mathf.Min(low, line[end].Ground);
+                        high = Mathf.Max(high, line[end].Ground);
+                        end++;
+                    }
+                    for (; first < end; first++)
+                    {
+                        FacadeFace wall = line[first];
+                        foreach (int k in wall.Corners)
+                            wall.Uvs[k] = new Vector2((Vector3.Dot(wall.City[k], seed.Right) - from) / FacadeWidth,
+                                (wall.City[k].y - 0.5f * (low + high) + FacadeBelowGround) / FacadeHeight);
+                    }
+                }
+            }
+
+            foreach ((MeshFilter filter, Vector3[] vertices, Vector2[] uvs) in meshes)
+            {
+                var triangles = new int[vertices.Length];
+                for (int i = 0; i < triangles.Length; i++) triangles[i] = i;
+                var mesh = new Mesh { name = filter.sharedMesh.name + "_fachada", hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32 };
+                mesh.vertices = vertices;
+                mesh.uv = uvs;
+                mesh.triangles = triangles;
                 mesh.RecalculateNormals();
                 mesh.RecalculateTangents();
                 mesh.RecalculateBounds();
@@ -728,6 +869,7 @@ namespace Qazrix.World
             List<BuildingPart> mainParts = wallSet.Count == 0 ? active : active.FindAll(p => !wallSet.Contains(p));
 
             _doors.Clear();
+            var facades = new List<MeshFilter>();
             foreach (Vector2 point in doorPoints)
             {
                 DoorPlacement door = DoorPlanner.Place(_index, point.x, point.y, ground);
