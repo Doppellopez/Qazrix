@@ -14,6 +14,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: V6_saetera
     second: {fileID: 2100000, guid: 4f4df63767ea68d469ba5980b1d04449, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_tapial
+    second: {fileID: 2100000, guid: 18526b00d5afb994f8b2d0f302e646b3, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

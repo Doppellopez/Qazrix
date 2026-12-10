@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Qazrix.EditorTools
 {
     /// <summary>
-    /// Fotogramas de un recorrido de torre en torre por las torres de la muralla identificadas con su nombre
+    /// Fotogramas de un recorrido de torre en torre por las torres de la muralla (todas, con rótulo)
     /// (posición de <c>Tools/Art/malla_v6/murallas_1229.py</c>: coordenadas oficiales del Ayuntamiento emparejadas con el levantamiento).
     /// Escribe también los tiempos de cada rótulo para montarlos con ffmpeg.
     /// </summary>
@@ -18,13 +18,29 @@ namespace Qazrix.EditorTools
     {
         private static readonly (string Name, float X, float Y)[] Towers =
         {
-            // Centro de la torre del levantamiento en metros locales de la V6.
-            ("Torre de Bujaco", 37f, 180f), ("Torre de los Púlpitos", 24.7f, 136.7f), ("Torre de la Yerba", -8f, 113f),
-            ("Torre del Horno", -29f, 53f), ("Torre del Aver o del Postigo", -98f, -69f), ("Torre Redonda", -118f, -141f),
-            ("Torre Mochada", 90f, -191f), ("Torre de los Pozos", 195f, -127f), ("Torre del Arco del Cristo", 205f, 0f)
+            // Centro de la torre en metros locales de la V6: las que tienen nombre y despues el resto del levantamiento.
+            ("Torre de Bujaco", 37f, 180f),
+            ("Torre de los Púlpitos", 24.7f, 136.7f),
+            ("Torre de la Yerba", -6.6f, 111f),
+            ("Torre del Horno", -34f, 57f),
+            ("Torre del Postigo de Santa Ana", -71f, 10f),
+            ("Torre del Aver", -98f, -69f),
+            ("Torre Redonda", -117.4f, -141f),
+            ("Torre Mochada", 89.7f, -189.5f),
+            ("Torre a la entrada del Olivar", 147f, -170f),
+            ("Torre del Olivar", 160f, -140f),
+            ("Torre de los Pozos", 195f, -126f),
+            ("Torre del Río", 208f, -25f),
+            ("Torre del Arco del Cristo", 205f, 0f),
+            ("Torre del Aire", 218f, 155f),
+            ("Torre del Socorro", 163f, 198f),
+            ("Torre sin nombre en las fuentes", 240.3f, 118.2f),
+            ("Torre sin nombre en las fuentes", -79.6f, -50.1f),
+            ("Torre sin nombre en las fuentes", 135.1f, 221f),
+            ("Torre sin nombre en las fuentes", 231f, 71.5f),
         };
 
-        private const float Fps = 30f, Dwell = 4.5f, Transit = 3f, Radius = 34f, Lift = 17f;
+        private const float Fps = 30f, Dwell = 2.6f, Transit = 1.6f, Radius = 34f, Lift = 17f;
         private const int Width = 1280, Height = 720;
 
         private struct Pose { public Vector3 Eye, Look; }

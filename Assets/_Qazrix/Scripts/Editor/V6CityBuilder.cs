@@ -60,8 +60,7 @@ namespace Qazrix.EditorTools
 
             GameObject buildings = Import("V6_Edificios.fbx", ("V6_edificio", building));
             GameObject walls = Import("V6_Muralla.fbx", ("V6_muralla", CityWallMaterial.Ensure()));
-            GameObject wallTowers = Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
-                ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)));
+            GameObject wallTowers = ImportWallTowers();
             var city = new GameObject(Z01GeoBuilder.CityName).AddComponent<CityBlocks>();
             city.ConfigureModel(buildings, walls, AssetDatabase.LoadAssetAtPath<TextAsset>(FootprintsPath), groundCollider, building, wallTowers);
             city.SetDoors(new[] { MapPoints.OldAlcazar });
@@ -83,6 +82,50 @@ namespace Qazrix.EditorTools
             Debug.Log($"[Qazrix] Malla V6: {city.Parts.Count} volúmenes ({city.WallPartCount} de muralla), {city.Doors.Count} puertas, " +
                       $"muralla del pasadizo {crossed}; zonas: {zones.GetComponentsInChildren<MeshFilter>().Length} piezas, {colliders} colisionadores");
             return city;
+        }
+
+        private static GameObject ImportWallTowers() =>
+            Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
+                ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
+                ("V6_tapial", TapialMaterial.Ensure()));
+
+        /// <summary>
+        /// -executeMethod Qazrix.EditorTools.V6CityBuilder.TowersBatch (sin -nographics): reimporta las torres sin rehacer la
+        /// escena y captura las cinco torres hechas con fotos.
+        /// </summary>
+        public static void TowersBatch()
+        {
+            int code = 0;
+            try
+            {
+                ImportWallTowers();
+                AssetDatabase.SaveAssets();
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                city.Build();
+                // Coordenadas de la V6 (x, y en planta; z cota) pasadas a Z01.
+                static Vector3 At(float x, float y, float z) => new Vector3(x + 6f, z - 40f, y - 102f);
+                foreach (var (name, x, y, z, dx, dy, back) in new[]
+                         {
+                             ("horno", -34f, 57f, 57f, 1f, 0.9f, 30f), ("yerba", -6.6f, 111f, 48f, -0.83f, 0.55f, 30f),
+                             ("pozos", 194.5f, -126f, 37f, 1f, -0.45f, 34f), ("redonda", -117.4f, -141f, 55f, -0.2f, 1f, 24f),
+                             ("mochada", 89.7f, -189.5f, 45f, 0.1f, -1f, 28f),
+                             ("santa_ana", -71f, 10f, 63f, -0.85f, 0.4f, 28f), ("aver", -98f, -69f, 62f, -1f, 0.1f, 30f),
+                             ("entrada_olivar", 147f, -170f, 38f, 0.5f, -0.85f, 26f), ("olivar", 160f, -140f, 40f, 0.9f, -0.4f, 28f),
+                             ("rio", 208f, -24f, 31f, 1f, -0.1f, 28f), ("aire", 218f, 155f, 40f, 0.8f, 0.7f, 30f),
+                             ("socorro", 163f, 198f, 40f, 0.5f, 0.9f, 30f),
+                         })
+                {
+                    Vector3 target = At(x, y, z), dir = new Vector3(dx, 0f, dy).normalized;
+                    PrototypePreview.Capture($"Reports/QA/torres_{name}.png", target + dir * back + Vector3.up * 8f, target, 4000f);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
         }
 
         /// <summary>El tramo de muralla que menos desvía el camino del alcázar a la huerta: bajo él pasa el pasadizo.</summary>

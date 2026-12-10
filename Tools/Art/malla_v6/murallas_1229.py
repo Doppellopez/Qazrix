@@ -13,7 +13,7 @@ Criterio (a revisar con Jorge): la cortina es la hipotesis de la V4 (repair_wall
   - torres albarranas: exentas, a ~11 m delante del lienzo, unidas a su adarve por un puente de un arco. Se eligen donde el
     levantamiento no trae ninguna torre exterior. Los emplazamientos son hipotesis de proyecto, no un dato historico.
 """
-import bpy, bmesh, json, math
+import bpy, bmesh, json, math, random
 from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -293,13 +293,9 @@ for s, c, t, n in torres:
     for sg in (-1, 1):                                                              # y a los lados
         saetera(c + t * (sg * TOWER_W / 2) + n * ((TOWER_OUT - TOWER_IN) / 2), n, t * sg, z0, 0.0)
 
-# Torres con nombre y fuente. Posicion: coordenadas oficiales de turismo.caceres.es (Ayuntamiento) pasadas a UTM 29N local de la V6;
-# cada una se empareja con la torre del levantamiento mas cercana (a menos de 8 m). Almenas por cara y remate segun las fichas:
-#   Horno: cuadrada, 6 almenas por cara; Yerba: cuadrada, 5; Redonda: octogonal, 3 por lado; Cristo: cubica, 4 por cara;
-#   Mochada (desmochada): octogonal, sin almenas ni remate; Pozos: sin remate (solo queda la terraza).
-# Fuentes: es.hispanopedia.com/wiki/Muralla_de_C%C3%A1ceres, sig.caceres.es (ficha torreYerba), chdetrujillo.com (torres monumentales).
-NOMBRADAS = [("Horno", (-28.1, 52.5), 6, True), ("Yerba", (-3.8, 117.4), 5, True), ("Pozos", (195.1, -128.7), 0, False),
-             ("Redonda", (-115.3, -139.1), 3, True), ("Mochada", (86.5, -186.6), 0, False), ("Arco del Cristo", (204.1, -0.6), 4, True)]
+# Torres con regla propia sin foto. Posicion: coordenadas oficiales de turismo.caceres.es pasadas a UTM 29N local de la V6.
+#   Arco del Cristo: cubica, 4 almenas por cara.
+NOMBRADAS = [("Arco del Cristo", (204.1, -0.6), 4, True)]
 nombres_usados = []
 ganadora = {}           # para cada nombre, la huella mas cercana a su coordenada (las demas piezas del conjunto no llevan su regla)
 previas = []
@@ -321,11 +317,235 @@ def nombrada(cen):
     return mejor if (cen - Vector(mejor[1])).length < 8.0 else None
 
 
-# torres del levantamiento: se cierran (casco extruido 3 cm hacia fuera hasta la cima y tapa), se coronan y llevan saeteras
+# ---------------------------------------------------------------- torres rehechas con fotos de Wikimedia Commons
+# Fotos y autores en Photos/Albarranas_Commons/fuentes.md; solo se miran formas, no se copian pixeles. Se ven en las fotos: numero de
+# almenas por cara, remate, ventanas, arco y puerta, mechinales y tipo de fabrica. Plantas y alturas: volumenes del levantamiento.
+# Las medidas de huecos y almenas son estimadas a ojo. Pozos y Mochada muestran su estado posterior (sin almenas), no el de 1229.
 remates = Malla("Muralla_Remates")
+tapial = Malla("Muralla_Tapial")
+azar = random.Random(1229)
+
+
+def puntos_de(piezas):
+    return [Vector((q.x, q.y)) for n in piezas for q in del_obj(n)[0]]
+
+
+def planta(piezas, lados):
+    """Poligono antihorario de 4 u 8 lados que envuelve las piezas, orientado segun el lado mas largo de la primera."""
+    base = casco(puntos_de(piezas[:1]))
+    arista = max((base[(i + 1) % len(base)] - base[i] for i in range(len(base))), key=lambda e: e.length)
+    giro = math.atan2(arista.y, arista.x) - math.pi / 2
+    normales = [Vector((math.cos(giro + k * math.tau / lados), math.sin(giro + k * math.tau / lados))) for k in range(lados)]
+    pts = puntos_de(piezas)
+    d = [max(q.dot(nk) for q in pts) + 0.04 for nk in normales]
+    vert = []
+    for k in range(lados):
+        n1, n2 = normales[k], normales[(k + 1) % lados]
+        det = n1.x * n2.y - n1.y * n2.x
+        vert.append(Vector(((d[k] * n2.y - d[(k + 1) % lados] * n1.y) / det, (n1.x * d[(k + 1) % lados] - n2.x * d[k]) / det)))
+    return vert
+
+
+def crecido(h, crece):
+    return [Vector(q) for q in poligono_puntos(h, crece)]
+
+
+def tronco(m, h, z0, z1, crece0, crece1=0.0):
+    """Cuerpo en talud: la planta crece crece0 abajo y crece1 arriba."""
+    n, k = len(h), len(m.v)
+    m.v += [Vector((q.x, q.y, z0)) for q in crecido(h, crece0)] + [Vector((q.x, q.y, z1)) for q in crecido(h, crece1)]
+    m.f += [[k + i, k + (i + 1) % n, k + n + (i + 1) % n, k + n + i] for i in range(n)]
+    m.f += [[k + n + i for i in range(n)], [k + i for i in reversed(range(n))]]
+
+
+def caras(h):
+    for i in range(len(h)):
+        a, b = h[i], h[(i + 1) % len(h)]
+        largo = (b - a).length
+        t = (b - a) / largo
+        yield i, a, t, Vector((t.y, -t.x)), largo
+
+
+def cara_hacia(h, direccion):
+    return max(caras(h), key=lambda c: c[3].dot(Vector(direccion).normalized()))
+
+
+def merlones(m, h, z, por_cara):
+    """por_cara almenas a ras de cada cara, con las de los extremos en la esquina, como en las fotos."""
+    for i, a, t, no, largo in caras(h):
+        ancho = largo / (2 * por_cara - 1)
+        for j in range(por_cara):
+            q = a + t * ((2 * j + 0.5) * ancho)
+            m.caja(q, t, no, z - 0.05, z + 1.0 + 0.004 * (i % 2), ancho / 2, 0.45, 0.0)
+
+
+def mechinales(h, z0, z1, talud, alto):
+    """Hileras de agujas del tapial; talud(z) = cuanto sobresale la cara a la cota z."""
+    z = z0
+    while z < z1:
+        for _, a, t, no, largo in caras(h):
+            u = 0.7
+            while u < largo - 0.6:
+                if azar.random() > 0.4:
+                    q = a + t * (u + azar.uniform(-0.15, 0.15)) + no * talud(z)
+                    saeteras.caja(q, t, no, z, z + alto, 0.07, 0.1, 0.02)
+                u += 1.35
+        z += 1.7
+
+
+def arco(c, t, n, z0, medio, arranque, talud=0.0):
+    """Hueco oscuro de medio punto sobre la cara de normal n; c = punto de la cara en el eje del hueco."""
+    perfil = [(-medio, z0), (medio, z0)]
+    for g in range(0, 181, 20):
+        perfil.append((medio * math.cos(math.radians(g)), z0 + arranque + medio * math.sin(math.radians(g))))
+    saeteras.prisma(perfil, 0.14, c + n * (talud - 0.01), t, n)
+
+
+def troneras(h, pie, zmax, sale, zocalo=0.0):
+    """Saeteras de 0,18 x 1,2 m en dos alturas de cada cara (en 1229 no hay artilleria: son para arqueros)."""
+    for _, a, t, no, largo in caras(h):
+        if largo < 3.0:
+            continue
+        for z in (zmax - 3.0, zmax - 6.2):
+            if z < pie + 1.5:
+                continue
+            fuera = sale(z) + (0.11 if z < pie + zocalo else 0.0)
+            saeteras.caja(a + t * (largo / 2) + no * fuera, t, no, z, z + 1.2, 0.09, 0.1, 0.06)
+
+
+# Pedido por Jorge el 2026-12-10 para las torres del inventario: almenas tambien donde las laminas no las muestran, y troneras.
+ATARAL = {"Santa Ana", "Aver", "Entrada del Olivar", "Olivar", "Rio"}
+
+# nombre: piezas del levantamiento, lados, fabrica, talud, almenas por cara, zocalo de piedra (m)
+FOTOGRAFIADAS = {
+    "Horno": (["Muralla_111_0", "Muralla_124_0"], 4, tapial, 0.35, 5, 2.4),
+    "Yerba": (["Muralla_049_0", "Muralla_069_0"], 4, tapial, 0.55, 6, 0.0),
+    "Pozos": (["Muralla_040_0"], 4, tapial, 0.25, 0, 2.0),
+    "Redonda": (["Muralla_131_0"], 8, remates, 0.20, 3, 0.0),
+    "Mochada": (["Muralla_129_0"], 8, tapial, 0.35, 0, 0.0),
+    # Inventario de ataral.es/inventario.php?id=recinto-caceres (planta de A. Almagro y laminas 368_06 a 368_16): situadas con la
+    # planta (error de 1-2 m en las cinco torres de control); almenas y altura del zocalo medidas a ojo sobre las laminas.
+    "Santa Ana": (["Muralla_110_0"], 4, tapial, 0.2, 4, 0.0),
+    "Aver": (["Muralla_112_0"], 4, tapial, 0.1, 4, 3.9),
+    "Entrada del Olivar": (["Muralla_038_0"], 4, tapial, 0.0, 0, 2.6),
+    "Olivar": (["Muralla_032_0", "Muralla_030_0"], 4, tapial, 0.0, 0, 5.0),
+    "Rio": (["Muralla_128_0"], 4, tapial, 0.1, 0, 0.0),
+}
+rehechas = set()
+for nombre, (piezas, lados, fabrica, talud, por_cara, zocalo) in FOTOGRAFIADAS.items():
+    # el levantamiento repite algunas torres en dos volumenes: la planta nueva tiene que envolver los dos
+    centro_de = lambda pieza: sum(casco(puntos_de([pieza])), Vector((0, 0))) / len(casco(puntos_de([pieza])))
+    piezas = piezas + [n for n, _ in torres_hull if n not in piezas and (centro_de(n) - centro_de(piezas[0])).length < 3.0]
+    # y las chapas que el levantamiento pega a sus caras: centro dentro de la planta (con 1 m de margen) y misma coronacion
+    borde = crecido(planta(piezas, lados), 1.0)
+    cima = max(q.z for n in piezas for q in del_obj(n)[0])
+    for otra, o in objetos.items():
+        if o["mat"] != "Muralla" or "Cortina" in otra or otra in piezas:
+            continue
+        v_otra = del_obj(otra)[0]
+        co = sum((Vector((q.x, q.y)) for q in v_otra), Vector((0, 0))) / len(v_otra)
+        dentro = all((borde[(i + 1) % len(borde)] - borde[i]).cross(co - borde[i]) >= 0 for i in range(len(borde)))
+        if dentro and abs(max(q.z for q in v_otra) - cima) < 1.0:
+            piezas.append(otra)
+    print("[torre]", nombre, piezas)
+    h = planta(piezas, lados)
+    zmax = max(q.z for n in piezas for q in del_obj(n)[0]) + 0.05
+    suelos = [suelo(q.x, q.y) for q in h]
+    z0, pie = min(suelos) - 1.0, sum(suelos) / len(suelos)
+    sale = lambda z, z0=z0, zmax=zmax, talud=talud: talud * (zmax - z) / (zmax - z0)
+    tronco(fabrica, h, z0, zmax, talud)
+    rehechas.update(piezas)
+    huellas_torres.append(poligono_puntos(h, 0.3 + talud))
+    if zocalo:
+        tronco(remates, h, z0, pie + zocalo, talud + 0.1, sale(pie + zocalo) + 0.1)
+    if por_cara:
+        merlones(almenas if fabrica is remates else tapial, h, zmax, por_cara)
+    if fabrica is tapial:
+        mechinales(h, pie + max(zocalo, 1.5) + 0.8, zmax - 1.6, sale, 0.16)
+    if nombre in ATARAL:
+        troneras(h, pie, zmax, (lambda z: 0.04 + sale(z)) if nombre == "Rio" else sale, zocalo)
+    if nombre in ("Entrada del Olivar", "Olivar"):
+        merlones(tapial, h, zmax, 4)
+    if nombre == "Rio":                         # mitad alta de mamposteria, almenada
+        medio = pie + 0.55 * (zmax - pie)
+        tronco(remates, h, medio, zmax + 0.02, sale(medio) + 0.04, 0.04)
+        merlones(almenas, crecido(h, 0.04), zmax, 4)
+    if nombre == "Horno":                       # ventana cuadrada en la cara NE (plaza de las Pinuelas)
+        _, a, t, no, largo = cara_hacia(h, (1, 1))
+        z = pie + 0.8 * (zmax - pie)
+        saeteras.caja(a + t * (largo / 2) + no * sale(z), t, no, z, z + 0.8, 0.45, 0.2, 0.05)
+    if nombre == "Yerba":                       # ventanita con marco en la cara NO, hacia la plaza Mayor
+        _, a, t, no, largo = cara_hacia(h, (-0.83, 0.55))
+        z = pie + 0.8 * (zmax - pie)
+        c = a + t * (largo / 2) + no * sale(z)
+        remates.caja(c, t, no, z - 0.2, z + 0.85, 0.55, 0.2, 0.05)
+        saeteras.caja(c, t, no, z, z + 0.65, 0.33, 0.2, 0.08)
+    if nombre == "Redonda":                     # puerta en arco a la altura del adarve, en la cara norte, libre del muro
+        _, a, t, no, largo = cara_hacia(h, (-0.2, 1))
+        z = pie + TOP
+        arco(a + t * (largo / 2), t, no, z, 0.7, 1.9, sale(z))
+    if nombre == "Mochada":                     # faja volada bajo la coronacion desmochada
+        tronco(tapial, h, zmax - 1.1, zmax + 0.15, 0.28, 0.28)
+
+# lienzos que unen Horno y Yerba con la cortina: el del Horno, con el postigo en arco; el de la Yerba, almenado
+for piezas, almenado, con_arco in ((["Muralla_084_0", "Muralla_080_0"], 0, True), (["Muralla_071_0", "Muralla_072_0"], 7, False)):
+    h = planta(piezas, 4)
+    zmax = max(q.z for n in piezas for q in del_obj(n)[0]) + 0.03
+    z0 = min(suelo(q.x, q.y) for q in h) - 1.0
+    tronco(tapial, h, z0, zmax, 0.0)
+    rehechas.update(piezas)
+    huellas_torres.append(poligono_puntos(h, 0.3))
+    if con_arco:
+        _, a, t, no, largo = cara_hacia(h, (1, 1))
+        c = a + t * (largo / 2)
+        arco(c, t, no, suelo(*(c + no * 0.5)) + 1.6, 0.8, 3.6)
+    if almenado:
+        for _, a, t, no, largo in caras(h):
+            if largo > 6.0:
+                ancho = largo / (2 * almenado)
+                for j in range(almenado):
+                    tapial.caja(a + t * ((2 * j + 1.0) * ancho), t, no, zmax - 0.05, zmax + 0.95, ancho / 2, 0.4, 0.0)
+
+# Torres del Aire y del Socorro: salen en la planta de Almagro pero el levantamiento de la V6 no trae su volumen.
+# Planta (lado) medida sobre la planta y la lamina 368_18; la ALTURA es estimada. Sin tejado ni huecos actuales (posteriores).
+for nombre, centro, lado, fabrica in (("Aire", (218.0, 155.4), 8.0, tapial), ("Socorro", (162.8, 198.2), 7.5, remates)):
+    c = Vector(centro)
+    s_min = min((i * 0.5 for i in range(int(TOTAL * 2))), key=lambda q: (en(q)[0] - c).length)
+    pc, t, _ = en(s_min)
+    hacia = (c - pc).normalized()
+    t = Vector((-hacia.y, hacia.x))
+    a = lado / 2
+    h = [c - t * a - hacia * a, c + t * a - hacia * a, c + t * a + hacia * a, c - t * a + hacia * a]
+    if sum(h[i - 1].x * h[i].y - h[i].x * h[i - 1].y for i in range(4)) < 0:
+        h.reverse()
+    zmax = suelo(pc.x, pc.y) + TOP + TOWER_UP
+    z0 = min(suelo(q.x, q.y) for q in h) - 1.0
+    tronco(fabrica, h, z0, zmax, 0.0)
+    huellas_torres.append(poligono_puntos(h, 0.3))
+    merlones(tapial if fabrica is tapial else almenas, h, zmax, 4)
+    troneras(h, sum(suelo(q.x, q.y) for q in h) / 4, zmax, lambda z: 0.0)
+    largo = (c - pc).length - a
+    if largo > 0.5:                             # muro que la une a la cortina
+        medio = pc + hacia * (largo / 2)
+        z1 = suelo(pc.x, pc.y) + TOP
+        fabrica.caja(medio, t, hacia, min(suelo(pc.x, pc.y), suelo(c.x, c.y)) - 1.0, z1, 1.2, largo / 2 + 0.1, largo / 2 + 0.1)
+        huellas_torres.append([[round(q.x, 2), round(q.y, 2)] for q in
+                               (pc - t * 1.5, pc + t * 1.5, pc + t * 1.5 + hacia * largo, pc - t * 1.5 + hacia * largo)])
+
+# piezas del levantamiento que no llevan almenas porque en las fotos no las hay
+SIN_CORONA = {"Muralla_035_0", "Muralla_085_0", "Muralla_009_0", "Muralla_028_0", "Muralla_029_0"}
+
+# torres del levantamiento: se cierran (casco extruido 3 cm hacia fuera hasta la cima y tapa), se coronan y llevan saeteras
+# las piezas duplicadas de una torre rehecha no se vuelven a extruir (taparian la fabrica nueva)
 hechas = []
+for pieza in rehechas:
+    hh = casco(puntos_de([pieza]))
+    hechas.append(sum(hh, Vector((0, 0))) / len(hh))
+cerradas_antes = len(hechas)
 for nombre, v in torres_hull:
     h = casco([Vector((q.x, q.y)) for q in v])
+    if nombre in rehechas:
+        continue
     if len(h) < 3:
         continue
     cen = sum(h, Vector((0, 0))) / len(h)
@@ -339,7 +559,7 @@ for nombre, v in torres_hull:
     nom = nombrada(cen)
     if nom and ganadora.get(nom[0], (0, None))[1] != nombre:
         nom = None
-    corona = nom[3] if nom else True
+    corona = nom[3] if nom else nombre not in SIN_CORONA
     por_cara = nom[2] if nom else 0
     if nom:
         nombres_usados.append(nom[0])
@@ -357,7 +577,7 @@ for nombre, v in torres_hull:
         for j in range(cuantas if corona else 0):
             q = a + t * (0.3 + (j + 0.5) * (largo - 0.6) / cuantas) - no * 0.05
             almenas.caja(q, t, no, zmax + 0.35, zmax + 1.65, 0.5 if not por_cara else min(0.5, (largo - 0.6) / cuantas * 0.5), 0.27, 0.27)
-        if largo >= 2.5:
+        if largo >= 2.5 and nombre not in SIN_CORONA:
             mid = a + t * (largo / 2) + no * 0.03
             for zq in ([zmax - 3.3] + ([zmax - 6.6] if zmax - zmin > 11.0 else [])):
                 saeteras.caja(mid, t, no, zq, zq + 1.2, 0.09, 0.1, 0.05)
@@ -404,10 +624,11 @@ for s, c, t, n in albarranas:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 mat = bpy.data.materials.new("V6_muralla")
 mat_saetera = bpy.data.materials.new("V6_saetera")
+mat_tapial = bpy.data.materials.new("V6_tapial")
 salida = bpy.data.collections.new("Muralla_1229")
 bpy.context.scene.collection.children.link(salida)
 objs = []
-for m in (muro, almenas, alb, puentes, saeteras, remates):
+for m in (muro, almenas, alb, puentes, saeteras, remates, tapial):
     if not m.f:
         continue
     me = bpy.data.meshes.new(m.nombre)
@@ -416,17 +637,18 @@ for m in (muro, almenas, alb, puentes, saeteras, remates):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    # UV de proyeccion triplanar en metros del mundo: 3 m por repeticion de la textura de piedra (como la muralla del juego)
+    # UV de proyeccion triplanar en metros del mundo: 3 m por repeticion en la piedra y 24 m en el tapial (sin mosaico visible)
+    metros = 24.0 if m is tapial else 3.0
     uv = bm.loops.layers.uv.new("UVMap")
     for cara in bm.faces:
         nx, ny, nz = abs(cara.normal.x), abs(cara.normal.y), abs(cara.normal.z)
         for lazo in cara.loops:
             p = lazo.vert.co + D
             u, v = (p.y, p.z) if nx >= ny and nx >= nz else (p.x, p.z) if ny >= nz else (p.x, p.y)
-            lazo[uv].uv = (u / 3.0, v / 3.0)
+            lazo[uv].uv = (u / metros, v / metros)
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mat_saetera if m is saeteras else mat)
+    me.materials.append(mat_saetera if m is saeteras else mat_tapial if m is tapial else mat)
     o = bpy.data.objects.new(m.nombre, me)
     salida.objects.link(o)
     objs.append(o)
@@ -451,4 +673,4 @@ json.dump({
     "albarranas": [{"s": round(s, 1), "v6": [round((c + n * ALB_GAP).x, 1), round((c + n * ALB_GAP).y, 1)]} for s, c, t, n in albarranas],
 }, open(PLAN / "plan.json", "w"), indent=1)
 print(f"[murallas_1229] cortina {TOTAL:.0f} m; torres del levantamiento {len(torres_dato)}; torres nuevas del lienzo {len(torres)}; "
-      f"albarranas nuevas {len(albarranas)}; almenas {len(almenas.f) // 6}; vertices {sum(len(m.v) for m in (muro, almenas, alb, puentes, saeteras, remates))}; torres cerradas {len(hechas)}; con nombre {sorted(nombres_usados)}")
+      f"albarranas nuevas {len(albarranas)}; almenas {len(almenas.f) // 6}; vertices {sum(len(m.v) for m in (muro, almenas, alb, puentes, saeteras, remates, tapial))}; rehechas con foto o lamina {sorted(FOTOGRAFIADAS)}; nuevas por planta Aire y Socorro; torres cerradas {len(hechas) - cerradas_antes}; con nombre {sorted(nombres_usados)}")

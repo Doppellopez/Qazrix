@@ -69,6 +69,7 @@ namespace Qazrix.Gameplay
                     if (!Ground(x, z, out Vector3 ground)) continue;
                     if (!NavMesh.SamplePosition(ground, out NavMeshHit onMesh, 1.5f, NavMesh.AllAreas)) continue;
                     Vector3 spot = onMesh.position;
+                    if (city.IsClear(spot.x, spot.z, 24f)) continue;                 // el ajuste a la malla puede sacarlo del casco
                     if (Flat(spot, start) < MinFromPlayer) continue;
                     if (taken.Exists(t => Flat(t, spot) < MinBetweenGuards)) continue;
                     if (!CanReach(startHit.position, spot, path)) continue;
