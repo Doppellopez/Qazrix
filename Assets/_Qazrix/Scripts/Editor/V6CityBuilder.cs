@@ -87,7 +87,10 @@ namespace Qazrix.EditorTools
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
-                ("V6_tapial", TapialMaterial.Ensure()));
+                ("V6_tapial", TapialMaterial.Ensure()),
+                ("V6_sillar", SillarMaterial.Ensure()),
+                // los lienzos que entran en el Arco de la Estrella, con la misma piedra que su muro
+                ("V6_arco", AssetDatabase.LoadAssetAtPath<Material>($"{Folder}/Materials/V6Z_AE_mamposteria.mat")));
 
         /// <summary>
         /// -executeMethod Qazrix.EditorTools.V6CityBuilder.TowersBatch (sin -nographics): reimporta las torres sin rehacer la
@@ -114,6 +117,12 @@ namespace Qazrix.EditorTools
                              ("entrada_olivar", 147f, -170f, 38f, 0.5f, -0.85f, 26f), ("olivar", 160f, -140f, 40f, 0.9f, -0.4f, 28f),
                              ("rio", 208f, -24f, 31f, 1f, -0.1f, 28f), ("aire", 218f, 155f, 40f, 0.8f, 0.7f, 30f),
                              ("socorro", 163f, 198f, 40f, 0.5f, 0.9f, 30f),
+                             ("estrella_pulpitos", 33f, 147f, 43f, -0.85f, 0.5f, 34f),
+                             ("capas_olivar", 170f, -137f, 31f, 0.9f, -0.4f, 26f), ("capas_aire", 214f, 143f, 33f, 0.85f, 0.45f, 30f),
+                             ("capas_rio", 206f, -40f, 27f, 1f, 0f, 30f),
+                             ("bujaco", 39f, 171f, 43f, -0.97f, 0.05f, 46f),
+                             ("bujaco_cerca", 34f, 178f, 39f, -0.98f, 0.18f, 28f),
+                             ("arco", 41f, 151f, 43f, -0.82f, 0.57f, 30f), ("arco_dentro", 41f, 151f, 43f, 0.82f, -0.57f, 28f),
                          })
                 {
                     Vector3 target = At(x, y, z), dir = new Vector3(dx, 0f, dy).normalized;

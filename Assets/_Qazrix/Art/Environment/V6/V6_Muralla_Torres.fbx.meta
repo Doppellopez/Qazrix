@@ -7,6 +7,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: V6_arco
+    second: {fileID: 2100000, guid: 249d3fb63d4f52d4a847f88794dac929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_bujaco
+    second: {fileID: 2100000, guid: 570c4b4873efe6648bda1335833847e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: V6_muralla
     second: {fileID: 2100000, guid: f3ae0d7686665a543a86e7b9e78050e7, type: 2}
   - first:
@@ -14,6 +24,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: V6_saetera
     second: {fileID: 2100000, guid: 4f4df63767ea68d469ba5980b1d04449, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_sillar
+    second: {fileID: 2100000, guid: 6515485f807589b4a8a8e7eb2195e391, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
