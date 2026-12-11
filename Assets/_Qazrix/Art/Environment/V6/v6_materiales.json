@@ -1031,6 +1031,222 @@
    "box": 0.699999988079071,
    "smooth": 0.08,
    "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "VE_mamposteria_fachada",
+   "texture": "texturas_mamposteria_fachada.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_teja.002",
+   "texture": "texturas_teja.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.4166666567325592,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_ceramica_verde",
+   "texture": "",
+   "color": [
+    0.2478,
+    0.65,
+    0.5564
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_granito",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.7354,
+    0.6872
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_madera.002",
+   "texture": "",
+   "color": [
+    0.3318,
+    0.2478,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_ladrillo.001",
+   "texture": "",
+   "color": [
+    0.7014,
+    0.4845,
+    0.3811
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_hueco.002",
+   "texture": "",
+   "color": [
+    0.0999,
+    0.0932,
+    0.0861
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_hierro.002",
+   "texture": "",
+   "color": [
+    0.1284,
+    0.1232,
+    0.1177
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_escudo",
+   "texture": "",
+   "color": [
+    0.8095,
+    0.7858,
+    0.7354
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_empedrado",
+   "texture": "",
+   "color": [
+    0.6097,
+    0.5926,
+    0.5564
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_ceramica_blanca",
+   "texture": "",
+   "color": [
+    0.9063,
+    0.9063,
+    0.886
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "VE_arco_ciego",
+   "texture": "",
+   "color": [
+    0.6343,
+    0.6012,
+    0.5564
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_teja.002",
+   "texture": "texturas_teja.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.4166666567325592,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_sillares_granito",
+   "texture": "texturas_sillares_granito.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.3125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_mamposteria.003",
+   "texture": "texturas_mamposteria_iglesia.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.3125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_madera.002",
+   "texture": "",
+   "color": [
+    0.4614,
+    0.3492,
+    0.2478
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SP_bronce",
+   "texture": "",
+   "color": [
+    0.5838,
+    0.4492,
+    0.2717
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
   }
  ]
 }

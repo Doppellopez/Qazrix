@@ -257,6 +257,36 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: SP_bronce
+    second: {fileID: 2100000, guid: f24b71a1b1dbc2f47ac641d446fc1340, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_hueco.002
+    second: {fileID: 2100000, guid: e811eb71909482f4f8daf1edc35d6884, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_madera.002
+    second: {fileID: 2100000, guid: 2b14163fe3419b14d9178e40694a29e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_mamposteria.003
+    second: {fileID: 2100000, guid: 9fd3ee3af3f86604985a6ef706e4e7e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_sillares_granito
+    second: {fileID: 2100000, guid: 872bc3188ec3bc04b9759821af225cc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_teja.002
+    second: {fileID: 2100000, guid: 4dfe9309c483de5499f2ea8aa6894a54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: TS_enfoscado
     second: {fileID: 2100000, guid: d830311728d6e1242a3e1ff165ba7b77, type: 2}
   - first:
@@ -309,6 +339,66 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Teja_arabe_cubiertas
     second: {fileID: 2100000, guid: 7c322dd5662bb4e42a8b71bf317ed5b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_arco_ciego
+    second: {fileID: 2100000, guid: 30a545724c88d194cbba357e224cb904, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ceramica_blanca
+    second: {fileID: 2100000, guid: 9583adc428cdbf94fbd90cd42815d082, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ceramica_verde
+    second: {fileID: 2100000, guid: b9eec9b0dc45d4641be6fa06b9ab60fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_empedrado
+    second: {fileID: 2100000, guid: 7b80e8a41028a7949a0201a4a2129ca4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_escudo
+    second: {fileID: 2100000, guid: 955f9bc340f65754d80609756b4110ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_granito
+    second: {fileID: 2100000, guid: 8bb459b1d00cb634794593e0212e9f9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_hierro.002
+    second: {fileID: 2100000, guid: 635544eb7fda66745aed3f7dca8bb2bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_hueco.002
+    second: {fileID: 2100000, guid: bd9ca86133fa4fa4aaa1673688fcc17d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ladrillo.001
+    second: {fileID: 2100000, guid: da8f4d3dd0f251840a62eccc8e58a0d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_madera.002
+    second: {fileID: 2100000, guid: fdbfca91510818c4f9ede606e2870649, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_mamposteria_fachada
+    second: {fileID: 2100000, guid: ed15d9bc0636b68448a64f8d4d80002a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_teja.002
+    second: {fileID: 2100000, guid: e30b83403329af548aff4990b336ec6d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
