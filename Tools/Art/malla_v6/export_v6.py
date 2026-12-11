@@ -12,7 +12,7 @@ from collections import defaultdict
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plantas_plano import PLANTAS, PIEZAS, meter_dentro
+from plantas_plano import PLANTAS, PIEZAS, meter_dentro, CRISTO_C, CRISTO_T, CRISTO_CORTE, RING, PUERTAS, MEDIO_VANO, FUERA_DE_PLANTA, SALIDAS
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
@@ -70,13 +70,8 @@ for nombre, o in objetos.items():
         if RECORTE[0] <= cx <= RECORTE[1] and RECORTE[2] <= cy <= RECORTE[3]:
             quitados += 1
             continue
-    volumenes.append((nombre, o["mat"] == "Muralla", verts, caras))
-
-# Entre la torre de los Pulpitos y Bujaco el lienzo hipotetico duplica, desalineado, la muralla del Arco de la Estrella: fuera.
-for n, (nombre, muro, verts, caras) in enumerate(volumenes):
-    if "Cortina" in nombre:
-        centros = [sum((verts[i] for i in f), Vector()) / len(f) for f in caras]
-        volumenes[n] = (nombre, muro, verts, [f for f, c in zip(caras, centros) if not (136.5 < c.y < 183 and 20 < c.x < 60)])
+    if nombre not in FUERA_DE_PLANTA:
+        volumenes.append((nombre, o["mat"] == "Muralla", verts, caras))
 
 # Torres ajustadas al plano: sus piezas macizas se meten dentro de la planta nueva (siguen contando para el juego).
 de_torre = {pieza: PLANTAS[torre] for torre, piezas in PIEZAS.items() for pieza in piezas}
@@ -93,6 +88,66 @@ suelo = BVHTree.FromPolygons(tv, tc)
 def cota_suelo(x, y):
     hit = suelo.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
     return hit.z if hit else 0.0
+
+
+# ---------------------------------------------------------------- cortina
+# El lienzo se levanta aqui sobre el eje de plantas_plano.RING (sustituye al volumen del levantamiento), 2,1 m de grueso y de
+# 0,25 m bajo el suelo a 6,75 m sobre el. Se corta en las puertas y donde la zona del Arco de la Estrella trae su muralla.
+def eje_cortina(paso=1.5):
+    P = [Vector(p) for p in RING[:-1]]
+    pts = []
+    for i, a in enumerate(P):
+        b = P[(i + 1) % len(P)]
+        n = max(1, int(math.ceil((b - a).length / paso)))
+        pts += [a.lerp(b, k / n) for k in range(n)]
+    return pts
+
+
+def tramos_cortina():
+    pts = eje_cortina()
+    abierto = [any((q - Vector(p)).length < MEDIO_VANO for p in PUERTAS) or (136.5 < q.y < 183 and 20 < q.x < 60) for q in pts]
+    inicio = next(i for i, v in enumerate(abierto) if v)
+    tramos, actual = [], []
+    for k in range(1, len(pts) + 1):
+        i = (inicio + k) % len(pts)
+        if abierto[i]:
+            if len(actual) > 1:
+                tramos.append(actual)
+            actual = []
+        else:
+            actual.append(i)
+    return pts, tramos
+
+
+def volumen_cortina(pts, indices):
+    verts, caras = [], []
+    for i in indices:
+        q = pts[i]
+        t = (pts[(i + 1) % len(pts)] - pts[i - 1]).normalized()
+        n = Vector((-t.y, t.x)) * 1.05
+        z = cota_suelo(q.x, q.y)
+        for lado, cota in ((1, z - 0.25), (-1, z - 0.25), (-1, z + 6.75), (1, z + 6.75)):
+            verts.append(Vector((q.x + n.x * lado, q.y + n.y * lado, cota)))
+    for k in range(len(indices) - 1):
+        a, b = 4 * k, 4 * k + 4
+        for j in range(4):
+            caras.append([a + j, b + j, b + (j + 1) % 4, a + (j + 1) % 4])
+    u = len(verts) - 4
+    caras += [[0, 1, 2, 3], [u + 3, u + 2, u + 1, u]]
+    # la tapa de arriba tiene que mirar hacia arriba (de ella sale la huella)
+    p = [verts[i] for i in caras[2]]
+    if (p[1] - p[0]).cross(p[2] - p[0]).z < 0:
+        caras = [f[::-1] for f in caras]
+    return verts, caras
+
+
+_pts, _tramos = tramos_cortina()
+_nuevos = [("Muralla_Cortina_Hipotesis" + ("" if k == 0 else f"_{k}"), True, *volumen_cortina(_pts, tr)) for k, tr in enumerate(_tramos)]
+_donde = next(i for i, v in enumerate(volumenes) if "Cortina" in v[0])
+volumenes = [v for v in volumenes if "Cortina" not in v[0]]
+volumenes.insert(_donde, _nuevos[0])
+volumenes += _nuevos[1:]                                      # al final: no mueve los indices de los demas
+print("CORTINA: tramos", len(_tramos))
 
 
 def celdas_de_zonas(lado):
@@ -120,6 +175,56 @@ def celdas_de_zonas(lado):
                             ocupadas.add(celda)
     return ocupadas
 
+
+# ---------------------------------------------------------------- edificios de Design/ que se suman como zonas (2026-12-11)
+# Palacio de las Veletas e iglesia del Convento de San Pablo: se anexan de sus .blend (origen en su punto UTM, X este, Y norte).
+# Quedan como zonas mas (recortan los volumenes de debajo, llevan colisionador y salen en V6_Zonas.fbx) y se apoyan en el terreno V6.
+UTM_Z01 = (726094.0, 4372732.0)                     # UTM29N (E, N) del origen de Z01
+EXTRAS = (
+    ("Palacio_Veletas", "VE", QAZRIX / "Design" / "Caceres_Digital_Veletas", "veletas_v2.blend", (726199.6, 4372540.8),
+     ("Veletas_Cubierta", "Veletas_Muros", "Fachada_arco", "Fachada_blanco", "Fachada_emp", "Fachada_escudo", "Fachada_hierro",
+      "Fachada_hueco", "Fachada_ladrillo", "Fachada_madera", "Fachada_piedra", "Fachada_verde"), "Veletas_Suelo"),
+    ("Iglesia_San_Pablo", "SP", QAZRIX / "Design" / "Caceres_Digital_San_Pablo", "iglesia_v1.blend", (726163.5, 4372544.0),
+     ("Iglesia_bronce", "Iglesia_hueco", "Iglesia_madera", "Iglesia_muro", "Iglesia_sillar", "Iglesia_teja"), "Iglesia_suelo"),
+)
+for _zona, _pre, _carpeta, _fichero, _utm, _nombres, _suelo in EXTRAS:
+    _ruta = _carpeta / "blender" / _fichero
+    if not _ruta.exists():
+        print("EXTRA: falta", _ruta)
+        continue
+    with bpy.data.libraries.load(str(_ruta), link=False) as (_o, _d):
+        _d.objects = [n for n in _o.objects if n in _nombres or n == _suelo]
+    col = bpy.data.collections.new(_zona)
+    bpy.context.scene.collection.children.link(col)
+    sx, sy = _utm[0] - UTM_Z01[0] - DX, _utm[1] - UTM_Z01[1] - DY      # punto del modelo en coordenadas V6
+    mio = [o for o in _d.objects if o.name.split(".")[0] == _suelo]
+    mio_suelo = BVHTree.FromPolygons([v.co.copy() for v in mio[0].data.vertices], [list(p.vertices) for p in mio[0].data.polygons])
+    z_mio = mio_suelo.ray_cast(Vector((0, 0, 500.0)), Vector((0, 0, -1)))[0].z
+    dz = cota_suelo(sx, sy) - z_mio
+    print(f"EXTRA {_zona}: V6 ({sx:.1f}, {sy:.1f}), suelo V6 {cota_suelo(sx, sy):.2f}, suelo del modelo {z_mio:.2f}, desplazamiento {dz:.2f}")
+    for o in _d.objects:
+        if o.name.split(".")[0] == _suelo:
+            bpy.data.objects.remove(o)
+            continue
+        col.objects.link(o)
+        o.location = (sx, sy, dz)
+        # Muros y cubierta de las Veletas son mallas abiertas con las caras en sentido mixto: Blender las dibuja por las dos caras,
+        # Unity solo por una y salian huecos. Se les anade la copia con las caras vueltas (doble cara).
+        if o.name.startswith(("Veletas_Cubierta", "Veletas_Muros")):
+            bmd = bmesh.new()
+            bmd.from_mesh(o.data)
+            copia = bmesh.ops.duplicate(bmd, geom=list(bmd.faces))["geom"]
+            bmesh.ops.reverse_faces(bmd, faces=[g for g in copia if isinstance(g, bmesh.types.BMFace)])
+            bmd.to_mesh(o.data)
+            bmd.free()
+            print("EXTRA:", o.name, "a doble cara,", len(o.data.polygons), "caras")
+        for m in o.data.materials:
+            m.name = f"{_pre}_{m.name}"
+            for n in m.node_tree.nodes:
+                if n.type == "TEX_IMAGE" and n.image:
+                    n.image.filepath = str(_carpeta / "texturas" / Path(n.image.filepath).name)
+    bpy.context.view_layer.update()
+ZONAS = ZONAS + tuple(e[0] for e in EXTRAS if e[0] in bpy.data.collections)
 
 LADO = 0.5
 mascara = celdas_de_zonas(LADO)
@@ -309,6 +414,24 @@ if TORRES.exists():
                       min(q[1] for q in lazo), max(q[1] for q in lazo)))
     print("TORRES: huellas de torre anadidas al recorte:", len(corte))
 
+# Salidas de las puertas hasta la calle.
+for linea in SALIDAS:
+    for a, b in zip(linea, linea[1:]):
+        a, b = Vector(a), Vector(b)
+        t = (b - a).normalized()
+        n = Vector((-t.y, t.x)) * 1.5
+        lazo = [tuple(q) for q in (a - t * 1.2 + n, a - t * 1.2 - n, b + t * 1.2 - n, b + t * 1.2 + n)]
+        corte.append((lazo, min(q[0] for q in lazo), max(q[0] for q in lazo), min(q[1] for q in lazo), max(q[1] for q in lazo)))
+
+# Tampoco puede haber edificios atravesados por el lienzo.
+_eje = eje_cortina(4.0)
+for i, a in enumerate(_eje):
+    b = _eje[(i + 1) % len(_eje)]
+    t = (b - a).normalized()
+    n = Vector((-t.y, t.x)) * 1.5
+    lazo = [tuple(q) for q in (a - t * 0.3 + n, a - t * 0.3 - n, b + t * 0.3 - n, b + t * 0.3 + n)]
+    corte.append((lazo, min(q[0] for q in lazo), max(q[0] for q in lazo), min(q[1] for q in lazo), max(q[1] for q in lazo)))
+
 cerca3, cerca8 = ampliar(mascara, 6), ampliar(mascara, 16)
 
 # Recinto de cada zona (suelo incluido): dentro, cualquier volumen diminuto sobra.
@@ -337,6 +460,42 @@ def resto(verts, caras):
     suelta = area < 8.0 and any(xa <= v.x <= xb and ya <= v.y <= yb for v in verts for xa, xb, ya, yb in recintos)
     return suelta or (fino and any(c in cerca3 for c in celdas)) or (area < 12.0 and any(c in cerca8 for c in celdas))
 
+
+# Fuera los edificios que chocan con la muralla (lienzo, torres o brazos) o quedan fuera del recinto (peticion de Jorge,
+# 2026-12-10). Se mira la planta original, antes de recortar: no vale quedarse con el trozo de dentro.
+_lienzo = [(Vector(a), Vector(b)) for a, b in zip(RING, RING[1:])]
+_torres = [[tuple(q) for q in lazo] for lazo in json.load(open(TORRES))] if TORRES.exists() else []
+
+
+def _en_poligono(x, y, lazo):
+    dentro = False
+    for i, (ax, ay) in enumerate(lazo):
+        bx, by = lazo[(i + 1) % len(lazo)]
+        if (ay > y) != (by > y) and x < ax + (y - ay) / (by - ay) * (bx - ax):
+            dentro = not dentro
+    return dentro
+
+
+def _sobra(verts, caras):
+    for f in caras:
+        for k in range(len(f)):
+            a, b = verts[f[k]].xy, verts[f[(k + 1) % len(f)]].xy
+            n = max(1, int((b - a).length / 0.4))
+            for i in range(n):
+                q = a.lerp(b, i / n)
+                if not _en_poligono(q.x, q.y, RING[:-1]) or any(_en_poligono(q.x, q.y, t) for t in _torres):
+                    return True
+                for u, v in _lienzo:
+                    uv = v - u
+                    w = max(0.0, min(1.0, (q - u).dot(uv) / uv.length_squared))
+                    if (q - u - uv * w).length < 1.05:
+                        return True
+    return False
+
+
+_antes = len(volumenes)
+volumenes = [v for v in volumenes if v[1] or not _sobra(v[2], v[3])]
+print("FUERA O EN COLISION: edificios quitados", _antes - len(volumenes))
 
 recortados, eliminados, resultado = 0, 0, []
 for nombre, muro, verts, caras in volumenes:
@@ -431,7 +590,30 @@ exportar([malla("V6_agua", av, ac, material_v6("V6_agua"))], "V6_Agua.fbx")
 
 mat_ed, mat_mu = material_v6("V6_edificio"), material_v6("V6_muralla")
 exportar([malla(n, v, c, mat_ed) for n, muro, v, c in volumenes if not muro], "V6_Edificios.fbx")
-exportar([malla(n, v, c, mat_mu) for n, muro, v, c in volumenes if muro], "V6_Muralla.fbx")
+def abrir_cristo(verts, caras):
+    """El cuerpo del lienzo sin el tramo del Arco del Cristo (el paso lo levanta murallas_1229.py). Las huellas no cambian."""
+    c, t = Vector((CRISTO_C[0], CRISTO_C[1], 0.0)), Vector((CRISTO_T[0], CRISTO_T[1], 0.0)).normalized()
+    cerca = lambda q: (q.xy - c.xy).length < 9.0
+    bm = bmesh.new()
+    bv = [bm.verts.new(v) for v in verts]
+    for f in caras:
+        bm.faces.new([bv[i] for i in f])
+    for lado in CRISTO_CORTE:
+        geom = [f for f in bm.faces if any(cerca(v.co) for v in f.verts)]
+        geom += list({e for f in geom for e in f.edges}) + list({v for f in geom for v in f.verts})
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=c + t * lado, plane_no=t)
+    fuera = [f for f in bm.faces if cerca(f.calc_center_median()) and CRISTO_CORTE[0] < (f.calc_center_median() - c).dot(t) < CRISTO_CORTE[1]]
+    bmesh.ops.delete(bm, geom=fuera, context="FACES")
+    bm.verts.index_update()
+    nv, nc = [v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in bm.faces]
+    print("CRISTO: caras quitadas del lienzo", len(fuera))
+    bm.free()
+    return nv, nc
+
+
+# Muralla_127_1 es el bloque que tapaba el Arco del Cristo.
+exportar([malla(n, *(abrir_cristo(v, c) if "Cortina" in n else (v, c)), mat_mu)
+          for n, muro, v, c in volumenes if muro and n != "Muralla_127_1"], "V6_Muralla.fbx")
 
 
 # ---------------------------------------------------------------- huellas (para la logica del juego)

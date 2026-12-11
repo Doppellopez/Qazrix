@@ -86,6 +86,9 @@ namespace Qazrix.EditorTools
 
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
+                ("V6_cristo_fachada", Photo("V6_cristo_fachada", "cristo_fachada.jpg")),
+                ("V6_cristo_sillares", Photo("V6_cristo_sillares", "cristo_sillares.jpg")),
+                ("V6_cristo_cal", Flat("V6_cristo_cal", new Color(0.86f, 0.84f, 0.79f), 0.02f)),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
                 ("V6_sillar", SillarMaterial.Ensure()),
@@ -154,6 +157,16 @@ namespace Qazrix.EditorTools
             Material material = PrototypeSceneBuilder.GetOrCreateMaterial(name, color, Folder + "/Materials");
             if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", color);
             if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static Material Photo(string name, string file)
+        {
+            Material material = Flat(name, Color.white, 0.03f);
+            Texture2D texture = ZoneTexture(file, false);
+            foreach (string property in new[] { "_BaseMap", "_MainTex" })
+                if (material.HasProperty(property)) material.SetTexture(property, texture);
             EditorUtility.SetDirty(material);
             return material;
         }
@@ -341,6 +354,59 @@ namespace Qazrix.EditorTools
                 RenderTexture.active = null;
                 cam.targetTexture = null;
                 Debug.Log($"[Qazrix] Vídeo: {frame} fotogramas en {folder}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.CristoBatch (sin -nographics): el Arco del Cristo por fuera, por dentro y de cerca.</summary>
+        public static void CristoBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                void Shot(string name, Vector3 eye, Vector3 target) =>
+                    PrototypePreview.Capture($"Reports/QA/v6_{name}.png", eye, target, 4000f);
+                float x = 210f, z = -102.2f;                           // CRISTO_C de plantas_plano.py (V6) + (6, -102)
+                var c = new Vector3(x, city.GroundAt(x, z) + 3.5f, z);
+                var n = new Vector3(0.969f, 0f, -0.247f);
+                Shot("cristo_fuera", c + n * 15f + Vector3.up * 3f, c);
+                Shot("cristo_dentro", c - n * 15f + Vector3.up * 3f, c);
+                Shot("cristo_cerca", c + n * 7f + Vector3.up * 1.5f, c + Vector3.up * 1f);
+                Shot("cristo_oblicua", c + n * 12f + new Vector3(-0.247f, 0f, -0.969f) * 12f + Vector3.up * 5f, c);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.NuevosBatch (sin -nographics): Palacio de las Veletas e iglesia de San Pablo.</summary>
+        public static void NuevosBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                void Shot(string name, Vector3 eye, Vector3 target) =>
+                    PrototypePreview.Capture($"Reports/QA/v6_{name}.png", eye, target, 4000f);
+                var veletas = new Vector3(105.6f, city.GroundAt(105.6f, -191.2f) + 9f, -191.2f);
+                var sanPablo = new Vector3(69.5f, city.GroundAt(69.5f, -188f) + 8f, -188f);
+                Shot("veletas_fachada", veletas + new Vector3(-38f, 16f, 18f), veletas);
+                Shot("veletas_aerea", veletas + new Vector3(30f, 45f, -45f), veletas);
+                Shot("san_pablo_portada", sanPablo + new Vector3(-30f, 10f, 4f), sanPablo + new Vector3(0f, 2f, 6f));
+                Shot("san_pablo_aerea", sanPablo + new Vector3(-35f, 35f, -30f), sanPablo);
             }
             catch (Exception e)
             {

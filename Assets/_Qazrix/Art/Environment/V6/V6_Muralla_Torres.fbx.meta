@@ -17,6 +17,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: V6_cristo_cal
+    second: {fileID: 2100000, guid: 15c795f67c744a64e992ba77feb6ef2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_fachada
+    second: {fileID: 2100000, guid: c67a41f250f548444b4b3e747a25165d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_sillares
+    second: {fileID: 2100000, guid: c00f3295175c476478beb059199177ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: V6_muralla
     second: {fileID: 2100000, guid: f3ae0d7686665a543a86e7b9e78050e7, type: 2}
   - first:

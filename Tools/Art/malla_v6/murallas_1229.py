@@ -17,7 +17,7 @@ import bpy, bmesh, json, math, random
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from plantas_plano import PLANTAS
+from plantas_plano import PLANTAS, CRISTO_C, CRISTO_T, CRISTO_N, RING, BRAZOS, PUERTAS
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import tessellate_polygon
@@ -28,12 +28,7 @@ ARTE = QAZRIX / "Assets" / "_Qazrix" / "Art" / "Environment" / "V6"
 PLAN = QAZRIX / "Reports" / "QA" / "murallas_1229"
 D = Vector((6.0, -102.0, -40.0))
 
-# Cortina hipotetica de la V4 (repair_wall.py): ejes en metros locales de la V6, anillo cerrado, 2,1 m de grueso y 7 m de alto.
-RING = [(-91, -94), (-84, -70), (-69, -20), (-57, -2), (-39, 29), (-27, 49), (-17, 68), (5, 103), (25, 136), (45, 168), (58, 187),
-        (72, 207), (93, 223), (110, 226), (132, 216), (155, 197), (178, 178), (201, 155), (223, 134), (239, 119), (237, 104),
-        (229, 79), (220, 52), (212, 25), (204, 0), (199, -26), (200, -52), (200, -77), (195, -105), (192, -123), (176, -118),
-        (163, -130), (148, -151), (136, -160), (110, -169), (89, -170), (64, -171), (43, -170), (24, -167), (2, -164), (-23, -159),
-        (-47, -151), (-70, -143), (-98, -133), (-91, -94)]
+# Cortina: eje en plantas_plano.RING (V4 corregida con la planta de Almagro), anillo cerrado, 2,1 m de grueso y 7 m de alto.
 WALL_BASE, WALL_H, WALL_W = -0.25, 7.0, 2.1       # como repair_wall.py: base = suelo - 0,25
 TOP = WALL_BASE + WALL_H                           # cota del adarve sobre el suelo
 TOWER_STEP, TOWER_W, TOWER_OUT, TOWER_IN, TOWER_UP = 32.0, 5.6, 3.8, 1.3, 3.2
@@ -290,27 +285,18 @@ def con_cuerpo(c):
     return cuerpo.ray_cast(Vector((c.x, c.y, 500.0)), Vector((0, 0, -1)))[0] is not None
 
 
-# Tres epocas (idea de Jorge, 2026-12-10): basamento de sillares romanos en todo el lienzo; tapial almohade junto a las torres
-# de adobe; y por encima, la mamposteria y las almenas rehechas por los cristianos (el cuerpo de siempre, que queda a la vista).
-TORRES_DE_TAPIAL = [(-34, 57), (-6.6, 111), (195, -127), (90, -191), (-71, 10), (-98, -69), (147, -170), (160, -141),
-                    (208, -24), (218, 155)]
-ALCANCE_TAPIAL, PASO, PIEL = 28.0, 1.0, 1.09
+# Basamento de sillares romanos en todo el lienzo (idea de Jorge, 2026-12-10); por encima, la mamposteria y las almenas
+# (el cuerpo de siempre). Los panos de tapial del lienzo se quitaron a peticion suya (2026-12-11).
+PASO, PIEL = 1.0, 1.09
 s = PASO / 2
 while s < TOTAL:
     c, t, n = en(s)
-    if con_cuerpo(c):
+    en_el_paso = (c - Vector(CRISTO_C)).length < 5.0 and abs((c - Vector(CRISTO_C)).dot(Vector(CRISTO_T).normalized())) < 2.3
+    if con_cuerpo(c) and not en_el_paso:
         piso = suelo(c.x, c.y)
         azar = random.Random(1229 + int(s // 3.0))                       # tramos de 3 m: bordes quebrados, no una raya
         romano = piso + 0.55 * azar.choice((3, 3, 4))
         sillar.caja(c, t, n, piso - 0.8, romano, PASO / 2 + 0.05, PIEL + 0.03, PIEL + 0.03)
-        cerca = min((c - Vector(q)).length for q in TORRES_DE_TAPIAL)
-        if cerca < ALCANCE_TAPIAL:
-            reparo = azar.uniform(1.0, 2.2)                              # cuanto rehicieron los cristianos por arriba
-            if cerca > ALCANCE_TAPIAL - 7.0:                             # hacia el final del tramo el tapial se pierde
-                reparo += (cerca - (ALCANCE_TAPIAL - 7.0)) * 0.55
-            cima_tapial = piso + TOP - reparo
-            if cima_tapial > romano + 0.4:
-                tapial.caja(c, t, n, romano - 0.05, cima_tapial, PASO / 2 + 0.05, PIEL, PIEL)
     s += PASO
 
 # almenas en la cortina (dos hileras a 0,78 m del eje)
@@ -579,6 +565,40 @@ for nombre, centro, lado, fabrica in (("Aire", (218.0, 155.4), 8.0, tapial), ("S
         huellas_torres.append([[round(q.x, 2), round(q.y, 2)] for q in
                                (pc - t * 1.5, pc + t * 1.5, pc + t * 1.5 + hacia * largo, pc - t * 1.5 + hacia * largo)])
 
+# brazos de las torres exteriores hasta el lienzo, segun la planta de Almagro (almenados, a la altura del adarve)
+for nombre, (centro, medio_lado) in BRAZOS.items():
+    c = Vector(centro)
+    pc = en(min((i * 0.5 for i in range(int(TOTAL * 2))), key=lambda q: (en(q)[0] - c).length))[0]
+    hacia = (c - pc).normalized()
+    t = Vector((-hacia.y, hacia.x))
+    desde, hasta = pc + hacia * 0.9, c - hacia * (medio_lado - 0.4)
+    largo = (hasta - desde).dot(hacia)
+    if largo <= 0.5:
+        continue
+    medio = desde + hacia * (largo / 2)
+    z1 = suelo(pc.x, pc.y) + TOP
+    z0 = min(suelo(pc.x, pc.y), suelo(c.x, c.y), suelo(medio.x, medio.y)) - 1.0
+    remates.caja(medio, t, hacia, z0, z1, 1.2, largo / 2, largo / 2)
+    for j in range(int(largo / 1.9)):
+        q = desde + hacia * (0.95 + j * 1.9)
+        for lado in (-1, 1):
+            almenas.caja(q + t * (0.93 * lado), hacia, t, z1 - 0.05, z1 + 1.1, 0.5, 0.27, 0.27)
+    huellas_torres.append([[round(q.x, 2), round(q.y, 2)] for q in
+                           (desde - t * 1.5, desde + t * 1.5, hasta + t * 1.5, hasta - t * 1.5)])
+    print(f"[brazo] {nombre}: {largo:.1f} m")
+
+# puertas de Merida y de Coria: el muro sigue por encima del vano (dintel recto; de su forma no hay fuente) y debajo se pasa
+for puerta in PUERTAS:
+    c = Vector(puerta)
+    s = min((i * 0.25 for i in range(int(TOTAL * 4))), key=lambda q: (en(q)[0] - c).length)
+    pc, t = en(s)[0], en(s)[1]
+    nrm = Vector((-t.y, t.x))
+    z0, z1 = suelo(pc.x, pc.y) + 3.6, suelo(pc.x, pc.y) + TOP
+    remates.caja(pc, t, nrm, z0, z1, 3.5, 1.05, 1.05)
+    for j in (-1.9, 0.0, 1.9):
+        for lado in (-1, 1):
+            almenas.caja(pc + t * j + nrm * (0.78 * lado), t, nrm, z1 - 0.05, z1 + 1.1, 0.5, 0.27, 0.27)
+
 # piezas del levantamiento que no llevan almenas porque en las fotos no las hay
 SIN_CORONA = {"Muralla_035_0", "Muralla_085_0", "Muralla_009_0", "Muralla_028_0", "Muralla_029_0"}
 
@@ -607,6 +627,89 @@ for desde, hasta, grueso, cima in (((27.8, 137.5), (37.4, 145.55), 3.0, 46.9),  
         c = a + t * ((j + 0.5) * largo / cuantas)
         for lado in (-1, 1):
             del_arco.caja(c + no * ((grueso / 2 - 0.27) * lado), t, no, cima - 0.05, cima + 1.1, 0.5, 0.27, 0.27)
+
+# ---------------------------------------------------------------- Arco del Cristo (puerta del Rio)
+# Puerta romana en sillares: dos arcos de medio punto que hacen un tunel en la muralla (es.wikipedia «Arco del Cristo»).
+# Calcado de la foto ArcodelCristo.JPG (Caligatus, Wikimedia Commons, dominio publico), que ademas es la textura de la cara
+# exterior (arco_cristo_textura.py, que tapa sus dos ventanas): arcos, dovelas y boveda enlucida son los de la foto, es decir, el
+# estado actual (el enlucido es posterior a 1229). Escala estimada sobre el vano: 200 px = 1 m.
+# Remate: bloque cubico con 4 almenas por cara (turismo.caceres.es).
+cristo_piedra = Malla("Muralla_Cristo_Sillares")
+cristo_hojas = {"Muralla_Cristo_Fachada": [], "Muralla_Cristo_Boveda": []}      # caras sueltas: (vertices, uvs, hacia)
+A_EXT, B_EXT, S_EXT = 1.575, 1.4, 2.5               # arco exterior: semiancho, flecha y arranque sobre el suelo
+A_INT, B_INT, S_INT = 1.4, 1.4, 2.95                # arco interior (arranque sobre el suelo exterior)
+A_BOV, B_BOV, S_BOV = 1.75, 1.6, 3.0
+JAMBA = 0.8                                         # sillares que rodean la rosca; fuera de ellos, mamposteria como el muro                # boveda entre los dos
+
+
+def arco_del_cristo():
+    c, t, n = Vector(CRISTO_C), Vector(CRISTO_T).normalized(), Vector(CRISTO_N).normalized()
+    w = -t                                           # derecha de quien mira la puerta desde fuera
+    v = del_obj("Muralla_127_1")[0]
+    fondo = [(Vector((q.x, q.y)) - c).dot(n) for q in v]
+    dentro, fuera = max(1.6, -min(fondo)), max(1.6, max(fondo))
+    izq, der, hoja = 2.85, 1.95, 0.9                  # el ancho de la foto a cada lado del eje del vano
+    zf = suelo(*(c + n * fuera))                     # suelo de la boca exterior; la calle sube hacia dentro
+    base, ztop = zf - 1.0, zf + 5.75                 # hasta donde llega la foto
+    zmax = max(max(q.z for q in v), ztop + 0.8)
+    foto_uv = lambda s, z: ((s + izq) / (izq + der), (z - base) / (ztop - base))
+    punto = lambda s, u, z: Vector((*(c + w * s + n * u), z))
+    elipse = lambda a, b, z, g: (a * math.cos(math.radians(g)), z + b * math.sin(math.radians(g)))
+
+    # sillares: las dos roscas y, en medio, jambas y relleno sobre la boveda
+    for u0, u1, a, b, arranque in ((fuera - hoja, fuera, A_EXT, B_EXT, zf + S_EXT),
+                                   (-dentro, -dentro + hoja, A_INT, B_INT, zf + S_INT)):
+        centro = c + n * ((u0 + u1) / 2)
+        # Solo la rosca y 0,8 m de jambas y de clave en sillares; el resto del frente, como el muro (peticion de Jorge, 2026-12-11).
+        bj, ctop = a + JAMBA, min(ztop, arranque + b + JAMBA)
+        for lado in (-1, 1):
+            cristo_piedra.caja(centro + w * (lado * (a + bj) / 2), w, n, base, arranque, (bj - a) / 2, (u1 - u0) / 2, (u1 - u0) / 2)
+        perfil = [(-bj, arranque)] + [elipse(a, b, arranque, g) for g in range(180, -1, -10)] + [(bj, arranque), (bj, ctop), (-bj, ctop)]
+        cristo_piedra.prisma(perfil, u1 - u0, centro, w, n)
+        for s0, s1, z0, z1 in ((-izq, -bj, base, ztop), (bj, der, base, ztop), (-bj, bj, ctop, ztop)):
+            if s1 > s0 and z1 > z0:
+                remates.caja(centro + w * ((s0 + s1) / 2), w, n, z0, z1, (s1 - s0) / 2, (u1 - u0) / 2, (u1 - u0) / 2)
+    u0, u1 = -dentro + hoja, fuera - hoja
+    centro = c + n * ((u0 + u1) / 2)
+    for lado, borde in ((-1, izq), (1, der)):
+        cristo_piedra.caja(centro + w * (lado * (A_BOV + borde) / 2), w, n, base, ztop, (borde - A_BOV) / 2, (u1 - u0) / 2, (u1 - u0) / 2)
+    cristo_piedra.caja(centro, w, n, zf + S_BOV + B_BOV, ztop, A_BOV, (u1 - u0) / 2, (u1 - u0) / 2)
+
+    # boveda enlucida
+    for g in range(0, 180, 10):
+        (s0, z0), (s1, z1) = elipse(A_BOV, B_BOV, zf + S_BOV, g), elipse(A_BOV, B_BOV, zf + S_BOV, g + 10)
+        hacia = punto(0.0, 0.0, zf + S_BOV) - punto((s0 + s1) / 2, 0.0, (z0 + z1) / 2)
+        cristo_hojas["Muralla_Cristo_Boveda"].append(
+            ([punto(s0, u0, z0), punto(s1, u0, z1), punto(s1, u1, z1), punto(s0, u1, z0)], [(0, 0)] * 4, hacia))
+
+    # fachada exterior: la foto, recortada por el vano
+    bj = A_EXT + JAMBA
+    ctop = min(ztop, zf + S_EXT + B_EXT + JAMBA)
+    contorno = ([(-bj, base), (-bj, ctop), (bj, ctop), (bj, base), (A_EXT, base)]
+                + [elipse(A_EXT, B_EXT, zf + S_EXT, g) for g in range(0, 181, 6)] + [(-A_EXT, base)])
+    for tri in tessellate_polygon([[Vector((s, z, 0)) for s, z in contorno]]):
+        pts = [contorno[i] for i in tri]
+        cristo_hojas["Muralla_Cristo_Fachada"].append(
+            ([punto(s, fuera + 0.012, z) for s, z in pts], [foto_uv(s, z) for s, z in pts], Vector((n.x, n.y, 0))))
+
+    # la piedra que sobresale en la clave
+    cristo_piedra.caja(c + w * 0.08 + n * fuera, w, n, zf + S_EXT + B_EXT - 0.02, zf + S_EXT + B_EXT + 0.24, 0.14, 0.05, 0.17)
+
+    h = [c + w * (-izq) + n * (-dentro), c + w * der + n * (-dentro), c + w * der + n * fuera, c + w * (-izq) + n * fuera]
+    if sum(h[i - 1].x * h[i].y - h[i].x * h[i - 1].y for i in range(4)) < 0:
+        h.reverse()
+    cristo_piedra.base = base
+    poligono(remates, h, ztop - 0.02, zmax, 0.0)             # obra posterior en mamposteria
+    poligono(remates, h, zmax, zmax + 0.55, 0.28)            # losa volada
+    for _, a, tt, no, largo in caras(h):
+        for j in range(4):
+            q = a + tt * (0.3 + (j + 0.5) * (largo - 0.6) / 4) - no * 0.05
+            almenas.caja(q, tt, no, zmax + 0.35, zmax + 1.65, min(0.5, (largo - 0.6) / 4 * 0.5), 0.27, 0.27)
+    huellas_torres.append(poligono_puntos(h, 0.3))
+    print(f"[cristo] suelo exterior {zf:.2f}, interior {suelo(*(c - n * dentro)):.2f}, remate a {zmax - zf:.1f} m, fondo {dentro + fuera:.1f} m")
+
+arco_del_cristo()
+DE_LA_ZONA |= {"Muralla_127_1"}
 
 # torres del levantamiento: se cierran (casco extruido 3 cm hacia fuera hasta la cima y tapa), se coronan y llevan saeteras
 # las piezas duplicadas de una torre rehecha no se vuelven a extruir (taparian la fabrica nueva)
@@ -696,6 +799,12 @@ for s, c, t, n in albarranas:
     for lado in (-1, 1):
         almenas.caja(c + n * (u0 + largo / 2) + t * (BRIDGE_W / 2 - 0.2) * lado, n, t, z_adarve - 0.1, z_adarve + 0.9, largo / 2, 0.2, 0.2)
 
+# Todo lo que era tapial (las torres) va con la misma piedra que el muro (peticion de Jorge, 2026-12-10).
+_n = len(remates.v)
+remates.v += tapial.v
+remates.f += [[_n + i for i in f] for f in tapial.f]
+del tapial.f[:]
+
 # ---------------------------------------------------------------- escena y FBX
 bpy.ops.wm.read_factory_settings(use_empty=True)
 mat = bpy.data.materials.new("V6_muralla")
@@ -706,7 +815,8 @@ mat_arco = bpy.data.materials.new("V6_arco")
 salida = bpy.data.collections.new("Muralla_1229")
 bpy.context.scene.collection.children.link(salida)
 objs = []
-for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco):
+mat_cristo = bpy.data.materials.new("V6_cristo_sillares")
+for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco, cristo_piedra):
     if not m.f:
         continue
     me = bpy.data.meshes.new(m.nombre)
@@ -724,10 +834,50 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_ar
             p = lazo.vert.co + D
             u, v = (p.y, p.z) if nx >= ny and nx >= nz else (p.x, p.z) if ny >= nz else (p.x, p.y)
             lazo[uv].uv = (u / metros, v / metros)
+            if m is cristo_piedra:                               # cada cara en su trozo del atlas: nada se repite
+                q = lazo.vert.co - D
+                rel = Vector((q.x, q.y)) - Vector(CRISTO_C)
+                s = -rel.dot(Vector(CRISTO_T).normalized())
+                d = rel.dot(Vector(CRISTO_N).normalized()) + 3.4
+                normal = Vector((cara.normal.x, cara.normal.y))
+                alto = q.z - cristo_piedra.base
+                if nz >= max(nx, ny):                            # intrados: sigue a la jamba de su lado
+                    mitad = cara.calc_center_median() - D
+                    sm = -(Vector((mitad.x, mitad.y)) - Vector(CRISTO_C)).dot(Vector(CRISTO_T).normalized())
+                    u, v = d + (18.8 if sm < 0 else 25.7), alto + 1.75 + (s if sm < 0 else -s)
+                elif abs(normal.dot(Vector(CRISTO_N).normalized())) > 0.7:
+                    u, v = s + 2.85, alto                        # frentes (aqui la rosca de la cara de dentro)
+                else:
+                    mitad = cara.calc_center_median() - D
+                    sm = -(Vector((mitad.x, mitad.y)) - Vector(CRISTO_C)).dot(Vector(CRISTO_T).normalized())
+                    u, v = d + ((5.0 if sm < -1.9 else 18.8) if sm < 0 else (11.9 if sm > 1.9 else 25.7)), alto
+                lazo[uv].uv = (u / 32.6, v / 8.0)
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
+    me.materials.append(mat_cristo if m is cristo_piedra else mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
     o = bpy.data.objects.new(m.nombre, me)
+    salida.objects.link(o)
+    objs.append(o)
+# caras sueltas del Arco del Cristo, con sus UV y mirando hacia donde deben
+for nombre, lista in cristo_hojas.items():
+    verts, polis, uvs = [], [], []
+    for pts, uv_cara, hacia in lista:
+        normal = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+        if normal.dot(hacia) < 0:
+            pts, uv_cara = pts[::-1], uv_cara[::-1]
+        polis.append(list(range(len(verts), len(verts) + len(pts))))
+        verts += pts
+        uvs += uv_cara
+        polis.append(list(range(len(verts), len(verts) + len(pts)))[::-1])      # doble cara: Unity solo dibuja un lado y la boveda se transparentaba
+        verts += pts
+        uvs += list(uv_cara)[::-1]
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata([q + D for q in verts], [], polis)
+    capa = me.uv_layers.new(name="UVMap")
+    for i, par in enumerate(uvs):
+        capa.data[i].uv = par
+    me.materials.append(bpy.data.materials.new("V6_cristo_fachada" if "Fachada" in nombre else "V6_cristo_cal"))
+    o = bpy.data.objects.new(nombre, me)
     salida.objects.link(o)
     objs.append(o)
 bpy.ops.object.select_all(action="DESELECT")
