@@ -54,6 +54,7 @@ namespace Qazrix.EditorTools
                 string name = filter.gameObject.name;
                 if (name.Contains("hiedra") || name.Contains("vidrio") || name.Contains("hoja")) continue;
                 filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+                MakeClimbable(filter.gameObject);
                 colliders++;
             }
             Physics.SyncTransforms();
@@ -183,6 +184,36 @@ namespace Qazrix.EditorTools
         /// La textura de la muralla (Ciudad_Muro, 3 m por vuelta) para piezas cuyas UV abarcan <paramref name="uMeters"/> x
         /// <paramref name="vMeters"/> metros por unidad: una copia con el mosaico ajustado, para que la piedra tenga el mismo tamaño.
         /// </summary>
+        /// <summary>Los monumentos se escalan, salvo el Arco de la Estrella, que es un hueco de la muralla (y la muralla no se escala).</summary>
+        private static void MakeClimbable(GameObject piece)
+        {
+            if (piece.name.StartsWith("Arco_Estrella", StringComparison.Ordinal)) return;
+            if (piece.GetComponent<Qazrix.World.ClimbableSurface>() == null) piece.AddComponent<Qazrix.World.ClimbableSurface>();
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.ClimbableBatch: marca los monumentos de Z01 como escalables sin rehacer la escena.</summary>
+        public static void ClimbableBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                GameObject zones = GameObject.Find(ZonesName);
+                int marked = 0;
+                foreach (MeshCollider collider in zones.GetComponentsInChildren<MeshCollider>(true))
+                {
+                    MakeClimbable(collider.gameObject);
+                    marked++;
+                }
+                int total = zones.GetComponentsInChildren<Qazrix.World.ClimbableSurface>(true).Length;
+                EditorSceneManager.MarkSceneDirty(zones.scene);
+                EditorSceneManager.SaveOpenScenes();
+                Debug.Log($"[Qazrix] Monumentos escalables: {total} de {marked} piezas con colisionador");
+            }
+            catch (Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
         private static Material WallStone(string name, float uMeters, float vMeters)
         {
             Material source = CityWallMaterial.Ensure();

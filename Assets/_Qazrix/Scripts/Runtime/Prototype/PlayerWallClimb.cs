@@ -209,6 +209,7 @@ namespace Qazrix.Prototype
         private static bool IsClimbable(Collider surface)
         {
             if (surface.GetComponentInParent<UnbreachableWall>() != null) return false; // la muralla no se escala
+            if (surface.GetComponentInParent<ClimbableSurface>() != null) return true; // los monumentos sí
             var blocks = surface.GetComponentInParent<CityBlocks>();
             return blocks != null && blocks.Climbable;
         }
