@@ -109,6 +109,7 @@ namespace Qazrix.Prototype
                 Vector2 open = city.FindOpen(x, z, 3f, 20f);
                 if (!Qazrix.Simulation.World.CityRing.Contains(open.x, open.y, ObjectiveWallMargin / 2f)) continue; // el claro buscado tampoco sale de la muralla
                 if (!city.IsClear(open.x, open.y, 3f) || !city.IsClear(open.x, open.y, 2f)) continue; // dos radios: la rejilla se muestrea distinto en cada uno
+                if (!Reachable(origin, new Vector3(open.x, city.GroundAt(open.x, open.y), open.y))) continue; // que se pueda llegar a pie
                 _objective = new Vector3(open.x, origin.y, open.y);
                 // La mujer del velo violeta espera en la X (está en la escena desactivada).
                 Gameplay.ObjectiveContact contact = FindFirstObjectByType<Gameplay.ObjectiveContact>(FindObjectsInactive.Include);
@@ -118,6 +119,19 @@ namespace Qazrix.Prototype
                 return;
             }
             Debug.LogWarning("[Qazrix] Ningún punto del casco cumple las condiciones para el objetivo del mapa.");
+        }
+
+        /// <summary>
+        /// ¿Hay camino a pie desde la salida hasta el punto, según la malla de navegación? Sin malla en la salida (una escena sin
+        /// navegación) no se puede decidir y se da por bueno.
+        /// </summary>
+        private static bool Reachable(Vector3 from, Vector3 to)
+        {
+            if (!UnityEngine.AI.NavMesh.SamplePosition(from, out UnityEngine.AI.NavMeshHit start, 8f, UnityEngine.AI.NavMesh.AllAreas)) return true;
+            if (!UnityEngine.AI.NavMesh.SamplePosition(to, out UnityEngine.AI.NavMeshHit end, 8f, UnityEngine.AI.NavMesh.AllAreas)) return false;
+            var path = new UnityEngine.AI.NavMeshPath();
+            return UnityEngine.AI.NavMesh.CalculatePath(start.position, end.position, UnityEngine.AI.NavMesh.AllAreas, path)
+                   && path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete;
         }
 
         public int MarkCount => _marks.Count;
