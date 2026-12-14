@@ -375,7 +375,18 @@ namespace Qazrix.Prototype
 
         private void DrawMarkers(Rect frame)
         {
-            // Las cartas no se dibujan en el mapa: hay que encontrarlas.
+            // La carta del principio se ve en el mapa desde el primer momento (un pergamino claro con borde negro) hasta que se recoge.
+            foreach (Gameplay.LetterPickup letter in _letters)
+            {
+                if (letter == null || letter.Collected || !ToScreen(letter.transform.position, frame, out Vector2 at)) continue;
+                Square(at, 7f, new Color(0.97f, 0.93f, 0.76f));
+                Color savedLetter = GUI.color;
+                GUI.color = new Color(0.45f, 0.32f, 0.16f);
+                GUI.DrawTexture(new Rect(at.x - 4f, at.y - 3f, 8f, 1.5f), Texture2D.whiteTexture); // renglones de la carta
+                GUI.DrawTexture(new Rect(at.x - 4f, at.y + 0f, 8f, 1.5f), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(at.x - 4f, at.y + 3f, 5f, 1.5f), Texture2D.whiteTexture);
+                GUI.color = savedLetter;
+            }
 
             // Guardias vistos: flecha roja donde se los vio por última vez, hacia donde miraban; apagada si ahora no se ven.
             foreach (KeyValuePair<AI.GuardController, Sighting> entry in _guardSightings)
