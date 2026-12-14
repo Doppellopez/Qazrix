@@ -86,14 +86,15 @@ namespace Qazrix.EditorTools
 
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
-                ("V6_cristo_fachada", Photo("V6_cristo_fachada", "cristo_fachada.jpg")),
-                ("V6_cristo_sillares", Photo("V6_cristo_sillares", "cristo_sillares.jpg")),
+                ("V6_cristo_fachada", WallStone("V6_cristo_fachada", 4.8f, 6.75f)),   // su UV abarca la foto: 4,8 x 6,75 m
+                // el Arco del Cristo, con la piedra de la muralla (sus UV: 32,6 x 8 m por vuelta)
+                ("V6_cristo_sillares", WallStone("V6_cristo_sillares", 32.6f, 8f)),
                 ("V6_cristo_cal", Flat("V6_cristo_cal", new Color(0.86f, 0.84f, 0.79f), 0.02f)),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
-                ("V6_sillar", SillarMaterial.Ensure()),
+                ("V6_sillar", WallStone("Ciudad_Muro_sillar", 24f, 24f)),   // el zócalo de sillería, con la piedra de la muralla (UV de 24 m)
                 // los lienzos que entran en el Arco de la Estrella, con la misma piedra que su muro
-                ("V6_arco", AssetDatabase.LoadAssetAtPath<Material>($"{Folder}/Materials/V6Z_AE_mamposteria.mat")));
+                ("V6_arco", WallStone("V6Z_AE_mamposteria", 12.8f, 12.8f)));
 
         /// <summary>
         /// -executeMethod Qazrix.EditorTools.V6CityBuilder.TowersBatch (sin -nographics): reimporta las torres sin rehacer la
@@ -161,6 +162,45 @@ namespace Qazrix.EditorTools
             return material;
         }
 
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.EntrancesBatch: la piedra de las entradas pasa a la de la muralla, sin rehacer la escena.</summary>
+        public static void EntrancesBatch()
+        {
+            int code = 0;
+            try
+            {
+                WallStone("V6Z_AE_mamposteria", 12.8f, 12.8f);
+                WallStone("V6Z_AE_silleria", 12.8f, 12.8f);
+                WallStone("V6_cristo_sillares", 32.6f, 8f);
+                WallStone("V6_cristo_fachada", 4.8f, 6.75f);
+                AssetDatabase.SaveAssets();
+                Debug.Log("[Qazrix] Entradas (Arco de la Estrella y del Cristo) con la textura de la muralla");
+            }
+            catch (Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>
+        /// La textura de la muralla (Ciudad_Muro, 3 m por vuelta) para piezas cuyas UV abarcan <paramref name="uMeters"/> x
+        /// <paramref name="vMeters"/> metros por unidad: una copia con el mosaico ajustado, para que la piedra tenga el mismo tamaño.
+        /// </summary>
+        private static Material WallStone(string name, float uMeters, float vMeters)
+        {
+            Material source = CityWallMaterial.Ensure();
+            string path = $"{Folder}/Materials/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(source);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else material.CopyPropertiesFromMaterial(source);
+            var tiling = new Vector2(uMeters / 3f, vMeters / 3f);
+            foreach (string property in new[] { "_BaseMap", "_MainTex", "_BumpMap" })
+                if (material.HasProperty(property)) material.SetTextureScale(property, tiling);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
         private static Material Photo(string name, string file)
         {
             Material material = Flat(name, Color.white, 0.03f);
@@ -174,7 +214,10 @@ namespace Qazrix.EditorTools
         private static Material ZoneMaterial(MaterialData data)
         {
             var color = new Color(data.color[0], data.color[1], data.color[2]);
-            Material material = Flat("V6Z_" + data.name.Replace('.', '_'), color, data.smooth);
+            string id = "V6Z_" + data.name.Replace('.', '_');
+            // piedra de las entradas (Arco de la Estrella): la misma textura que la muralla; sus UV son de 12,8 m por vuelta
+            if (id == "V6Z_AE_mamposteria" || id == "V6Z_AE_silleria") return WallStone(id, 12.8f, 12.8f);
+            Material material = Flat(id, color, data.smooth);
             if (!string.IsNullOrEmpty(data.texture))
             {
                 Texture2D texture = ZoneTexture(data.texture, false);
@@ -413,6 +456,44 @@ namespace Qazrix.EditorTools
                 Debug.LogException(e);
                 code = 1;
             }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.EntradasBatch (sin -nographics no sirve): una foto de cada entrada a la muralla, desde fuera.</summary>
+        public static void EntradasBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                // centro y salida (hacia fuera de la ciudad); coordenadas de Unity = V6 + (6, -102)
+                var gates = new (string Name, float X, float Z, Vector2 Out)[]
+                {
+                    ("cristo", 210f, -102.2f, new Vector2(0.969f, -0.247f)),
+                    ("arco_estrella", 41f, 151f, new Vector2(-0.82f, 0.57f)),
+                    ("puerta_merida", -0.4f, -265.4f, new Vector2(-80f, -225f).normalized),
+                    ("puerta_coria", 144.5f, 88.3f, new Vector2(64f, 128f).normalized),
+                };
+                Bounds ab = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
+                    .Where(r => r.name.StartsWith("Arco_Estrella", StringComparison.Ordinal))
+                    .Select(r => r.bounds).Aggregate((a, c) => { a.Encapsulate(c); return a; });
+                Debug.Log($"[Qazrix] Arco_Estrella bounds {ab.min} {ab.max}");
+                foreach (var (side, dir) in new[] { ("e", Vector3.right), ("o", Vector3.left), ("n", Vector3.forward), ("s", Vector3.back) })
+                {
+                    var t = new Vector3(ab.center.x, ab.min.y + 4f, ab.center.z);
+                    var e = t + dir * 28f; e.y = Mathf.Max(city.GroundAt(e.x, e.z), ab.min.y) + 4f;
+                    PrototypePreview.Capture($"Reports/QA/entrada_arco_estrella_{side}.png", e, t, 4000f);
+                }
+                foreach (var g in gates)
+                {
+                    var target = new Vector3(g.X, city.GroundAt(g.X, g.Z) + 3.5f, g.Z);
+                    var eye = target + new Vector3(g.Out.x, 0f, g.Out.y) * 16f + Vector3.up * 2.5f;
+                    PrototypePreview.Capture($"Reports/QA/entrada_{g.Name}.png", eye, target, 4000f);
+                }
+            }
+            catch (Exception e) { Debug.LogException(e); code = 1; }
             EditorApplication.Exit(code);
         }
 
