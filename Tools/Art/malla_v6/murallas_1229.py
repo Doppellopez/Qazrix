@@ -588,7 +588,7 @@ for nombre, (centro, medio_lado) in BRAZOS.items():
     print(f"[brazo] {nombre}: {largo:.1f} m")
 
 # puertas de Merida y de Coria: el muro sigue por encima del vano (dintel recto; de su forma no hay fuente) y debajo se pasa
-for puerta in PUERTAS:
+for puerta in PUERTAS[:1]:          # la de Coria (PUERTAS[1]) la pone entera su zona: Design/Caceres_Digital_Puerta_Coria
     c = Vector(puerta)
     s = min((i * 0.25 for i in range(int(TOTAL * 4))), key=lambda q: (en(q)[0] - c).length)
     pc, t = en(s)[0], en(s)[1]
@@ -598,6 +598,33 @@ for puerta in PUERTAS:
     for j in (-1.9, 0.0, 1.9):
         for lado in (-1, 1):
             almenas.caja(pc + t * j + nrm * (0.78 * lado), t, nrm, z1 - 0.05, z1 + 1.1, 0.5, 0.27, 0.27)
+
+# Baluarte de los Pozos: el lienzo del frente, entre la torrecilla y la torre, esta almenado (foto de Wikimedia Commons
+# «Torre de los Pozos, Caceres.JPG», solo mirada). Borde exterior y cota tomados de Muralla_011_0.
+_a, _b = Vector((189.0, -142.2)), Vector((196.0, -130.2))
+_t = (_b - _a).normalized()
+_n = Vector((-_t.y, _t.x))                                   # hacia dentro del baluarte
+for _j in range(int((_b - _a).length / 1.9)):
+    almenas.caja(_a + _t * (0.95 + _j * 1.9) + _n * 0.3, _t, _n, 36.43, 37.55, 0.5, 0.27, 0.27)
+
+# Torre del Aljibe (o Coraja), en el otro extremo del frente del baluarte. Desaparecida: su sitio (al otro lado de la torre de los
+# Pozos, junto al Olivar de la juderia), la fabrica (tapial almohade) y la altura (unos 12 m) salen de «Evolucion historica de la
+# muralla de Caceres», Revista de Estudios Extremenos, 2016. La planta (5,5 m de lado, sobre el retranqueo que la V6 tiene ahi),
+# las almenas y las troneras son estimadas.
+_c = Vector((188.6, -143.6))
+h = [_c + _t * i * 2.75 + _n * j * 2.75 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+if sum(h[i - 1].x * h[i].y - h[i].x * h[i - 1].y for i in range(4)) < 0:
+    h.reverse()
+_suelos = [suelo(q.x, q.y) for q in h]
+_pie = sum(_suelos) / 4
+_zmax = _pie + 12.0
+tronco(tapial, h, min(_suelos) - 1.0, _zmax, 0.15)
+huellas_torres.append(poligono_puntos(h, 0.45))
+merlones(tapial, h, _zmax, 3)
+_sale = lambda z, z0=min(_suelos) - 1.0, z1=_zmax: 0.15 * (z1 - z) / (z1 - z0)
+mechinales(h, _pie + 2.3, _zmax - 1.6, _sale, 0.16)
+troneras(h, _pie, _zmax, _sale)
+print(f"[aljibe] pie {_pie:.2f} coronacion {_zmax:.2f}")
 
 # piezas del levantamiento que no llevan almenas porque en las fotos no las hay
 SIN_CORONA = {"Muralla_035_0", "Muralla_085_0", "Muralla_009_0", "Muralla_028_0", "Muralla_029_0"}

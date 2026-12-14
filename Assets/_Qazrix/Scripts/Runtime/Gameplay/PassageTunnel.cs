@@ -17,6 +17,8 @@ namespace Qazrix.Gameplay
         public const float LightEvery = 34f;       // m entre antorchas
         public const float EndMargin = 2.5f;       // m de pasadizo entre cada escalera y el final del tubo
 
+        public const string TerrainName = "V6_terreno";
+
         [SerializeField] private CityBlocks city;
         [SerializeField] private Material stone;
         [SerializeField] private int crossesWall = -1;                 // número de edificio de la muralla bajo la que pasa
@@ -112,7 +114,7 @@ namespace Qazrix.Gameplay
             OrchardTrapdoor = SurfacePoint(_route[_route.Count - 1]);
 
             // Alcázar: trampilla en el suelo, a unos pasos de la puerta; baja al principio del tubo.
-            MakeStairs("Trampilla_alcazar", AlcazarTrapdoor, alongStart, new Vector3(1.4f, 0.1f, 1.1f),
+            MakeStairs("Trampilla_alcazar", AlcazarTrapdoor + Vector3.up * 0.09f, alongStart, new Vector3(1.4f, 0.1f, 1.1f),
                 "Bajar por la trampilla al pasadizo", tubeStart, alongStart, new Color(0.25f, 0.15f, 0.08f));
             // Principio del tubo: escalera de mano contra el fondo; sube a la trampilla del alcázar.
             Vector3 startLadder = new Vector3(_route[0].x, FloorY, _route[0].y) + new Vector3(dirStart.x, 0f, dirStart.y) * 0.6f;
@@ -126,6 +128,8 @@ namespace Qazrix.Gameplay
             // Huerta: trampilla en el suelo; baja al final del tubo, mirando hacia el alcázar.
             MakeStairs("Trampilla_huerta", OrchardTrapdoor, alongEnd, new Vector3(1.4f, 0.1f, 1.1f),
                 "Bajar al pasadizo", tubeEnd, Quaternion.LookRotation(new Vector3(-dirEnd.x, 0f, -dirEnd.y), Vector3.up), new Color(0.25f, 0.15f, 0.08f));
+
+            MarkEntrance(door);
 
             _exitForward = new Vector3(dirEnd.x, 0f, dirEnd.y);
             BuildOrchard(OrchardTrapdoor);
@@ -146,7 +150,7 @@ namespace Qazrix.Gameplay
             foreach (RaycastHit h in hits)
             {
                 if (h.point.y < FloorY + 20f) continue; // ni el tubo ni nada de por debajo
-                if (h.collider is TerrainCollider) terrain = h.point.y;
+                if (h.collider is TerrainCollider || h.collider.name == TerrainName) terrain = h.point.y; // el terreno de la V6 es una malla
                 highest = Mathf.Max(highest, h.point.y);
             }
             float y = !float.IsNaN(terrain) ? terrain : (highest > float.MinValue ? highest : 0f);
@@ -200,6 +204,70 @@ namespace Qazrix.Gameplay
             var stairs = go.AddComponent<PassageStairs>();
             stairs.Configure(prompt, destination, facing);
             return stairs;
+        }
+
+        /// <summary>
+        /// Señales para encontrar la entrada: marco de granito, dintel y estandarte rojo en la puerta, una antorcha encendida a cada
+        /// lado y, dentro, un brocal de piedra con su antorcha alrededor de la trampilla. Todo sin colisión: no estorba el paso.
+        /// </summary>
+        private void MarkEntrance(DoorPlacement door)
+        {
+            var root = new GameObject("Entrada_pasadizo") { hideFlags = HideFlags.DontSave };
+            root.transform.SetParent(transform, false);
+            Material granite = Plain("Marco_granito", new Color(0.72f, 0.67f, 0.58f));
+            Material iron = Plain("Hierro", new Color(0.10f, 0.09f, 0.08f));
+            Material banner = Plain("Estandarte", new Color(0.62f, 0.07f, 0.05f));
+            Material gold = Plain("Estandarte_oro", new Color(0.84f, 0.67f, 0.28f));
+            Material flame = Plain("Llama", new Color(1f, 0.55f, 0.10f));
+            flame.EnableKeyword("_EMISSION");
+            flame.SetColor("_EmissionColor", new Color(1f, 0.45f, 0.08f) * 4f);
+
+            var outward = new Vector3((float)door.NormalX, 0f, (float)door.NormalZ);
+            var at = new Vector3((float)door.X, (float)door.GroundY, (float)door.Z);
+            Quaternion facing = Quaternion.LookRotation(outward, Vector3.up);
+            float half = (float)door.Width * 0.5f, height = (float)door.Height;
+
+            // En los ejes de la puerta: x a lo ancho, y arriba, z hacia la calle.
+            void Box(string name, float x, float y, float z, Vector3 size, Material material) =>
+                Part(root.transform, name, PrimitiveType.Cube, at + facing * new Vector3(x, y, z), size, material).transform.rotation = facing;
+
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Box("Jamba", side * (half + 0.22f), height * 0.5f, 0.08f, new Vector3(0.44f, height, 0.3f), granite);
+                float x = side * (half + 1.05f);
+                Box("Antorcha_brazo", x, 2.0f, 0.2f, new Vector3(0.08f, 0.08f, 0.4f), iron);
+                Box("Antorcha_palo", x, 2.2f, 0.4f, new Vector3(0.1f, 0.6f, 0.1f), iron);
+                Flame(root.transform, at + facing * new Vector3(x, 2.68f, 0.4f), flame);
+            }
+            Box("Dintel", 0f, height + 0.25f, 0.1f, new Vector3(half * 2f + 1.1f, 0.5f, 0.34f), granite);
+            Box("Umbral", 0f, 0.04f, 0.5f, new Vector3(half * 2f + 0.9f, 0.12f, 1.0f), granite);
+            Box("Estandarte", 0f, height + 1.55f, 0.12f, new Vector3(1.0f, 1.7f, 0.06f), banner);
+            Box("Estandarte_barra", 0f, height + 2.45f, 0.16f, new Vector3(1.3f, 0.09f, 0.09f), iron);
+            Box("Estandarte_franja", 0f, height + 1.55f, 0.16f, new Vector3(1.0f, 0.22f, 0.02f), gold);
+
+            // Dentro: brocal alrededor de la trampilla y una antorcha de pie junto a ella.
+            Vector3 trap = AlcazarTrapdoor;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Part(root.transform, "Brocal", PrimitiveType.Cube, trap + facing * new Vector3(side * 0.95f, 0.11f, 0f), new Vector3(0.28f, 0.22f, 1.75f), granite).transform.rotation = facing;
+                Part(root.transform, "Brocal", PrimitiveType.Cube, trap + facing * new Vector3(0f, 0.11f, side * 0.75f), new Vector3(1.62f, 0.22f, 0.25f), granite).transform.rotation = facing;
+            }
+            Vector3 post = trap + facing * new Vector3(1.4f, 0f, 0f);
+            Part(root.transform, "Antorcha_pie", PrimitiveType.Cylinder, post + Vector3.up * 0.8f, new Vector3(0.1f, 0.8f, 0.1f), iron);
+            Flame(root.transform, post + Vector3.up * 1.72f, flame);
+        }
+
+        private static void Flame(Transform parent, Vector3 position, Material material)
+        {
+            Part(parent, "Llama", PrimitiveType.Sphere, position, new Vector3(0.22f, 0.4f, 0.22f), material);
+            var light = new GameObject("Luz_entrada") { hideFlags = HideFlags.DontSave }.AddComponent<Light>();
+            light.transform.SetParent(parent, false);
+            light.transform.position = position + Vector3.up * 0.15f;
+            light.type = LightType.Point;
+            light.color = new Color(1f, 0.62f, 0.25f);
+            light.range = 9f;
+            light.intensity = 4f;
+            light.shadows = LightShadows.None;
         }
 
         private Vector3 _exitForward = Vector3.forward;
@@ -306,7 +374,7 @@ namespace Qazrix.Gameplay
             return m;
         }
 
-        private static void Part(Transform parent, string name, PrimitiveType type, Vector3 position, Vector3 scale, Material material)
+        private static GameObject Part(Transform parent, string name, PrimitiveType type, Vector3 position, Vector3 scale, Material material)
         {
             GameObject go = GameObject.CreatePrimitive(type);
             go.name = name;
@@ -316,6 +384,7 @@ namespace Qazrix.Gameplay
             go.transform.position = position;
             go.transform.localScale = scale;
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            return go;
         }
     }
 }

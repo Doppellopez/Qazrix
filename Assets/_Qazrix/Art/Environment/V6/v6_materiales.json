@@ -1247,6 +1247,606 @@
    "box": 0.0,
    "smooth": 0.08,
    "normal": ""
+  },
+  {
+   "name": "SM_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "SM_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "SM_reloj",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.7354,
+    0.6652
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SM_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "SM_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SM_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SM_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SM_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "CG_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "CG_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "CG_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "CG_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "CG_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "CG_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "CG_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "MY_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "MY_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "MY_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "MY_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "MY_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "MY_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "MY_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "TE_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "TE_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "TE_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "TE_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "PC_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "PC_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "PC_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_ladrillo.001",
+   "texture": "",
+   "color": [
+    0.6343,
+    0.3959,
+    0.2717
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "PC_cal.001",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.7014,
+    0.5838
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "JE_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "JE_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "JE_mamposteria.003",
+   "texture": "texturas_mamposteria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_mamposteria_grande_normal.jpg"
+  },
+  {
+   "name": "JE_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "JE_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "JE_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "JE_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "OV_teja.002",
+   "texture": "cubiertas_teja_arabe_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.2604166567325592,
+   "smooth": 0.08,
+   "normal": "cubiertas_teja_arabe_normal.png"
+  },
+  {
+   "name": "OV_sillar",
+   "texture": "texturas_silleria_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": "texturas_silleria_grande_normal.jpg"
+  },
+  {
+   "name": "OV_revoco",
+   "texture": "",
+   "color": [
+    0.7674,
+    0.68,
+    0.5564
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "OV_madera.002",
+   "texture": "",
+   "color": [
+    0.4845,
+    0.3318,
+    0.206
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "OV_hueco.002",
+   "texture": "",
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "OV_hierro.002",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1428,
+    0.1334
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "OV_granito_talla",
+   "texture": "texturas_granito_grande_color.jpg",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.078125,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "RP_roca",
+   "texture": "texturas_roca_pozos.jpg",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "box": 0.09090909361839294,
+   "smooth": 0.08,
+   "normal": ""
   }
  ]
 }

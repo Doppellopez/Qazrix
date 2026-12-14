@@ -177,7 +177,7 @@ def celdas_de_zonas(lado):
 
 
 # ---------------------------------------------------------------- edificios de Design/ que se suman como zonas (2026-12-11)
-# Palacio de las Veletas e iglesia del Convento de San Pablo: se anexan de sus .blend (origen en su punto UTM, X este, Y norte).
+# Palacio de las Veletas e iglesias de San Pablo y San Mateo: se anexan de sus .blend (origen en su punto UTM, X este, Y norte).
 # Quedan como zonas mas (recortan los volumenes de debajo, llevan colisionador y salen en V6_Zonas.fbx) y se apoyan en el terreno V6.
 UTM_Z01 = (726094.0, 4372732.0)                     # UTM29N (E, N) del origen de Z01
 EXTRAS = (
@@ -186,6 +186,30 @@ EXTRAS = (
       "Fachada_hueco", "Fachada_ladrillo", "Fachada_madera", "Fachada_piedra", "Fachada_verde"), "Veletas_Suelo"),
     ("Iglesia_San_Pablo", "SP", QAZRIX / "Design" / "Caceres_Digital_San_Pablo", "iglesia_v1.blend", (726163.5, 4372544.0),
      ("Iglesia_bronce", "Iglesia_hueco", "Iglesia_madera", "Iglesia_muro", "Iglesia_sillar", "Iglesia_teja"), "Iglesia_suelo"),
+    ("Iglesia_San_Mateo", "SM", QAZRIX / "Design" / "Caceres_Digital_San_Mateo", "san_mateo_v1.blend", (726132.0, 4372574.0),
+     ("Mateo_sillar", "Mateo_muro", "Mateo_granito", "Mateo_teja", "Mateo_madera", "Mateo_hueco", "Mateo_reloj", "Mateo_hierro"),
+     "Mateo_suelo"),
+    ("Palacio_Ciguenas", "CG", QAZRIX / "Design" / "Caceres_Digital_Ciguenas", "ciguenas_v1.blend", (726132.0, 4372574.0),
+     ("Cigue_sillar", "Cigue_muro", "Cigue_granito", "Cigue_teja", "Cigue_madera", "Cigue_hueco", "Cigue_hierro"),
+     "Cigue_suelo"),
+    ("Palacio_Mayoralgo", "MY", QAZRIX / "Design" / "Caceres_Digital_Mayoralgo", "mayoralgo_v1.blend", (726175.1, 4372727.5),
+     ("Mayor_sillar", "Mayor_muro", "Mayor_granito", "Mayor_teja", "Mayor_madera", "Mayor_hueco", "Mayor_hierro"),
+     "Mayor_suelo"),
+    ("Torre_Espaderos", "TE", QAZRIX / "Design" / "Caceres_Digital_Espaderos", "espaderos_v1.blend", (726233.5, 4372811.4),
+     ("Espad_sillar", "Espad_muro", "Espad_granito", "Espad_hueco"),
+     "Espad_suelo"),
+    ("Puerta_Coria", "PC", QAZRIX / "Design" / "Caceres_Digital_Puerta_Coria", "puerta_coria_v1.blend", (726238.5, 4372820.3),
+     ("Coria_sillar", "Coria_muro", "Coria_granito", "Coria_teja", "Coria_madera", "Coria_hueco", "Coria_hierro", "Coria_ladrillo",
+      "Coria_cal"),
+     "Coria_suelo"),
+    ("Convento_Jeronimas", "JE", QAZRIX / "Design" / "Caceres_Digital_Jeronimas", "jeronimas_v1.blend", (726040.2, 4372502.2),
+     ("Jero_sillar", "Jero_muro", "Jero_granito", "Jero_teja", "Jero_madera", "Jero_hueco", "Jero_hierro"),
+     "Jero_suelo"),
+    ("Casa_Ovando_Saavedra", "OV", QAZRIX / "Design" / "Caceres_Digital_Ovando_Saavedra", "ovando_v1.blend", (726016.5, 4372662.5),
+     ("Ovando_sillar", "Ovando_revoco", "Ovando_granito", "Ovando_teja", "Ovando_madera", "Ovando_hueco", "Ovando_hierro"),
+     "Ovando_suelo"),
+    ("Roca_Pozos", "RP", QAZRIX / "Design" / "Caceres_Digital_Pozos", "roca_v1.blend", (726290.0, 4372495.0),
+     ("Roca_masa",), "Roca_suelo"),
 )
 for _zona, _pre, _carpeta, _fichero, _utm, _nombres, _suelo in EXTRAS:
     _ruta = _carpeta / "blender" / _fichero
