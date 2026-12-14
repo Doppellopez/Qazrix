@@ -67,6 +67,7 @@ namespace Qazrix.Prototype
         private const float ObjectiveMinDistance = 110f;
         private const float ObjectiveMaxDistance = 190f;
         private const float ObjectiveBuildingRadius = 18f;
+        private const float ObjectiveWallMargin = 10f; // la mujer espera dentro de la ciudad, no pegada a la muralla
         private bool _objectiveTried;
         private Vector3 _spawn;
         private bool _hasSpawn;
@@ -98,13 +99,15 @@ namespace Qazrix.Prototype
 
             Vector3 origin = _spawn; // la salida, no donde esté el jugador ahora: la X no debe cambiar según dónde recojas la carta
             // Rumbo y distancia al azar en cada partida; el primero que cae dentro del casco y en un claro.
-            for (int attempt = 0; attempt < 80; attempt++)
+            for (int attempt = 0; attempt < 600; attempt++)
             {
                 float rad = Random.value * 2f * Mathf.PI;
                 float distance = Mathf.Lerp(ObjectiveMinDistance, ObjectiveMaxDistance, Random.value);
                 float x = origin.x + Mathf.Sin(rad) * distance, z = origin.z + Mathf.Cos(rad) * distance;
+                if (!Qazrix.Simulation.World.CityRing.Contains(x, z, ObjectiveWallMargin)) continue; // nunca fuera de la muralla
                 if (city.IsClear(x, z, ObjectiveBuildingRadius)) continue; // en las afueras, sin edificios alrededor
                 Vector2 open = city.FindOpen(x, z, 3f, 20f);
+                if (!Qazrix.Simulation.World.CityRing.Contains(open.x, open.y, ObjectiveWallMargin / 2f)) continue; // el claro buscado tampoco sale de la muralla
                 if (!city.IsClear(open.x, open.y, 3f) || !city.IsClear(open.x, open.y, 2f)) continue; // dos radios: la rejilla se muestrea distinto en cada uno
                 _objective = new Vector3(open.x, origin.y, open.y);
                 // La mujer del velo violeta espera en la X (está en la escena desactivada).

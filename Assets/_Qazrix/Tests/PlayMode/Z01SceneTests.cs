@@ -231,6 +231,7 @@ namespace Qazrix.Tests.PlayMode
             Assert.IsTrue(panel.ObjectiveRevealed, "tras recogerla, la X aparece");
             Vector3 o = panel.Objective.Value, p = _player.transform.position;
             Assert.Greater(Vector2.Distance(new Vector2(o.x, o.z), new Vector2(p.x, p.z)), 100f, "lejos de la plaza");
+            Assert.IsTrue(Qazrix.Simulation.World.CityRing.Contains(o.x, o.z, 5f), "dentro de la muralla, nunca fuera");
             Assert.IsTrue(_city.IsClear(o.x, o.z, 2f), "no dentro de un edificio");
             Assert.IsFalse(_city.IsClear(o.x, o.z, 18f), "en el casco antiguo, con edificios alrededor");
 
