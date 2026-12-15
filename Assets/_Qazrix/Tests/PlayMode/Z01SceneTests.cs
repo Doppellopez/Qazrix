@@ -448,9 +448,12 @@ namespace Qazrix.Tests.PlayMode
 
             // Al coger la llave aparece una X en el mapa, sobre el antiguo alcázar (Palacio de las Veletas).
             var map = Object.FindFirstObjectByType<PrototypeHud>().GetComponent<MapPanel>();
-            Vector2 alcazar = Qazrix.Gameplay.MapPoints.OldAlcazar;
-            Assert.IsTrue(map.HasMarkAt(new Vector3(alcazar.x, 0f, alcazar.y)), "X en el antiguo alcázar");
-            Assert.IsTrue(_city.HasBuildingAt(alcazar.x, alcazar.y) || _city.HasBuildingAt(alcazar.x + 6f, alcazar.y - 6f), "el punto cae sobre el casco, junto a un edificio");
+            // La X marca la puerta del pasadizo (la fachada del alcázar), no el centro del edificio.
+            var mapDoor = _city.Doors[0];
+            Vector2 alcazar = new Vector2((float)mapDoor.X, (float)mapDoor.Z);
+            Assert.IsTrue(map.HasMarkAt(new Vector3(alcazar.x, 0f, alcazar.y)), "X en la puerta del pasadizo");
+            Assert.IsTrue(_city.HasBuildingAt(alcazar.x - (float)mapDoor.NormalX * 2f, alcazar.y - (float)mapDoor.NormalZ * 2f), "la puerta está en la fachada de un edificio");
+            Assert.Less(Vector2.Distance(alcazar, Qazrix.Gameplay.MapPoints.OldAlcazar), 40f, "cerca del antiguo alcázar");
             Qazrix.Simulation.Gameplay.InventoryEntry keyEntry = interactor.Inventory.Entries[interactor.Inventory.Entries.Count - 1];
             Assert.AreEqual(Qazrix.Gameplay.KeyHandover.KeyItemId, keyEntry.Id);
             Assert.IsTrue(keyEntry.HasMark, "la llave señala un punto del mapa");
@@ -540,6 +543,210 @@ namespace Qazrix.Tests.PlayMode
             Assert.IsFalse(stillBlocked, "abierta, se puede pasar por el hueco" + (stillBlocked ? $": tapa {obstacle.collider.name} a {obstacle.distance:0.00} m, normal {obstacle.normal}, parte en ({placement.Part.Centre.X:0.0}, {placement.Part.Centre.Z:0.0}), puerta ({placement.X:0.0}, {placement.GroundY:0.0}, {placement.Z:0.0})" : ""));
             Assert.IsTrue(Blocked((float)placement.Height + 0.6f), "el dintel sigue ahí");
             Assert.IsFalse(door.CanInteract, "una vez abierta ya no hay nada que pulsar");
+        }
+
+        /// <summary>
+        /// Andando de verdad (teclas, física del jugador): desde varios puntos de la calle a 14 m de la puerta del alcázar, con la puerta
+        /// abierta, ¿se llega a la puerta y a la trampilla de dentro? Deja el resultado de cada aproximación en el registro.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheAlcazarDoor_CanBeReachedAndWalkedThroughOnFoot()
+        {
+            yield return LoadScene();
+            var door = _city.GetComponentInChildren<Qazrix.Gameplay.DoorPortal>();
+            var interactor = _player.GetComponent<Qazrix.Gameplay.PlayerInteractor>();
+            interactor.Inventory.Add(Qazrix.Gameplay.KeyHandover.KeyItemId, "Llave");
+            for (int i = 0; i < 3; i++) yield return null;
+            door.Interact(interactor);
+            yield return new WaitForSeconds(Qazrix.Gameplay.DoorPortal.OpenSeconds + 0.3f);
+            Assert.IsTrue(door.Opened);
+
+            var tunnel = Object.FindFirstObjectByType<Qazrix.Gameplay.PassageTunnel>();
+            DoorPlacement placement = _city.Doors[0];
+            var normal = new Vector3((float)placement.NormalX, 0f, (float)placement.NormalZ);
+            Vector3 threshold = new Vector3((float)placement.X, (float)placement.GroundY, (float)placement.Z);
+            Vector3 trap = tunnel.AlcazarTrapdoor;
+            Transform cam = Camera.main != null ? Camera.main.transform : _player.transform;
+            int reached = 0, total = 0;
+
+            foreach (float angle in new[] { 0f, -45f, 45f, -90f, 90f })
+            {
+                total++;
+                Vector3 start = threshold + Quaternion.AngleAxis(angle, Vector3.up) * normal * 14f;
+                start.y = _city.GroundAt(start.x, start.z) + 0.1f;
+                _player.TeleportTo(start, Quaternion.LookRotation(-normal, Vector3.up));
+                yield return new WaitForSeconds(0.4f);
+                Vector3[] way = { threshold + normal * 1.2f, threshold - normal * 1.5f, trap };
+                int step = 0;
+                float end = Time.time + 25f, best = float.MaxValue;
+                bool w = false, a = false, s = false, d = false;
+                while (Time.time < end && step < way.Length)
+                {
+                    Vector3 pos = _player.transform.position;
+                    Vector3 to = way[step] - pos; to.y = 0f;
+                    best = Mathf.Min(best, Vector2.Distance(new Vector2(pos.x, pos.z), new Vector2(trap.x, trap.z)));
+                    if (to.magnitude < (step == way.Length - 1 ? 0.9f : 0.8f)) { step++; continue; }
+                    Vector3 local = Quaternion.Inverse(Quaternion.Euler(0f, cam.eulerAngles.y, 0f)) * to.normalized;
+                    bool nw = local.z > 0.38f, ns = local.z < -0.38f, nd = local.x > 0.38f, na = local.x < -0.38f;
+                    if (nw != w) { if (nw) Press(_keyboard.wKey); else Release(_keyboard.wKey); w = nw; }
+                    if (ns != s) { if (ns) Press(_keyboard.sKey); else Release(_keyboard.sKey); s = ns; }
+                    if (nd != d) { if (nd) Press(_keyboard.dKey); else Release(_keyboard.dKey); d = nd; }
+                    if (na != a) { if (na) Press(_keyboard.aKey); else Release(_keyboard.aKey); a = na; }
+                    yield return null;
+                }
+                if (w) Release(_keyboard.wKey);
+                if (s) Release(_keyboard.sKey);
+                if (d) Release(_keyboard.dKey);
+                if (a) Release(_keyboard.aKey);
+                bool ok = step >= way.Length;
+                if (ok) reached++;
+                Vector3 last = _player.transform.position;
+                Debug.Log($"[Qazrix] PASEO puerta desde {angle,4:0} grados: {(ok ? "LLEGA a la trampilla" : "NO llega (punto " + step + " de " + way.Length + ")")}, " +
+                          $"termina en ({last.x:0.0}, {last.y:0.0}, {last.z:0.0}), a {Vector2.Distance(new Vector2(last.x, last.z), new Vector2(trap.x, trap.z)):0.0} m de la trampilla, mínimo {best:0.0} m");
+                yield return null;
+            }
+            Debug.Log($"[Qazrix] PASEO resultado: {reached} de {total} aproximaciones llegan a la trampilla");
+            Assert.Greater(reached, 0, "al menos una aproximación a pie llega a la trampilla");
+        }
+
+        /// <summary>Desde el punto de salida del juego, siguiendo el camino de la malla de navegación y andando con las teclas: ¿se llega a la trampilla?</summary>
+        [UnityTest, Explicit("Diagnóstico: el paseo automático no sabe rodear obstáculos y falla; no demuestra que la ruta esté cortada")]
+        public IEnumerator TheAlcazarDoor_CanBeReachedOnFootFromTheSpawn()
+        {
+            yield return LoadScene();
+            var door = _city.GetComponentInChildren<Qazrix.Gameplay.DoorPortal>();
+            var interactor = _player.GetComponent<Qazrix.Gameplay.PlayerInteractor>();
+            interactor.Inventory.Add(Qazrix.Gameplay.KeyHandover.KeyItemId, "Llave");
+            for (int i = 0; i < 3; i++) yield return null;
+            door.Interact(interactor);
+            yield return new WaitForSeconds(Qazrix.Gameplay.DoorPortal.OpenSeconds + 0.3f);
+
+            var tunnel = Object.FindFirstObjectByType<Qazrix.Gameplay.PassageTunnel>();
+            DoorPlacement placement = _city.Doors[0];
+            var normal = new Vector3((float)placement.NormalX, 0f, (float)placement.NormalZ);
+            Vector3 threshold = new Vector3((float)placement.X, (float)placement.GroundY, (float)placement.Z);
+            Vector3 trap = tunnel.AlcazarTrapdoor;
+            Vector3 spawn = _player.transform.position;
+            Debug.Log($"[Qazrix] RUTA salida ({spawn.x:0}, {spawn.y:0}, {spawn.z:0}), puerta ({threshold.x:0}, {threshold.z:0}), a {Vector2.Distance(new Vector2(spawn.x, spawn.z), new Vector2(threshold.x, threshold.z)):0} m en línea recta");
+
+            var outside = threshold + normal * 1.5f;
+            var path = new UnityEngine.AI.NavMeshPath();
+            bool onMesh = UnityEngine.AI.NavMesh.SamplePosition(outside, out var near, 6f, UnityEngine.AI.NavMesh.AllAreas);
+            bool has = onMesh && UnityEngine.AI.NavMesh.CalculatePath(spawn, near.position, UnityEngine.AI.NavMesh.AllAreas, path);
+            Debug.Log($"[Qazrix] RUTA malla de navegación: punto ante la puerta {(onMesh ? "sobre la malla a " + Vector3.Distance(outside, near.position).ToString("0.0") + " m" : "FUERA de la malla")}, camino {(has ? path.status.ToString() : "no calculado")}");
+            var way = new System.Collections.Generic.List<Vector3>();
+            if (has && path.status != UnityEngine.AI.NavMeshPathStatus.PathInvalid) way.AddRange(path.corners);
+            if (way.Count == 0) { Assert.Fail("no hay camino sobre la malla desde la salida hasta la puerta"); yield break; }
+            way.Add(outside); way.Add(threshold - normal * 1.5f); way.Add(trap);
+
+            Transform cam = Camera.main != null ? Camera.main.transform : _player.transform;
+            float pathLength = 0f; for (int i = 1; i < way.Count; i++) pathLength += Vector3.Distance(way[i - 1], way[i]);
+            Debug.Log($"[Qazrix] RUTA el camino mide {pathLength:0} m en {way.Count} puntos");
+            for (int i = 1; i < way.Count; i++)
+            {
+                Vector3 a0 = way[i - 1] + Vector3.up * 0.8f, b0 = way[i] + Vector3.up * 0.8f, dir0 = b0 - a0;
+                if (dir0.magnitude < 0.1f) continue;
+                if (Physics.CapsuleCast(a0, a0 + Vector3.up * 0.9f, 0.3f, dir0.normalized, out RaycastHit hit0, dir0.magnitude, ~0, QueryTriggerInteraction.Ignore))
+                    Debug.Log($"[Qazrix] RUTA tramo {i}: de ({way[i - 1].x:0.0}, {way[i - 1].y:0.0}, {way[i - 1].z:0.0}) a ({way[i].x:0.0}, {way[i].y:0.0}, {way[i].z:0.0}) choca con {hit0.collider.name} a {hit0.distance:0.0} m en ({hit0.point.x:0.0}, {hit0.point.y:0.0}, {hit0.point.z:0.0})");
+            }
+            Time.timeScale = 1f;
+            int step = 0; float end = Time.time + 20f, checkAt = Time.time + 3f; Vector3 mark = spawn;
+            bool w = false, a = false, s = false, d = false, stuck = false;
+            while (Time.time < end && step < way.Count)
+            {
+                Vector3 pos = _player.transform.position;
+                Vector3 to = way[step] - pos; to.y = 0f;
+                if (to.magnitude < (step == way.Count - 1 ? 0.9f : 1.0f)) { step++; continue; }
+                if (Time.time > checkAt) { if (Vector3.Distance(pos, mark) < 0.6f) { stuck = true; break; } mark = pos; checkAt = Time.time + 3f; }
+                Vector3 local = Quaternion.Inverse(Quaternion.Euler(0f, cam.eulerAngles.y, 0f)) * to.normalized;
+                bool nw = local.z > 0.38f, ns = local.z < -0.38f, nd = local.x > 0.38f, na = local.x < -0.38f;
+                if (nw != w) { if (nw) Press(_keyboard.wKey); else Release(_keyboard.wKey); w = nw; }
+                if (ns != s) { if (ns) Press(_keyboard.sKey); else Release(_keyboard.sKey); s = ns; }
+                if (nd != d) { if (nd) Press(_keyboard.dKey); else Release(_keyboard.dKey); d = nd; }
+                if (na != a) { if (na) Press(_keyboard.aKey); else Release(_keyboard.aKey); a = na; }
+                yield return null;
+            }
+            Time.timeScale = 1f;
+            if (w) Release(_keyboard.wKey);
+            if (s) Release(_keyboard.sKey);
+            if (d) Release(_keyboard.dKey);
+            if (a) Release(_keyboard.aKey);
+            Vector3 last = _player.transform.position;
+            Debug.Log($"[Qazrix] RUTA {(step >= way.Count ? "LLEGA a la trampilla" : stuck ? "ATASCADO" : "TIEMPO AGOTADO")} en el punto {step} de {way.Count}; termina en ({last.x:0.0}, {last.y:0.0}, {last.z:0.0}), a {Vector2.Distance(new Vector2(last.x, last.z), new Vector2(trap.x, trap.z)):0.0} m de la trampilla, tras {Time.time - (end - 20f):0} s de juego");
+            Assert.GreaterOrEqual(step, way.Count, "se llega andando desde la salida hasta la trampilla");
+        }
+
+        /// <summary>Al subir por la escalera de la huerta el jugador debe quedar de pie sobre el suelo, no caerse.</summary>
+        [UnityTest]
+        public IEnumerator TheOrchardExit_DoesNotDropThePlayer()
+        {
+            yield return LoadScene();
+            var tunnel = Object.FindFirstObjectByType<Qazrix.Gameplay.PassageTunnel>();
+            var interactor = _player.GetComponent<Qazrix.Gameplay.PlayerInteractor>();
+            for (int i = 0; i < 3; i++) yield return null;
+            Vector3 trap = tunnel.OrchardTrapdoor;
+            Debug.Log($"[Qazrix] HUERTA trampilla en ({trap.x:0.0}, {trap.y:0.00}, {trap.z:0.0})");
+            foreach (var h in Physics.RaycastAll(new Vector3(trap.x, 600f, trap.z), Vector3.down, 1200f, ~0, QueryTriggerInteraction.Ignore))
+                Debug.Log($"[Qazrix] HUERTA rayo vertical: y {h.point.y:0.00}, {h.collider.name} ({h.collider.GetType().Name})");
+            GameObject.Find("Escalera_huerta").GetComponent<Qazrix.Gameplay.PassageStairs>().Interact(interactor);
+            float lowest = float.MaxValue;
+            for (float t = 0f; t < 4f; t += Time.deltaTime)
+            {
+                lowest = Mathf.Min(lowest, _player.transform.position.y);
+                yield return null;
+            }
+            Vector3 p = _player.transform.position;
+            Debug.Log($"[Qazrix] HUERTA tras subir: ({p.x:0.0}, {p.y:0.00}, {p.z:0.0}), en suelo {_player.IsGrounded}, cota mínima {lowest:0.00}");
+            Assert.Greater(lowest, trap.y - 1.5f, "al salir a la huerta no cae");
+            Assert.IsTrue(_player.IsGrounded, "pisa el suelo de la huerta");
+        }
+
+        /// <summary>Andando en el pasadizo hacia cada extremo y empujando contra él, el jugador no se sale del tubo ni cae al vacío.</summary>
+        [UnityTest]
+        public IEnumerator ThePassageEnds_AreClosed_SoThePlayerDoesNotFall()
+        {
+            yield return LoadScene();
+            var tunnel = Object.FindFirstObjectByType<Qazrix.Gameplay.PassageTunnel>();
+            Transform cam = Camera.main != null ? Camera.main.transform : _player.transform;
+            float floor = Qazrix.Gameplay.PassageTunnel.FloorY;
+            var route = tunnel.Route;
+            for (int endIndex = 0; endIndex < 2; endIndex++)
+            {
+                bool atStart = endIndex == 0;
+                Vector2 end = atStart ? route[0] : route[route.Count - 1];
+                Vector2 inner = atStart ? route[1] : route[route.Count - 2];
+                Vector2 outward = (end - inner).normalized;                        // hacia fuera del tubo por ese extremo
+                Vector2 spot = end - outward * 6f;                                 // 6 m dentro
+                _player.TeleportTo(new Vector3(spot.x, floor + 0.3f, spot.y), Quaternion.identity);
+                yield return new WaitForSeconds(0.6f);
+                Vector3 beyond = new Vector3(end.x + outward.x * 8f, 0f, end.y + outward.y * 8f);   // 8 m pasado el extremo
+                bool w = false, a = false, s = false, d = false;
+                float lowest = float.MaxValue, until = Time.time + 12f;
+                Time.timeScale = 3f;
+                while (Time.time < until)
+                {
+                    Vector3 pos = _player.transform.position;
+                    lowest = Mathf.Min(lowest, pos.y);
+                    Vector3 to = beyond - pos; to.y = 0f;
+                    Vector3 local = Quaternion.Inverse(Quaternion.Euler(0f, cam.eulerAngles.y, 0f)) * to.normalized;
+                    bool nw = local.z > 0.38f, ns = local.z < -0.38f, nd = local.x > 0.38f, na = local.x < -0.38f;
+                    if (nw != w) { if (nw) Press(_keyboard.wKey); else Release(_keyboard.wKey); w = nw; }
+                    if (ns != s) { if (ns) Press(_keyboard.sKey); else Release(_keyboard.sKey); s = ns; }
+                    if (nd != d) { if (nd) Press(_keyboard.dKey); else Release(_keyboard.dKey); d = nd; }
+                    if (na != a) { if (na) Press(_keyboard.aKey); else Release(_keyboard.aKey); a = na; }
+                    yield return null;
+                }
+                Time.timeScale = 1f;
+                if (w) Release(_keyboard.wKey);
+                if (s) Release(_keyboard.sKey);
+                if (d) Release(_keyboard.dKey);
+                if (a) Release(_keyboard.aKey);
+                Vector3 last = _player.transform.position;
+                float past = Vector2.Dot(new Vector2(last.x, last.z) - end, outward);   // >0: pasó el extremo
+                Debug.Log($"[Qazrix] EXTREMO {(atStart ? "alcázar" : "huerta")}: termina en ({last.x:0.0}, {last.y:0.00}, {last.z:0.0}), {past:0.0} m respecto al extremo, cota mínima {lowest:0.00}");
+                Assert.Greater(lowest, floor - 0.6f, $"no cae en el extremo de {(atStart ? "el alcázar" : "la huerta")}");
+                Assert.Less(past, 0.1f, $"no sale del tubo por el extremo de {(atStart ? "el alcázar" : "la huerta")}");
+            }
         }
 
         [UnityTest]

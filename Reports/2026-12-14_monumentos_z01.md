@@ -1,6 +1,6 @@
 ## Incremento 2026-12-14: monumentos en Z01
 - Objetivo/gate: encargos de Jorge, uno a uno.
-- Cambios: iglesia de San Mateo, roca del Baluarte de los Pozos, palacios de las Cigüeñas, Mayoralgo y Ovando-Saavedra, Torre de
+- Cambios: iglesia de San Mateo, roca del Baluarte de los Pozos, palacios de las Cigüeñas y Mayoralgo, Torre de
   los Espaderos, Puerta de Coria, monasterio de las Jerónimas, Torre de los Aljibes y entrada del pasadizo señalizada.
 - Pruebas: EditMode 386/386 (tras el último cambio). PlayMode completo y VerifyProject no ejecutados; sin jugar a mano.
 - Evidencia: capturas y vídeos `Reports/QA/v6_*` solo en local (se ve la textura de pared sin licencia).

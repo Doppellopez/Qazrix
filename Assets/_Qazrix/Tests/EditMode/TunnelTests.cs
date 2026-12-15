@@ -20,7 +20,7 @@ namespace Qazrix.Tests
         [Test]
         public void ASegmentHasFloorCeilingAndTwoWalls()
         {
-            TunnelMesh m = TunnelMesher.Build(Straight(), -100);
+            TunnelMesh m = TunnelMesher.Build(Straight(), -100, closeEnds: false);
             Assert.AreEqual(4 * 4, m.VertexCount, "cuatro caras de cuatro vértices");
             Assert.AreEqual(4 * 6, m.Triangles.Length);
             Assert.AreEqual(20f, m.Length, 1e-4f);
@@ -49,7 +49,7 @@ namespace Qazrix.Tests
         public void EveryVisibleFaceLooksInwards()
         {
             // Un tramo recto hacia el norte: suelo hacia arriba, techo hacia abajo y paredes hacia el eje.
-            TunnelMesh m = TunnelMesher.Build(Straight(), 0, 3, 3);
+            TunnelMesh m = TunnelMesher.Build(Straight(), 0, 3, 3, closeEnds: false);
             int up = 0, down = 0, towardsAxis = 0;
             for (int t = 0; t < m.Triangles.Length; t += 3)
             {
@@ -74,11 +74,39 @@ namespace Qazrix.Tests
         }
 
         [Test]
+        public void BothEndsAreClosedAndFaceInwards()
+        {
+            // Un tramo recto hacia el norte de 0 a 20 m: tapa a z=0 mirando al norte y tapa a z=20 mirando al sur.
+            TunnelMesh m = TunnelMesher.Build(Straight(), 0, 3, 3);
+            Assert.AreEqual(6 * 4, m.VertexCount, "suelo, techo, dos paredes y dos tapas");
+            int start = 0, end = 0;
+            for (int t = 0; t < m.Triangles.Length; t += 3)
+            {
+                float[] n = FaceNormal(m, t);
+                int a = m.Triangles[t];
+                float z = m.Vertices[a * 3 + 2];
+                if (System.Math.Abs(n[2]) < 0.9f) continue; // solo las tapas miran a lo largo del eje
+                bool atStart = System.Math.Abs(z) < 1e-3f, atEnd = System.Math.Abs(z - 20f) < 1e-3f;
+                Assert.IsTrue(atStart || atEnd, "una tapa solo puede estar en un extremo");
+                if (atStart) { Assert.Greater(n[2], 0f, "la tapa del principio mira hacia dentro (al norte)"); start++; }
+                else { Assert.Less(n[2], 0f, "la tapa del final mira hacia dentro (al sur)"); end++; }
+            }
+            Assert.AreEqual(2, start, "dos triángulos en la tapa del principio");
+            Assert.AreEqual(2, end, "dos triángulos en la tapa del final");
+        }
+
+        [Test]
+        public void TheEndsCanBeLeftOpenOnRequest()
+        {
+            Assert.AreEqual(4 * 4, TunnelMesher.Build(Straight(), 0, closeEnds: false).VertexCount);
+        }
+
+        [Test]
         public void ABendIsMitredWithoutGaps()
         {
             // Giro de 90° a la izquierda: el borde interior se acorta y el exterior se alarga lo mismo que el semiancho.
             var path = new List<Vec2> { new Vec2(0, 0), new Vec2(0, 10), new Vec2(-10, 10) };
-            TunnelMesh m = TunnelMesher.Build(path, 0, 2.0);
+            TunnelMesh m = TunnelMesher.Build(path, 0, 2.0, closeEnds: false);
             Assert.AreEqual(8 * 4, m.VertexCount, "dos tramos");
             Assert.AreEqual(20f, m.Length, 1e-4f);
             // En el vértice de la curva las caras de los dos tramos comparten posición (sin hueco): el borde interior (izquierdo) en (−1, 9).

@@ -205,9 +205,6 @@ EXTRAS = (
     ("Convento_Jeronimas", "JE", QAZRIX / "Design" / "Caceres_Digital_Jeronimas", "jeronimas_v1.blend", (726040.2, 4372502.2),
      ("Jero_sillar", "Jero_muro", "Jero_granito", "Jero_teja", "Jero_madera", "Jero_hueco", "Jero_hierro"),
      "Jero_suelo"),
-    ("Casa_Ovando_Saavedra", "OV", QAZRIX / "Design" / "Caceres_Digital_Ovando_Saavedra", "ovando_v1.blend", (726016.5, 4372662.5),
-     ("Ovando_sillar", "Ovando_revoco", "Ovando_granito", "Ovando_teja", "Ovando_madera", "Ovando_hueco", "Ovando_hierro"),
-     "Ovando_suelo"),
     ("Roca_Pozos", "RP", QAZRIX / "Design" / "Caceres_Digital_Pozos", "roca_v1.blend", (726290.0, 4372495.0),
      ("Roca_masa",), "Roca_suelo"),
 )

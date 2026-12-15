@@ -82,8 +82,11 @@ namespace Qazrix.Gameplay
             if (!Delivered && KeyHandoverCycle.HasStashed(_seconds))
             {
                 Delivered = true; // guardada en la camisa
-                // La llave señala el antiguo alcázar: aparece una X en el mapa y, desde el inventario, la llave abre el mapa ahí.
+                // La llave señala la puerta del pasadizo, en la fachada del antiguo alcázar (a unos 20 m del centro del edificio):
+                // aparece una X en el mapa y, desde el inventario, la llave abre el mapa ahí.
                 Vector2 alcazar = MapPoints.OldAlcazar;
+                var city = FindFirstObjectByType<Qazrix.World.CityBlocks>();
+                if (city != null && city.Doors.Count > 0) alcazar = new Vector2((float)city.Doors[0].X, (float)city.Doors[0].Z);
                 _player.Inventory.Add(KeyItemId, "Llave", 1, true, alcazar.x, alcazar.y);
                 MapPanel map = FindFirstObjectByType<MapPanel>();
                 if (map != null) map.AddMark(new Vector3(alcazar.x, 0f, alcazar.y));

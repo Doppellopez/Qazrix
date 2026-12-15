@@ -25,7 +25,7 @@ namespace Qazrix.Simulation.World
         private const double MaxMiter = 3.0;   // el inglete no se alarga más que esto en una curva muy cerrada
 
         public static TunnelMesh Build(IReadOnlyList<Vec2> path, double floorY, double width = DefaultWidth, double height = DefaultHeight,
-            double uvMetres = 3.0)
+            double uvMetres = 3.0, bool closeEnds = true)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
             if (path.Count < 2) throw new ArgumentException("Un pasadizo necesita al menos dos puntos.", nameof(path));
@@ -77,6 +77,15 @@ namespace Qazrix.Simulation.World
                 AddWall(vertices, uvs, tris, left[i], left[i + 1], floorY, top, u0, u1, height / uvMetres, inwardIsRight: true);
                 AddWall(vertices, uvs, tris, right[i], right[i + 1], floorY, top, u0, u1, height / uvMetres, inwardIsRight: false);
                 along += segment;
+            }
+
+            // Tapas en los dos extremos (con la cara visible y el collider hacia dentro): sin ellas el suelo acaba en el aire y quien
+            // pasa de la escalera o llega al final cae al vacío.
+            if (closeEnds)
+            {
+                double topY = floorY + height;
+                AddWall(vertices, uvs, tris, right[0], left[0], floorY, topY, 0.0, width / uvMetres, height / uvMetres, inwardIsRight: true);
+                AddWall(vertices, uvs, tris, left[n - 1], right[n - 1], floorY, topY, 0.0, width / uvMetres, height / uvMetres, inwardIsRight: true);
             }
 
             var collider = new List<int>(tris.Count * 2);

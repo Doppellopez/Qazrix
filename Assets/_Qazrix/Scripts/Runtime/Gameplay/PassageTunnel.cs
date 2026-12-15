@@ -122,7 +122,7 @@ namespace Qazrix.Gameplay
                 "Subir al alcázar", AlcazarTrapdoor + Vector3.up * 0.2f, Quaternion.LookRotation(new Vector3(-(float)door.NormalX, 0f, -(float)door.NormalZ), Vector3.up),
                 new Color(0.45f, 0.30f, 0.15f));
             // Final del tubo: escalera de mano; sube a la huerta.
-            Vector3 endLadder = new Vector3(_route[_route.Count - 1].x, FloorY, _route[_route.Count - 1].y);
+            Vector3 endLadder = new Vector3(_route[_route.Count - 1].x, FloorY, _route[_route.Count - 1].y) - new Vector3(dirEnd.x, 0f, dirEnd.y) * 0.6f;
             MakeStairs("Escalera_huerta", endLadder, alongEnd, new Vector3(1.0f, 2.6f, 0.15f),
                 "Subir a la huerta del tesoro", OrchardTrapdoor + Vector3.up * 0.2f, alongEnd, new Color(0.45f, 0.30f, 0.15f));
             // Huerta: trampilla en el suelo; baja al final del tubo, mirando hacia el alcázar.
@@ -131,10 +131,62 @@ namespace Qazrix.Gameplay
 
             MarkEntrance(door);
 
+            // Paredes y techo alrededor de las dos entradas, para que la trampilla no quede al aire libre.
+            var doorNormal = new Vector3((float)door.NormalX, 0f, (float)door.NormalZ);
+            var doorAt = new Vector3((float)door.X, (float)door.GroundY, (float)door.Z);
+            BuildShelter("Zaguan_alcazar", doorAt - doorNormal * 3.2f, doorNormal, 3.2f, 1.9f, AlcazarTrapdoor.y, false);
+            BuildShelter("Caseta_huerta", OrchardTrapdoor, new Vector3(dirEnd.x, 0f, dirEnd.y), 1.9f, 1.9f, OrchardTrapdoor.y, true);
+
             _exitForward = new Vector3(dirEnd.x, 0f, dirEnd.y);
             BuildOrchard(OrchardTrapdoor);
             BuildGarrison(OrchardTrapdoor, Mathf.Atan2(dirEnd.x, dirEnd.y) * Mathf.Rad2Deg);
             Debug.Log($"[Qazrix] Pasadizo: {Length:0} m del alcázar ({_route[0].x:0}, {_route[0].y:0}) a la huerta ({orchard.x:0}, {orchard.y:0}), a cota {FloorY:0}");
+        }
+
+        /// <summary>
+        /// Recinto de piedra con techo alrededor de una trampilla: dos paredes laterales, la del fondo y un techo plano. Con
+        /// <paramref name="doorway"/> el frente (hacia <paramref name="forward"/>) lleva un hueco de puerta de 1,6 m; si no, queda abierto
+        /// (el del alcázar tiene delante la fachada con su puerta). Las paredes tienen colisión y bajan 0,6 m bajo el suelo.
+        /// </summary>
+        private void BuildShelter(string name, Vector3 centre, Vector3 forward, float halfLength, float halfWidth, float floorY, bool doorway)
+        {
+            const float Thick = 0.4f, DoorWidth = 1.6f, DoorHeight = 2.3f, Inner = 3.0f;
+            Vector3 f = new Vector3(forward.x, 0f, forward.z).normalized;
+            Vector3 r = Vector3.Cross(Vector3.up, f);
+            Quaternion rot = Quaternion.LookRotation(f, Vector3.up);
+            float baseY = floorY - 0.6f, top = floorY + Inner;
+            float height = top - baseY, midY = baseY + height * 0.5f;
+            Material granite = Plain(name + "_granito", new Color(0.66f, 0.61f, 0.52f));
+            Material tile = Plain(name + "_teja", new Color(0.55f, 0.24f, 0.14f));
+            var root = new GameObject(name) { hideFlags = HideFlags.DontSave };
+            root.transform.SetParent(transform, false);
+
+            void Wall(string part, Vector3 at, Vector3 size, Material material)
+            {
+                GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name = part;
+                go.hideFlags = HideFlags.DontSave;
+                go.transform.SetParent(root.transform, false);
+                go.transform.SetPositionAndRotation(at, rot);
+                go.transform.localScale = size;
+                go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            }
+
+            Vector3 c = new Vector3(centre.x, midY, centre.z);
+            float depth = halfLength * 2f + Thick * 2f;
+            Wall("Pared_izquierda", c - r * (halfWidth + Thick * 0.5f), new Vector3(Thick, height, depth), granite);
+            Wall("Pared_derecha", c + r * (halfWidth + Thick * 0.5f), new Vector3(Thick, height, depth), granite);
+            Wall("Pared_fondo", c - f * (halfLength + Thick * 0.5f), new Vector3(halfWidth * 2f + Thick * 2f, height, Thick), granite);
+            if (doorway)
+            {
+                float side = halfWidth - DoorWidth * 0.5f + Thick;               // lo que queda a cada lado del hueco
+                Vector3 front = c + f * (halfLength + Thick * 0.5f);
+                Wall("Frente_izquierda", front - r * (DoorWidth * 0.5f + side * 0.5f), new Vector3(side, height, Thick), granite);
+                Wall("Frente_derecha", front + r * (DoorWidth * 0.5f + side * 0.5f), new Vector3(side, height, Thick), granite);
+                float lintelH = top - (floorY + DoorHeight);
+                Wall("Dintel", new Vector3(front.x, floorY + DoorHeight + lintelH * 0.5f, front.z), new Vector3(DoorWidth, lintelH, Thick), granite);
+            }
+            Wall("Techo", new Vector3(centre.x, top + Thick * 0.5f, centre.z), new Vector3(halfWidth * 2f + Thick * 2f + 0.5f, Thick, depth + 0.5f), tile);
         }
 
         private static Vector2 Direction(Vector2 from, Vector2 to) => (to - from).normalized;
