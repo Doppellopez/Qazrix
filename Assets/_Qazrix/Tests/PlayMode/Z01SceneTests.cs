@@ -89,7 +89,8 @@ namespace Qazrix.Tests.PlayMode
             yield return LoadScene();
             Debug.Log($"[Qazrix] Ciudad en Play: {_city.ChunkCount} trozos, {_city.TriangleCount} triángulos, {_city.BuildSeconds:0.00} s");
 
-            Assert.Greater(_city.BuiltCells, 50000, "la V6 levanta más de 5 hectáreas de edificios (BuiltCells = suma de áreas de huella)");
+            // Menos que la malla original: se quitaron los edificios que chocaban con la muralla y los que sustituyen los monumentos.
+            Assert.Greater(_city.BuiltCells, 35000, "la V6 levanta más de 3,5 hectáreas de edificios (BuiltCells = suma de áreas de huella)");
             Assert.Greater(_city.ChunkCount, 20);
             Assert.Greater(_city.TriangleCount, 20000, "los edificios son polígonos: muchos menos triángulos que por celdas");
             Assert.Less(_city.BuildSeconds, 10f, "levantar la ciudad no debe tardar más de 10 s");
@@ -234,7 +235,8 @@ namespace Qazrix.Tests.PlayMode
             Assert.IsTrue(Qazrix.Simulation.World.CityRing.Contains(o.x, o.z, 5f), "dentro de la muralla, nunca fuera");
             var route = new UnityEngine.AI.NavMeshPath();
             Assert.IsTrue(UnityEngine.AI.NavMesh.SamplePosition(p, out UnityEngine.AI.NavMeshHit from, 8f, UnityEngine.AI.NavMesh.AllAreas)
-                          && UnityEngine.AI.NavMesh.SamplePosition(o, out UnityEngine.AI.NavMeshHit to, 8f, UnityEngine.AI.NavMesh.AllAreas)
+                          // La X guarda la cota de la salida: para la malla hay que usar la del suelo en ese punto.
+                          && UnityEngine.AI.NavMesh.SamplePosition(new Vector3(o.x, _city.GroundAt(o.x, o.z), o.z), out UnityEngine.AI.NavMeshHit to, 8f, UnityEngine.AI.NavMesh.AllAreas)
                           && UnityEngine.AI.NavMesh.CalculatePath(from.position, to.position, UnityEngine.AI.NavMesh.AllAreas, route)
                           && route.status == UnityEngine.AI.NavMeshPathStatus.PathComplete, "hay camino a pie hasta la X");
             Assert.IsTrue(_city.IsClear(o.x, o.z, 2f), "no dentro de un edificio");
@@ -1225,7 +1227,9 @@ namespace Qazrix.Tests.PlayMode
                 Vector3 p = g.transform.position;
                 Assert.IsTrue(UnityEngine.AI.NavMesh.SamplePosition(p, out _, 1.5f, UnityEngine.AI.NavMesh.AllAreas), $"{g.name} sobre la malla de navegación");
                 Assert.IsTrue(_city.IsClear(p.x, p.z, 1.5f), $"{g.name} no nace dentro de un edificio");
-                Assert.IsFalse(_city.IsClear(p.x, p.z, 25f), $"{g.name} está en el casco, con edificios alrededor");
+                // Donde se le colocó (ya ha echado a andar) y con el mismo radio que exige el reparto (GuardScatter).
+                Vector3 home = scatter.Placed[g];
+                Assert.IsFalse(_city.IsClear(home.x, home.z, 24f), $"{g.name} está en el casco, con edificios alrededor");
                 Assert.IsTrue(Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out RaycastHit floor, 1.5f, ~0, QueryTriggerInteraction.Ignore), $"{g.name} pisa el suelo");
                 Assert.Less(Mathf.Abs(floor.point.y - p.y), 0.35f, $"{g.name} a ras de suelo");
                 Assert.GreaterOrEqual(Vector2.Distance(new Vector2(p.x, p.z), new Vector2(spawn.x, spawn.z)), 29f, $"{g.name} lejos del jugador");
