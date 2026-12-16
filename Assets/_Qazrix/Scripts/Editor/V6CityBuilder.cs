@@ -49,6 +49,9 @@ namespace Qazrix.EditorTools
             Materials list = JsonUtility.FromJson<Materials>(File.ReadAllText($"{Folder}/v6_materiales.json"));
             (string, Material)[] zoneMaterials = list.materials.Select(m => (m.name, ZoneMaterial(m))).ToArray();
             GameObject zones = Place(Import("V6_Zonas.fbx", zoneMaterials), ZonesName);
+            // La plaza de San Jorge y la iglesia de la Preciosa Sangre son modelos aparte, colgados de las zonas.
+            foreach (var (file, name) in new[] { ("V6_PlazaSanJorge.fbx", "Plaza_San_Jorge"), ("V6_PreciosaSangre.fbx", "Iglesia_Preciosa_Sangre") })
+                Place(Import(file, zoneMaterials), name).transform.SetParent(zones.transform, true);
             int colliders = 0;
             foreach (MeshFilter filter in zones.GetComponentsInChildren<MeshFilter>())
             {
@@ -76,7 +79,7 @@ namespace Qazrix.EditorTools
             passage.Configure(city, CityWallMaterial.Ensure(), crossed, MapPoints.TreasureOrchard);
             EditorUtility.SetDirty(passage);
 
-            foreach (string zone in new[] { "Concatedral_detallada", "SanJorge_plaza", "Arco_Estrella" })
+            foreach (string zone in new[] { "Concatedral_detallada", "SanJorge_plaza", "PreciosaSangre", "Arco_Estrella" })
             {
                 Bounds b = zones.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith(zone, StringComparison.Ordinal))
                     .Select(r => r.bounds).Aggregate((a, c) => { a.Encapsulate(c); return a; });

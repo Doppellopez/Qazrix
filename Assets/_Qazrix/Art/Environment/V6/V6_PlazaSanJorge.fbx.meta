@@ -1,0 +1,890 @@
+fileFormatVersion: 2
+guid: 1de12f4a7e8f63f46b02a4d0d95c513c
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_hueco
+    second: {fileID: 2100000, guid: 45b2e072a49d15440aad509aabd8d265, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_ladrillo
+    second: {fileID: 2100000, guid: d260525b9873b0c4eaf3e1613ed8d440, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_mamposteria
+    second: {fileID: 2100000, guid: 249d3fb63d4f52d4a847f88794dac929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_silleria
+    second: {fileID: 2100000, guid: 570c4b4873efe6648bda1335833847e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_suelo
+    second: {fileID: 2100000, guid: 68001b3a796811247a8d0cd86b5eb033, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_teja
+    second: {fileID: 2100000, guid: 67037b0db6377e54ca195b0b82b96b69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AE_vidrio
+    second: {fileID: 2100000, guid: 29cd74539236215458d37cc66bf8d87b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bronce_provisional
+    second: {fileID: 2100000, guid: 50ec156140b412c4b824b19a960586f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_granito_talla
+    second: {fileID: 2100000, guid: 1696f93d65a9f184b93fe3f588670cf9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_hierro.002
+    second: {fileID: 2100000, guid: fd36ec585469f7e44ad908ed0f087d4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_hueco.002
+    second: {fileID: 2100000, guid: b68f2cd7f298fd04aac8f76429e7a6b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_madera.002
+    second: {fileID: 2100000, guid: 925819003cd9f7e4d996925742fcee95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_mamposteria.003
+    second: {fileID: 2100000, guid: c67a20a5022675c498b6368b3f7443c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_sillar
+    second: {fileID: 2100000, guid: 3e07ccbc3342e044ead178aeaa925c84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CG_teja.002
+    second: {fileID: 2100000, guid: f13dd923f809ff548853e36e911423e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_NE_lancetas
+    second: {fileID: 2100000, guid: 433679592c7a5fb43aa67a28263c5e81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_W1_NO
+    second: {fileID: 2100000, guid: 3a6b04a2fa035a34ca62f34ccf8ed86f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_W2_NO
+    second: {fileID: 2100000, guid: c84f38b499591bc4e8ac68d8ca7df72e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_W3_NO
+    second: {fileID: 2100000, guid: d34dd93d93619074d95c97d919b433e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_W4_NO
+    second: {fileID: 2100000, guid: e6652e77c15c1734ba7001a8c3949442, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cristalera_torre_NO
+    second: {fileID: 2100000, guid: 75dd5d1cd343ec4418abbf56905af407, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_dovela0
+    second: {fileID: 2100000, guid: 5b7f13ade104d8c47bf1aa7d9d7a20bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_dovela1
+    second: {fileID: 2100000, guid: ee23c556883e0534987d3748fa76ddea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_dovela2
+    second: {fileID: 2100000, guid: b9032a41b2887324ab1abc71e8f1812f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_enlucido
+    second: {fileID: 2100000, guid: c054945b42b8b444ea48793693f11a9d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_hierro
+    second: {fileID: 2100000, guid: 1deb813cf7885c34bb549d525bb1fb3f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_hueco
+    second: {fileID: 2100000, guid: 5eef3accc155dfe47a7e066760789d17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_madera
+    second: {fileID: 2100000, guid: 0374230e2c62a1d41a2e32e64f7474d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_mamposteria
+    second: {fileID: 2100000, guid: 75cde4be7d4f65f4cbd0a6b4ba18ed07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_mortero
+    second: {fileID: 2100000, guid: b706aa9d70b61914c91e710885a119f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_silleria
+    second: {fileID: 2100000, guid: 147a7f38ea7876140b90bc37c5f5d840, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_talla
+    second: {fileID: 2100000, guid: 007930bc9030ef84ba8dfef7f5428fae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_teja
+    second: {fileID: 2100000, guid: ec933d5c319453142a84cce2d296eea8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GA_vidrio
+    second: {fileID: 2100000, guid: 970eb43e85a7e5f41bfbedac989d88c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Granito_liso_concatedral
+    second: {fileID: 2100000, guid: fe16cb32d490ae54c8f79fa18ab33462, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Granito_silleria_concatedral
+    second: {fileID: 2100000, guid: 5a7c6785767f12a45aa1db535a7a449e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hierro_provisional
+    second: {fileID: 2100000, guid: 931a1f237c086b34183f69965ed531c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hueco_oscuro_provisional
+    second: {fileID: 2100000, guid: 120e262d5ab59534599338ab7f6769b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_granito_talla
+    second: {fileID: 2100000, guid: a1b7292e7e32f7b42ad1fc07a81c1228, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_hierro.002
+    second: {fileID: 2100000, guid: fcc559c76f9d59b4e86ff3cbb10a8b80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_hueco.002
+    second: {fileID: 2100000, guid: 3a17978b82b1d614b8be81bf7facfa82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_madera.002
+    second: {fileID: 2100000, guid: 440e96b877b1eb14da40db5e7d6d0c88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_mamposteria.003
+    second: {fileID: 2100000, guid: baa862af510d3e240b2c8bd0053035e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_sillar
+    second: {fileID: 2100000, guid: bb70b61920bdf5348bb081d195f1d965, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JE_teja.002
+    second: {fileID: 2100000, guid: 68ef3e15088544242a28e0d8e5ea192b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_granito_talla
+    second: {fileID: 2100000, guid: aa89e110073145040804df949171b4b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_hierro.002
+    second: {fileID: 2100000, guid: cacbd1e65783a4444a84d37ab6f7a08a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_hueco.002
+    second: {fileID: 2100000, guid: 6d67178405f4e95428463b1eab2b289a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_madera.002
+    second: {fileID: 2100000, guid: face01543af303e4d8e4ac24c23c035c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_mamposteria.003
+    second: {fileID: 2100000, guid: ffde19bbabd094c408fd0c6318f19930, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_sillar
+    second: {fileID: 2100000, guid: f3a5cce16acfc934dbde298ec523e9d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MY_teja.002
+    second: {fileID: 2100000, guid: 0d3439d26d9f4834082aa0e18052a167, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera_provisional
+    second: {fileID: 2100000, guid: 3c103962501bbfd4fb9043a1fc43b8d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medallon_foto_NO
+    second: {fileID: 2100000, guid: ccf10b997bf3b1c48b299773d1039e9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medallon_foto_SO
+    second: {fileID: 2100000, guid: 1da4b3dcb246a264f932bdd2cca25b10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_cal.001
+    second: {fileID: 2100000, guid: b1b2df684a6b4d1429218c0394517c92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_granito_talla
+    second: {fileID: 2100000, guid: 8617cc0e4d7b9c242b053d2ac5b94b25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_hierro.002
+    second: {fileID: 2100000, guid: 6d3242d952731d24086f6f9fef7aa376, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_hueco.002
+    second: {fileID: 2100000, guid: 75650fbd3a20bf649bd4da883e3dafbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_ladrillo.001
+    second: {fileID: 2100000, guid: beb200d0a4c508e4a853a67fb3fa1ae7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_madera.002
+    second: {fileID: 2100000, guid: daf5e567774570143b76e74da205de56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_mamposteria.003
+    second: {fileID: 2100000, guid: 58d3518232cc38142b062c4b9b9fe5be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_sillar
+    second: {fileID: 2100000, guid: 3ed4db51ec806264085e38f0f88175c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PC_teja.002
+    second: {fileID: 2100000, guid: 35c50765772884149b92b46e53936b55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piedra_azotea
+    second: {fileID: 2100000, guid: af02e0be0da5d0f408a76223e15511a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Puerta_foto_NO
+    second: {fileID: 2100000, guid: 3874ffa27446eb246a19f5a9622ca89b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Puerta_foto_SO
+    second: {fileID: 2100000, guid: dc5a31ab82f2c854cad4a796fcce052b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RP_roca
+    second: {fileID: 2100000, guid: 4c9665e3275976842b085cf1554381d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Roseton_foto_SO
+    second: {fileID: 2100000, guid: 6f192c3d5f9e16342b83131f623f89f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_bronce.001
+    second: {fileID: 2100000, guid: ba1aac177e3718844a1220e9b4e3cccb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_chapitel.001
+    second: {fileID: 2100000, guid: 0778666abee17cd4084a85d5d6dbd789, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_granito_liso
+    second: {fileID: 2100000, guid: 6e2fe3529922b6345ac2254dae3e9ebd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_hierro.001
+    second: {fileID: 2100000, guid: dd4f588c449891547bf17f8076ebe3d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_mamposteria_iglesia
+    second: {fileID: 2100000, guid: 61cdfd6a1cfd47b40a996053a8c92285, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_puerta.001
+    second: {fileID: 2100000, guid: a61b7ef382ca9bb498fa3f3c21f64a95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_silleria.001
+    second: {fileID: 2100000, guid: 10e99411cd14dba43bc0b527c04b1ff1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_teja.001
+    second: {fileID: 2100000, guid: 19d3796aa36a263409124e37960253c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_vidrio_oscuro.001
+    second: {fileID: 2100000, guid: a288e29ca4968544c9d5411e17cdbbf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_bronce_patina
+    second: {fileID: 2100000, guid: 9727eebd369698d4097291615e3ca85b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_granito
+    second: {fileID: 2100000, guid: 00896ce5820e2df47bccc2d138b7b3dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_hierro
+    second: {fileID: 2100000, guid: 7be539fd81bd3824588e0298633ed95e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_madera
+    second: {fileID: 2100000, guid: 9b6904b02d6911e4eaa6735b3a43a21a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_vidrio
+    second: {fileID: 2100000, guid: ae8c5736df3f4be4199f91e8ae92e0eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_granito_plaza
+    second: {fileID: 2100000, guid: 8e2cefca41ada9745ae7605de765d90f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_hierro
+    second: {fileID: 2100000, guid: 60b267cb25f02e14297af7edc368b77f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_mamposteria
+    second: {fileID: 2100000, guid: a7a8856d50aa07a479686ef572368d52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_silleria
+    second: {fileID: 2100000, guid: 6aeac14005db502439cd7afb8af56f1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_teja
+    second: {fileID: 2100000, guid: 9efc5c146311a2449a9ef75963a6fcdb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_terreno_seco
+    second: {fileID: 2100000, guid: 68c2b3ac3173ad24a9176fb624bb36fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_vidrio_oscuro
+    second: {fileID: 2100000, guid: 5708f4d0f671aef4fa637f3808cb80ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_granito_talla
+    second: {fileID: 2100000, guid: 2ea40303897abdc4a9ac235c449acc51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_hierro.002
+    second: {fileID: 2100000, guid: 9112467a96447dd4cb6f5af0ac2639bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_hueco.002
+    second: {fileID: 2100000, guid: d64498103ffe726458de7dd21b099e21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_madera.002
+    second: {fileID: 2100000, guid: d4d4db3a2d322844d96f4cdc4e3d229c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_mamposteria.003
+    second: {fileID: 2100000, guid: 5ebf5d0c3d77139488b23a83c35ca15b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_reloj
+    second: {fileID: 2100000, guid: a0f7c5375927c1f418ff1ff58d7b09b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_sillar
+    second: {fileID: 2100000, guid: 121860ed4f0df794197bf1b14a35109b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SM_teja.002
+    second: {fileID: 2100000, guid: a38075291ab7eed45a80e4fc76132998, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_bronce
+    second: {fileID: 2100000, guid: f24b71a1b1dbc2f47ac641d446fc1340, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_hueco.002
+    second: {fileID: 2100000, guid: e811eb71909482f4f8daf1edc35d6884, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_madera.002
+    second: {fileID: 2100000, guid: 2b14163fe3419b14d9178e40694a29e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_mamposteria.003
+    second: {fileID: 2100000, guid: 9fd3ee3af3f86604985a6ef706e4e7e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_sillares_granito
+    second: {fileID: 2100000, guid: 872bc3188ec3bc04b9759821af225cc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SP_teja.002
+    second: {fileID: 2100000, guid: 4dfe9309c483de5499f2ea8aa6894a54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TE_granito_talla
+    second: {fileID: 2100000, guid: 41566c3a297a6984a8478661c7d7e8e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TE_hueco.002
+    second: {fileID: 2100000, guid: c31664bd791ccc7428cca7985c5e2381, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TE_mamposteria.003
+    second: {fileID: 2100000, guid: 3c75141cedde0ce4e918615917fa45f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TE_sillar
+    second: {fileID: 2100000, guid: cca5814b76cff2c4493c7ad82ed3428c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_enfoscado
+    second: {fileID: 2100000, guid: d830311728d6e1242a3e1ff165ba7b77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_hierro
+    second: {fileID: 2100000, guid: 0cafa3a625860f94daab9f0cf07f7b3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_hoja_0
+    second: {fileID: 2100000, guid: eda3b37ce4d54cb43825897c39902e77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_hoja_1
+    second: {fileID: 2100000, guid: f36202a2325b88c40abb81c454a90e54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_hoja_2
+    second: {fileID: 2100000, guid: a2b6c4e32035656458acae4fec8246c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_hueco
+    second: {fileID: 2100000, guid: c40d356269530bc4994b5df4cf5d9e8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_mamposteria
+    second: {fileID: 2100000, guid: b441d6f53ee93444b9f5c57241587ca8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_silleria
+    second: {fileID: 2100000, guid: ed4f60e56c3ef574ea169e2e60caad71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_teja
+    second: {fileID: 2100000, guid: dd84f5e82d826c84c8f166908905c7a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TS_vidrio
+    second: {fileID: 2100000, guid: 448448a301ec6f0499388156dc91c9f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Teja_arabe_cubiertas
+    second: {fileID: 2100000, guid: 7c322dd5662bb4e42a8b71bf317ed5b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_arco_ciego
+    second: {fileID: 2100000, guid: 30a545724c88d194cbba357e224cb904, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ceramica_blanca
+    second: {fileID: 2100000, guid: 9583adc428cdbf94fbd90cd42815d082, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ceramica_verde
+    second: {fileID: 2100000, guid: b9eec9b0dc45d4641be6fa06b9ab60fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_empedrado
+    second: {fileID: 2100000, guid: 7b80e8a41028a7949a0201a4a2129ca4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_escudo
+    second: {fileID: 2100000, guid: 955f9bc340f65754d80609756b4110ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_granito
+    second: {fileID: 2100000, guid: 8bb459b1d00cb634794593e0212e9f9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_hierro.002
+    second: {fileID: 2100000, guid: 635544eb7fda66745aed3f7dca8bb2bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_hueco.002
+    second: {fileID: 2100000, guid: bd9ca86133fa4fa4aaa1673688fcc17d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_ladrillo.001
+    second: {fileID: 2100000, guid: da8f4d3dd0f251840a62eccc8e58a0d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_madera.002
+    second: {fileID: 2100000, guid: fdbfca91510818c4f9ede606e2870649, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_mamposteria_fachada
+    second: {fileID: 2100000, guid: ed15d9bc0636b68448a64f8d4d80002a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VE_teja.002
+    second: {fileID: 2100000, guid: e30b83403329af548aff4990b336ec6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vidrio_oscuro_SE
+    second: {fileID: 2100000, guid: e4a034a7a077f7f47bdffffc67b06a6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cal
+    second: {fileID: 2100000, guid: b86d8b7c420eaf84ea791ad1aa2e4a30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cesped
+    second: {fileID: 2100000, guid: b8073e40df3d7734da16b3b19af7759b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cortina
+    second: {fileID: 2100000, guid: f72ef30f748397744bcd76c1bd65c0ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dovela
+    second: {fileID: 2100000, guid: d9a9f761617dcd049b089d4307303cf4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: hierro
+    second: {fileID: 2100000, guid: 8f9dd1f64c76f614994d0c9ae55ed37f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: hierro.001
+    second: {fileID: 2100000, guid: 7939275ff4572e044a6cf16959d13d98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: hueco
+    second: {fileID: 2100000, guid: 43e0dd238a4f0994cb7cc18d025a5610, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: hueco.001
+    second: {fileID: 2100000, guid: 98045148ccc9f6f47949f2571583ef32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: junta
+    second: {fileID: 2100000, guid: 3157a7285e6fb6e4d8ef3f3a425065ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ladrillo
+    second: {fileID: 2100000, guid: e7d37049a582a6543825792e2698e57b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: madera
+    second: {fileID: 2100000, guid: a378b1725ffaa6747a0261b3c4a77984, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: madera.001
+    second: {fileID: 2100000, guid: 43e9c81743086844ab572657bd601801, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mamposteria
+    second: {fileID: 2100000, guid: d889cbb96567a1e488d4a10e3143910b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mamposteria.001
+    second: {fileID: 2100000, guid: b3261d43c47c2a74cbede76535016fe1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mamposteria.002
+    second: {fileID: 2100000, guid: 087380284bd652e4dbae85124c4e2ddd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pizarra
+    second: {fileID: 2100000, guid: c89dd9b4d74b5bd4b8b7d9c457baaf2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: silleria
+    second: {fileID: 2100000, guid: 7835fe5aa4ae3f6458a00a6e496ca7b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: silleria.001
+    second: {fileID: 2100000, guid: 4e11d0e10a168c24482dec4144dc592f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: talla
+    second: {fileID: 2100000, guid: 802082f2de214ca4dbf5d6d546fe08e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: talla.001
+    second: {fileID: 2100000, guid: 945b763a18f5d914eb395e2b7d0cf67d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: teja
+    second: {fileID: 2100000, guid: 152a6df14f8fba44b8c6190f97ede82c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: teja.001
+    second: {fileID: 2100000, guid: 84cddcfe505c6e94a8bd7e340ce28b60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vidrio
+    second: {fileID: 2100000, guid: 191cc4e9e83c3ec409b5d5076d067262, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vidrio.001
+    second: {fileID: 2100000, guid: f03abb156a5ff3141aeec4d2e44a5fa8, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

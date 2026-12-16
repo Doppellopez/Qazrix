@@ -10,6 +10,42 @@ namespace Qazrix.EditorTools
     /// <summary>Capturas de la iglesia de la Preciosa Sangre (San Francisco Javier, plaza de San Jorge) en la escena de Z01.</summary>
     public static class PreciosaSangreViews
     {
+        /// <summary>
+        /// -executeMethod Qazrix.EditorTools.PreciosaSangreViews.CostadosBatch (sin -nographics): la Plaza de San Jorge entera
+        /// desde sus cuatro costados, en alto para que los edificios de alrededor no la tapen.
+        /// </summary>
+        public static void CostadosBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                Physics.SyncTransforms();
+                // A ras de suelo: desde el centro se avanza hacia cada costado hasta topar con algo y se mira de vuelta.
+                float Suelo(float x, float z) =>
+                    Physics.Raycast(new Vector3(x, 80f, z), Vector3.down, out RaycastHit hit, 200f) ? hit.point.y : city.GroundAt(x, z);
+                var medio = new Vector2(112f, -60f);
+                var centro = new Vector3(medio.x, Suelo(medio.x, medio.y) + 2.5f, medio.y);
+                foreach (var (name, dir) in new[] { ("norte", Vector3.forward), ("sur", Vector3.back),
+                                                     ("este", Vector3.right), ("oeste", Vector3.left) })
+                {
+                    float lejos = Physics.Raycast(centro, dir, out RaycastHit tope, 45f) ? tope.distance - 1f : 45f;
+                    Vector3 ojo = centro + dir * lejos;
+                    ojo.y = Suelo(ojo.x, ojo.z) + 3f;
+                    Debug.Log($"[Qazrix] Costado {name}: a {lejos:0.0} m del centro, ojo {ojo}");
+                    PrototypePreview.Capture($"Reports/QA/plaza_costado_{name}_suelo.png", ojo, centro + Vector3.up * 2f, 4000f);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+
         /// <summary>-executeMethod Qazrix.EditorTools.PreciosaSangreViews.CaptureBatch (sin -nographics)</summary>
         public static void CaptureBatch()
         {

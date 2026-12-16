@@ -290,6 +290,7 @@ IGLESIA_BLEND = QAZRIX / "Research" / "Derived" / "SanJorge" / "iglesia_preciosa
 IGLESIA_VIEJA = ("SJ_torres", "SJ_esquinales", "SJ_chapitel_E", "SJ_chapitel_O", "SJ_crucero", "SJ_linterna", "SJ_cuerpo_central",
                  "SJ_frontispicio", "SJ_portada", "SJ_portada_decoracion", "SJ_puerta", "SJ_santo", "SJ_campanas", "SJ_nave_muros",
                  "SJ_nave_tejado", "SJ_vidrio_coro", "SJ_vidrio_ojo", "SJ_vidrios_torres")
+IGLESIA_PIEZAS = set()                               # nombres de la iglesia nueva: sale en su propio FBX
 if IGLESIA_BLEND.exists():
     plaza = bpy.data.collections["SanJorge_plaza"]
     for o in list(plaza.all_objects):
@@ -302,6 +303,7 @@ if IGLESIA_BLEND.exists():
     for o in _d.objects:
         plaza.objects.link(o)
         o.matrix_world = colocar
+        IGLESIA_PIEZAS.add(o.name)
         for m in o.data.materials:
             if m and not m.name.startswith("SJI_"):
                 m.name = "SJI_" + m.name                     # materiales propios: no se mezclan con los de la maqueta vieja
@@ -1062,10 +1064,15 @@ for zona in ZONAS:
             me.flip_normals()
             print("DEL REVES", zona, o.name)
         bm.free()
-        nuevo = bpy.data.objects.new(f"{zona}__{o.name}", me)
+        prefijo = "PreciosaSangre" if o.name in IGLESIA_PIEZAS else zona
+        nuevo = bpy.data.objects.new(f"{prefijo}__{o.name}", me)
         salida.objects.link(nuevo)
         zonas.append(nuevo)
-exportar(zonas, "V6_Zonas.fbx")
+# La plaza de San Jorge y la iglesia de la Preciosa Sangre van cada una en su modelo, aparte del resto de zonas.
+APARTE = {"SanJorge_plaza": "V6_PlazaSanJorge.fbx", "PreciosaSangre": "V6_PreciosaSangre.fbx"}
+exportar([o for o in zonas if o.name.split("__")[0] not in APARTE], "V6_Zonas.fbx")
+for _prefijo, _fichero in APARTE.items():
+    exportar([o for o in zonas if o.name.split("__")[0] == _prefijo], _fichero)
 json.dump({"materials": list(materiales.values())}, open(ARTE / "v6_materiales.json", "w"), indent=1)
 
 # ---------------------------------------------------------------- inventario de edificios reconstruidos frente a la trama (2026-12-15)
@@ -1115,8 +1122,7 @@ def _inventario():
         if "hiedra" in o.name or o.name.startswith("SanJorge_plaza__Fachadas"):
             continue
         if zona_ == "SanJorge_plaza":
-            clave = "SanJorge_plaza/Iglesia" if resto_.split(".")[0] in IGLESIA_NUEVA_NOMBRES else \
-                    "SanJorge_plaza/Casa_torre" if "casa_torre" in resto_ else "SanJorge_plaza/Terraza_y_escaleras"
+            clave = "SanJorge_plaza/Casa_torre" if "casa_torre" in resto_ else "SanJorge_plaza/Terraza_y_escaleras"
         else:
             clave = zona_
         grupos[clave].append(o)
@@ -1186,11 +1192,6 @@ def _inventario():
     png("inventario_plano_san_jorge", 50.0, 200.0, -120.0, -10.0, 4)
 
 
-IGLESIA_NUEVA_NOMBRES = {"SJ_campanas", "SJ_yugos", "SJ_chapitel_E_musgo", "SJ_chapitel_O_musgo", "SJ_crucero_cal", "SJ_crucero_teja",
-                         "SJ_cruces_torres_hierro", "SJ_cruz_pinon_liso", "SJ_fachada_central", "SJ_nave", "SJ_nave_cal", "SJ_nave_piedra",
-                         "SJ_nave_tejado_teja", "SJ_pinon", "SJ_portada_liso", "SJ_puerta_madera", "SJ_rejas_fachada_hierro",
-                         "SJ_rejas_torres_hierro", "SJ_santo", "SJ_torre_E", "SJ_torre_E_cal", "SJ_torre_E_piedra", "SJ_torre_O",
-                         "SJ_torre_O_cal", "SJ_torre_O_piedra", "SJ_vidrio_vidrio"}
 _inventario()
 
 print("V6 EXPORTADA: edificios", sum(not v[1] for v in volumenes), "muralla", sum(v[1] for v in volumenes),
