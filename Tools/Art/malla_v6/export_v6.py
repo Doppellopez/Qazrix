@@ -72,6 +72,7 @@ for nombre, o in objetos.items():
             continue
     if nombre not in FUERA_DE_PLANTA:
         volumenes.append((nombre, o["mat"] == "Muralla", verts, caras))
+volumenes_trama = list(volumenes)                                # la trama urbana tal como viene del levantamiento (sin recortes)
 
 # Torres ajustadas al plano: sus piezas macizas se meten dentro de la planta nueva (siguen contando para el juego).
 de_torre = {pieza: PLANTAS[torre] for torre, piezas in PIEZAS.items() for pieza in piezas}
@@ -89,6 +90,37 @@ def cota_suelo(x, y):
     hit = suelo.ray_cast(Vector((x, y, 500.0)), Vector((0, 0, -1)))[0]
     return hit.z if hit else 0.0
 
+
+# ---------------------------------------------------------------- ajustes a la trama (2026-12-15)
+# Desplazamientos (m, en V6) que encajan cada edificio reconstruido en la trama urbana del levantamiento municipal. Salen del
+# inventario (_inventario(): busca el desplazamiento que mas huella mete en la trama) y se guardan en este JSON; las zonas del
+# piloto se mueven aqui y los edificios anexados (EXTRAS) mas abajo, cambiando su punto de colocacion.
+AJUSTES_TRAMA = QAZRIX / "Research" / "Derived" / "ajustes_trama.json"
+_ajustes = json.load(open(AJUSTES_TRAMA, encoding="utf-8")) if AJUSTES_TRAMA.exists() else {}
+for _z, (_ax, _ay) in _ajustes.items():
+    if _z not in ZONAS or _z not in bpy.data.collections:
+        continue
+    _objs = [o for o in bpy.data.collections[_z].all_objects if o.type == "MESH" and o.parent is None]
+    _W = [o.matrix_world @ v.co for o in _objs for v in o.data.vertices]
+    _c = sum(_W, Vector()) / len(_W)
+    _dz = cota_suelo(_c.x + _ax, _c.y + _ay) - cota_suelo(_c.x, _c.y)
+    for o in _objs:
+        o.location += Vector((_ax, _ay, _dz))
+    bpy.context.view_layer.update()
+    print(f"AJUSTE {_z}: ({_ax:+.1f}, {_ay:+.1f}) m, cota {_dz:+.2f} m")
+
+# Piezas sueltas de una zona que se encajan en la trama por separado (2026-12-15, peticion de Jorge). Arco de la Estrella: el
+# palacio de ladrillo (este del arco) 3,5 m al norte (queda 0 % fuera de la trama) y la ermita 4 m al oeste y 1 m al norte (29 % -> 11 %).
+# La plataforma y los elementos de la muralla (arco, escalinata, torre de Bujaco) se quedan donde estan.
+AJUSTES_PIEZAS = {"Arco_Estrella": {"AE_palacio": (0.0, 3.5), "AE_ermita": (-4.0, 1.0)}}
+for _z, _prefijos in AJUSTES_PIEZAS.items():
+    for o in bpy.data.collections[_z].all_objects:
+        for _pre, (_ax, _ay) in _prefijos.items():
+            if o.name.startswith(_pre):
+                bpy.context.view_layer.update()
+                o.matrix_world = Matrix.Translation((_ax, _ay, 0.0)) @ o.matrix_world  # en ejes del mundo; las piezas cuelgan de AE_origen
+    print(f"AJUSTE de piezas en {_z}:", _prefijos)
+bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- cortina
 # El lienzo se levanta aqui sobre el eje de plantas_plano.RING (sustituye al volumen del levantamiento), 2,1 m de grueso y de
@@ -218,6 +250,9 @@ for _zona, _pre, _carpeta, _fichero, _utm, _nombres, _suelo in EXTRAS:
     col = bpy.data.collections.new(_zona)
     bpy.context.scene.collection.children.link(col)
     sx, sy = _utm[0] - UTM_Z01[0] - DX, _utm[1] - UTM_Z01[1] - DY      # punto del modelo en coordenadas V6
+    if _zona in _ajustes:
+        sx, sy = sx + _ajustes[_zona][0], sy + _ajustes[_zona][1]
+        print(f"AJUSTE {_zona}: ({_ajustes[_zona][0]:+.1f}, {_ajustes[_zona][1]:+.1f}) m")
     mio = [o for o in _d.objects if o.name.split(".")[0] == _suelo]
     mio_suelo = BVHTree.FromPolygons([v.co.copy() for v in mio[0].data.vertices], [list(p.vertices) for p in mio[0].data.polygons])
     z_mio = mio_suelo.ray_cast(Vector((0, 0, 500.0)), Vector((0, 0, -1)))[0].z
@@ -246,6 +281,46 @@ for _zona, _pre, _carpeta, _fichero, _utm, _nombres, _suelo in EXTRAS:
                     n.image.filepath = str(_carpeta / "texturas" / Path(n.image.filepath).name)
     bpy.context.view_layer.update()
 ZONAS = ZONAS + tuple(e[0] for e in EXTRAS if e[0] in bpy.data.collections)
+
+# ---------------------------------------------------------------- iglesia de San Francisco Javier (Preciosa Sangre), rehecha (2026-12-15)
+# Sustituye a la iglesia vieja de la zona SanJorge_plaza (torres, portada, nave, crucero...) por el modelo de Tools/Art/san_jorge
+# (medido sobre fotos de Commons y cotejado con la busqueda de imagenes de Jorge). La terraza, las escaleras, las barandillas, la
+# hornacina y la casa-torre de la zona se quedan. El .blend sale de: SJ_IGLESIA=<ruta> blender -b --factory-startup -P make_san_jorge.py
+IGLESIA_BLEND = QAZRIX / "Research" / "Derived" / "SanJorge" / "iglesia_preciosa_sangre.blend"
+IGLESIA_VIEJA = ("SJ_torres", "SJ_esquinales", "SJ_chapitel_E", "SJ_chapitel_O", "SJ_crucero", "SJ_linterna", "SJ_cuerpo_central",
+                 "SJ_frontispicio", "SJ_portada", "SJ_portada_decoracion", "SJ_puerta", "SJ_santo", "SJ_campanas", "SJ_nave_muros",
+                 "SJ_nave_tejado", "SJ_vidrio_coro", "SJ_vidrio_ojo", "SJ_vidrios_torres")
+if IGLESIA_BLEND.exists():
+    plaza = bpy.data.collections["SanJorge_plaza"]
+    for o in list(plaza.all_objects):
+        if o.name.split(".")[0] in IGLESIA_VIEJA:
+            bpy.data.objects.remove(o)
+    with bpy.data.libraries.load(str(IGLESIA_BLEND), link=False) as (_o, _d):
+        _d.objects = list(_o.objects)
+    # Mismo punto que la puerta vieja (V6 98,45 / 11,5; cota de la terraza 50,8), girada 150 grados: la fachada mira a la terraza.
+    colocar = Matrix.Translation((98.9, 12.2, 50.8)) @ Matrix.Rotation(math.radians(150.0), 4, "Z")
+    for o in _d.objects:
+        plaza.objects.link(o)
+        o.matrix_world = colocar
+        for m in o.data.materials:
+            if m and not m.name.startswith("SJI_"):
+                m.name = "SJI_" + m.name                     # materiales propios: no se mezclan con los de la maqueta vieja
+    bpy.context.view_layer.update()
+    # Suelo de la plaza: losas de granito tambien en el terreno llano de alrededor (antes solo la parte central y el resto,
+    # "terreno_seco" liso). Las cuestas y los taludes se quedan como estaban.
+    suelo_plaza = bpy.data.objects["SJ_terreno_MDT02"]
+    losas = next(i for i, m in enumerate(suelo_plaza.data.materials) if m and m.name == "SJ_granito_plaza")
+    seco = next(i for i, m in enumerate(suelo_plaza.data.materials) if m and m.name == "SJ_terreno_seco")
+    pavimentadas = 0
+    for p in suelo_plaza.data.polygons:
+        c = suelo_plaza.matrix_world @ p.center
+        if p.material_index == seco and p.normal.z > 0.88 and 60.0 < c.x < 165.0 and -8.0 < c.y < 62.0:
+            p.material_index = losas
+            pavimentadas += 1
+    print("LOSAS: caras de terreno seco pavimentadas", pavimentadas)
+    print("IGLESIA NUEVA:", len(_d.objects), "piezas en SanJorge_plaza")
+else:
+    print("IGLESIA NUEVA: falta", IGLESIA_BLEND)
 
 LADO = 0.5
 mascara = celdas_de_zonas(LADO)
@@ -728,7 +803,7 @@ materiales, copiadas, escalas, escalas_uv = {}, {}, {}, {}
 GRANDES = Path(__file__).resolve().parent / "texturas"
 CUBIERTAS = QAZRIX / "Design" / "Caceres_Digital_Santa_Maria" / "texturas" / "cubiertas"
 SUSTITUTAS = {"silleria": (GRANDES / "silleria_grande", 12.8, 12.8), "mamposteria": (GRANDES / "mamposteria_grande", 12.8, 12.8),
-              "granito": (GRANDES / "granito_grande", 12.8, 12.8), "enlosado": (GRANDES / "enlosado_grande", 12.8, 12.8),
+              "granito": (GRANDES / "granito_grande", 12.8, 12.8), "enlosado": (GRANDES / "losas_granito", 12.8, 12.8),
               "cal": (GRANDES / "cal_grande", 12.8, 12.8), "teja": (CUBIERTAS / "teja_arabe", 3.84, 3.6)}
 medias = {}
 
@@ -804,6 +879,8 @@ def describir(m):
             d["color"] = [round(float(min(1.15, max(0.45, a * t / b))), 4)
                           for a, t, b in zip(media(original), d["color"], media(nueva))]
             d["texture"] = copiar(nueva)
+            if clave == "enlosado":
+                d["color"] = [0.95, 0.94, 0.92]               # losas grises: sin el tinte calido de la textura vieja
             normal = next(base.parent.glob(f"{base.name}_normal.*"), None)
             if normal:
                 d["normal"] = copiar(normal)
@@ -818,6 +895,134 @@ def describir(m):
     materiales[m.name] = d
     return d
 
+
+# ---------------------------------------------------------------- ventanas y puertas en los edificios de la plaza de San Jorge
+# Los volumenes del levantamiento son prismas lisos. Alrededor de la plaza (2026-12-15, peticion de Jorge: "mas realista") se les
+# pone en cada pared: ventanas con marco y alfeizar de granito, rejas de hierro en la planta baja, vidrio oscuro y alguna puerta de
+# madera con jambas de granito. Piezas sueltas en la zona SanJorge_plaza; el nombre lleva "vidrio" para que V6CityBuilder no les
+# ponga colisionador (estan casi a ras de pared y no deben enganchar al jugador).
+import random
+import zlib
+
+CAJA_FACHADAS = (56.0, 170.0, -10.0, 75.0)                     # x0, x1, y0, y1 en V6
+_mats_fachada = {}
+
+
+def _mat_fachada(nombre, color):
+    m = bpy.data.materials.get(nombre) or bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    m.diffuse_color = (*color, 1.0)
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b:
+        b.inputs["Base Color"].default_value = (*color, 1.0)
+        b.inputs["Roughness"].default_value = 0.85
+    return m
+
+
+def _fachadas():
+    mats = {"vidrio": _mat_fachada("SJ_fachada_vidrio", (0.025, 0.032, 0.045)),
+            "granito": _mat_fachada("SJ_fachada_granito", (0.40, 0.36, 0.30)),
+            "hierro": _mat_fachada("SJ_fachada_hierro", (0.018, 0.018, 0.02)),
+            "madera": _mat_fachada("SJ_fachada_madera", (0.17, 0.085, 0.045))}
+    geo = {k: ([], []) for k in mats}
+
+    def caja(clave, c, t, n, u, st, sn, su):
+        V, F = geo[clave]
+        i0 = len(V)
+        for a in (-1, 1):
+            for b in (-1, 1):
+                for d in (-1, 1):
+                    V.append(c + t * (a * st / 2) + n * (b * sn / 2) + u * (d * su / 2))
+        for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+            pts = [V[i0 + k] for k in q]
+            cen = sum(pts, Vector()) / 4
+            nor = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+            F.append([i0 + k for k in (q if nor.dot(cen - c) > 0 else q[::-1])])
+
+    todo = BVHTree.FromPolygons([v for _, _, vs, _ in volumenes for v in vs],
+                                [[i + base for i in f] for base, (_, _, vs, cs) in
+                                 zip(np.cumsum([0] + [len(vs) for _, _, vs, _ in volumenes])[:-1], volumenes) for f in cs])
+    x0, x1, y0, y1 = CAJA_FACHADAS
+    up = Vector((0, 0, 1))
+    junto_a_zona = ampliar(mascara, 8)                          # a menos de 4 m de un edificio singular los volumenes estan recortados
+    cuenta = {"ventanas": 0, "puertas": 0, "al_reves": 0, "junto_a_zona": 0}
+    for nombre, muro, verts, caras in volumenes:
+        if muro or not any(x0 <= v.x <= x1 and y0 <= v.y <= y1 for v in verts):
+            continue
+        rnd = random.Random(zlib.crc32(nombre.encode()))
+        propio = BVHTree.FromPolygons([v.copy() for v in verts], caras)
+        for f in caras:
+            P = [verts[i] for i in f]
+            nor = Vector((0, 0, 0))
+            for k in range(len(P)):
+                nor += P[k].cross(P[(k + 1) % len(P)])
+            if nor.length < 1e-9 or abs(nor.z) / nor.length > 0.08:
+                continue
+            zt, zb = max(q.z for q in P), min(q.z for q in P)
+            a, b = max(((p, q) for p in P for q in P), key=lambda pq: (pq[0].xy - pq[1].xy).length_squared)
+            largo = (b.xy - a.xy).length
+            if largo < 2.4 or zt - zb < 3.2:
+                continue
+            t = Vector((b.x - a.x, b.y - a.y, 0)).normalized()
+            n = Vector((nor.x, nor.y, 0)).normalized()
+            mid = (a + b) / 2
+            hit = propio.ray_cast(mid + n * 0.3 + Vector((0, 0, -0.5)), -n, 3.0)[0]
+            if hit is None or (hit - (mid + n * 0.3 + Vector((0, 0, -0.5)))).length > 0.4:
+                cuenta["al_reves"] += 1                         # la cara de la pared mira hacia dentro (se dibuja igual): se usa el lado de fuera real
+                n = -n
+            if abs(n.cross(t).z) < 0.9:
+                continue
+            nv = max(1, int((largo - 1.6) // 2.7) + 1)
+            paso = largo / nv
+            puerta = rnd.randrange(nv) if largo >= 5.0 and rnd.random() < 0.55 else -1
+            for i in range(nv):
+                pos = a + t * ((i + 0.5) * paso)
+                z0 = cota_suelo(pos.x + n.x * 1.0, pos.y + n.y * 1.0)
+                base_c = Vector((pos.x, pos.y, 0.0))
+                if (math.floor(pos.x / LADO), math.floor(pos.y / LADO)) in junto_a_zona:
+                    cuenta["junto_a_zona"] += 1                 # pared cortada junto a un edificio singular: sin ventanas
+                    continue
+                if todo.ray_cast(Vector((pos.x, pos.y, z0 + 1.5)) + n * 0.12, n, 0.8)[0] is not None:
+                    continue                                    # hay otro edificio pegado: medianera
+                if i == puerta and zt - z0 > 3.0 and z0 > zb - 0.6:
+                    for jx in (-1, 1):
+                        caja("granito", base_c + t * (jx * 0.69) + up * (z0 + 1.2) + n * 0.02, t, n, up, 0.18, 0.16, 2.4)
+                    caja("granito", base_c + up * (z0 + 2.4) + n * 0.02, t, n, up, 1.56, 0.16, 0.2)
+                    caja("madera", base_c + up * (z0 + 1.1) + n * 0.01, t, n, up, 1.2, 0.07, 2.2)
+                    cuenta["puertas"] += 1
+                    continue
+                for piso in range(0, 4):
+                    cz = z0 + (1.0 if piso == 0 else 0.9 + 3.2 * piso) + (0.6 if piso == 0 else 0.72)
+                    alto = 1.2 if piso == 0 else 1.45
+                    if cz + alto / 2 > zt - 0.45:
+                        break
+                    ancho = 0.8 if piso == 0 else 0.95
+                    c = base_c + up * cz
+                    caja("vidrio", c + n * 0.05, t, n, up, ancho, 0.02, alto)
+                    for jx in (-1, 1):
+                        caja("granito", c + t * (jx * (ancho / 2 + 0.07)), t, n, up, 0.14, 0.12, alto + 0.2)
+                    caja("granito", c + up * (alto / 2 + 0.1), t, n, up, ancho + 0.5, 0.14, 0.18)
+                    caja("granito", c - up * (alto / 2 + 0.07), t, n, up, ancho + 0.36, 0.17, 0.1)
+                    if piso == 0:
+                        for k in range(-2, 3):
+                            caja("hierro", c + t * (k * ancho / 5) + n * 0.07, t, n, up, 0.025, 0.025, alto)
+                        caja("hierro", c + n * 0.07, t, n, up, ancho, 0.025, 0.03)
+                    cuenta["ventanas"] += 1
+    objs = []
+    for clave, (V, F) in geo.items():
+        if not F:
+            continue
+        me = bpy.data.meshes.new(f"Fachadas_vidrio_{clave}")
+        me.from_pydata(V, [], F)
+        me.update()
+        me.materials.append(mats[clave])
+        o = bpy.data.objects.new(f"Fachadas_vidrio_{clave}", me)
+        bpy.data.collections["SanJorge_plaza"].objects.link(o)
+        objs.append(o)
+    print("FACHADAS:", cuenta, {k: len(F) for k, (V, F) in geo.items()})
+
+
+_fachadas()
 
 zonas = []
 for zona in ZONAS:
@@ -862,6 +1067,131 @@ for zona in ZONAS:
         zonas.append(nuevo)
 exportar(zonas, "V6_Zonas.fbx")
 json.dump({"materials": list(materiales.values())}, open(ARTE / "v6_materiales.json", "w"), indent=1)
+
+# ---------------------------------------------------------------- inventario de edificios reconstruidos frente a la trama (2026-12-15)
+# Compara la huella (celdas de 0,5 m a mas de 2 m sobre el suelo) de cada edificio reconstruido con la trama urbana del
+# levantamiento municipal (volumenes de la V6 antes de recortar). Para cada uno busca el desplazamiento (+-10 m) que mas huella
+# mete dentro de la trama: si es grande y mejora mucho, el edificio esta mal colocado. Salida: Reports/QA/inventario_edificios.*
+def _inventario():
+    LADO_I = 0.5
+
+    def muestrear(tris, solo_techos=False, piso=None):
+        celdas = set()
+        for a_, b_, c_ in tris:
+            n_ = (b_ - a_).cross(c_ - a_)
+            if solo_techos and (n_.length < 1e-9 or n_.z / n_.length < 0.9):
+                continue
+            k = int(min(200, max(1, math.ceil(max((a_ - b_).length, (b_ - c_).length, (c_ - a_).length) / (LADO_I * 0.5)))))
+            for i in range(k + 1):
+                for j in range(k + 1 - i):
+                    q = a_ + (b_ - a_) * (i / k) + (c_ - a_) * (j / k)
+                    ce = (math.floor(q.x / LADO_I), math.floor(q.y / LADO_I))
+                    if piso is not None:
+                        if ce not in piso:
+                            piso[ce] = cota_suelo((ce[0] + 0.5) * LADO_I - DX, (ce[1] + 0.5) * LADO_I - DY) + DZ
+                        if q.z < piso[ce] + 2.0:
+                            continue
+                    celdas.add(ce)
+        return celdas
+
+    trama = set()
+    # Trama completa del levantamiento (Caceres.obj tal cual, tambien los volumenes que luego quitan las zonas).
+    todos = [(n_, o_["mat"] == "Muralla", *del_obj(n_)) for n_, o_ in objetos.items() if o_["mat"] not in ("Terreno", "Agua", "Muralla")]
+    for nombre_, muro_, vs_, cs_ in todos:
+        tris = []
+        for f_ in cs_:
+            p_ = [vs_[i_] + D for i_ in f_]
+            tris += [(p_[0], p_[k], p_[k + 1]) for k in range(1, len(p_) - 1)]
+        trama |= muestrear(tris, solo_techos=True)
+    tx0 = min(c[0] for c in trama) - 60
+    ty0 = min(c[1] for c in trama) - 60
+    T = np.zeros((max(c[0] for c in trama) + 61 - tx0, max(c[1] for c in trama) + 61 - ty0), bool)
+    for c in trama:
+        T[c[0] - tx0, c[1] - ty0] = True
+
+    grupos = defaultdict(list)
+    for o in zonas:
+        zona_, _, resto_ = o.name.partition("__")
+        if "hiedra" in o.name or o.name.startswith("SanJorge_plaza__Fachadas"):
+            continue
+        if zona_ == "SanJorge_plaza":
+            clave = "SanJorge_plaza/Iglesia" if resto_.split(".")[0] in IGLESIA_NUEVA_NOMBRES else \
+                    "SanJorge_plaza/Casa_torre" if "casa_torre" in resto_ else "SanJorge_plaza/Terraza_y_escaleras"
+        else:
+            clave = zona_
+        grupos[clave].append(o)
+
+    filas, pintar, candidatos = [], {}, {}
+    piso = {}
+    for clave, objs in sorted(grupos.items()):
+        tris = []
+        for o in objs:
+            o.data.calc_loop_triangles()
+            W = [o.matrix_world @ v.co for v in o.data.vertices]
+            tris += [(W[t.vertices[0]], W[t.vertices[1]], W[t.vertices[2]]) for t in o.data.loop_triangles]
+        celdas = muestrear(tris, piso=piso)
+        if not celdas:
+            continue
+        arr = np.array(sorted(celdas))
+        def dentro(sx, sy):
+            xs, ys = arr[:, 0] + sx - tx0, arr[:, 1] + sy - ty0
+            ok = (xs >= 0) & (ys >= 0) & (xs < T.shape[0]) & (ys < T.shape[1])
+            return int(T[xs[ok], ys[ok]].sum())
+        base = dentro(0, 0)
+        mejor = max(((dentro(sx, sy), sx, sy) for sx in range(-40, 41) for sy in range(-40, 41)),
+                    key=lambda r: r[0] - 2.0 * math.hypot(r[1], r[2]))          # +-20 m; cada metro de desplazamiento cuesta 4 celdas
+        cx_, cy_ = arr[:, 0].mean() * LADO_I, arr[:, 1].mean() * LADO_I
+        filas.append((clave, round(726094.0 + cx_, 1), round(4372732.0 + cy_, 1), round(len(arr) * LADO_I ** 2),
+                      round(100 * (1 - base / len(arr)), 1), mejor[1] * LADO_I, mejor[2] * LADO_I,
+                      round(100 * (1 - mejor[0] / len(arr)), 1)))
+        pintar[clave] = arr
+        candidatos[clave] = (mejor[1] * LADO_I, mejor[2] * LADO_I)
+    sal = QAZRIX / "Reports" / "QA"
+    sal.mkdir(parents=True, exist_ok=True)
+    with open(sal / "inventario_edificios.csv", "w", encoding="utf-8") as f:
+        f.write("edificio;UTM_E;UTM_N;huella_m2;pct_fuera_de_trama;mejor_dx_m;mejor_dy_m;pct_fuera_tras_mover\n")
+        for r in filas:
+            f.write(";".join(str(v) for v in r) + "\n")
+    for r in filas:
+        print("INVENTARIO", r)
+    (QAZRIX / "Research" / "Derived").mkdir(parents=True, exist_ok=True)
+    json.dump(candidatos, open(QAZRIX / "Research" / "Derived" / "ajustes_trama_candidatos.json", "w", encoding="utf-8"), indent=1)
+
+    def png(nombre, x0m, x1m, y0m, y1m, px=2):
+        w, h = int((x1m - x0m) * px), int((y1m - y0m) * px)
+        img = np.zeros((h, w, 4), np.float32)
+        img[...] = (0.08, 0.08, 0.10, 1)
+        gx, gy = np.meshgrid(np.arange(w), np.arange(h))
+        ce_x = ((x0m + gx / px) / LADO_I).astype(int) - tx0
+        ce_y = ((y0m + gy / px) / LADO_I).astype(int) - ty0
+        ok = (ce_x >= 0) & (ce_y >= 0) & (ce_x < T.shape[0]) & (ce_y < T.shape[1])
+        t = np.zeros((h, w), bool)
+        t[ok] = T[ce_x[ok], ce_y[ok]]
+        img[t] = (0.55, 0.55, 0.55, 1)
+        for clave, arr in pintar.items():
+            rnd = random.Random(zlib.crc32(clave.encode()))
+            col = (0.3 + 0.7 * rnd.random(), 0.3 + 0.7 * rnd.random(), 0.3 + 0.7 * rnd.random(), 1)
+            for cx, cy in arr:
+                px0, py0 = int((cx * LADO_I - x0m) * px), int((cy * LADO_I - y0m) * px)
+                if 0 <= px0 < w - 1 and 0 <= py0 < h - 1:
+                    img[py0:py0 + 2, px0:px0 + 2] = col
+        im = bpy.data.images.new(nombre, w, h, alpha=False)
+        im.pixels.foreach_set(img.ravel())
+        im.filepath_raw = str(sal / f"{nombre}.png")
+        im.file_format = "PNG"
+        im.save()
+        bpy.data.images.remove(im)
+
+    png("inventario_plano_ciudad", -54.0, 246.0, -174.0, 161.0, 2)      # Unity x, y (norte): toda la ciudad
+    png("inventario_plano_san_jorge", 50.0, 200.0, -120.0, -10.0, 4)
+
+
+IGLESIA_NUEVA_NOMBRES = {"SJ_campanas", "SJ_yugos", "SJ_chapitel_E_musgo", "SJ_chapitel_O_musgo", "SJ_crucero_cal", "SJ_crucero_teja",
+                         "SJ_cruces_torres_hierro", "SJ_cruz_pinon_liso", "SJ_fachada_central", "SJ_nave", "SJ_nave_cal", "SJ_nave_piedra",
+                         "SJ_nave_tejado_teja", "SJ_pinon", "SJ_portada_liso", "SJ_puerta_madera", "SJ_rejas_fachada_hierro",
+                         "SJ_rejas_torres_hierro", "SJ_santo", "SJ_torre_E", "SJ_torre_E_cal", "SJ_torre_E_piedra", "SJ_torre_O",
+                         "SJ_torre_O_cal", "SJ_torre_O_piedra", "SJ_vidrio_vidrio"}
+_inventario()
 
 print("V6 EXPORTADA: edificios", sum(not v[1] for v in volumenes), "muralla", sum(v[1] for v in volumenes),
       "quitados por zonas", quitados, "huellas", len(partes), "celdas de zonas", len(ocupadas),

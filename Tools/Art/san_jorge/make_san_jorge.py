@@ -94,7 +94,7 @@ def con_textura(nombre, archivo, metros, tinte=(1, 1, 1), rug=0.9):
 
 
 M = {
-    "cal": con_textura("SJ_cal_blanca", "cal_color.png", 2.5),
+    "cal": None,                                          # sin cal: piedra al desnudo (peticion de Jorge, 2026-12-15); se enlaza abajo
     "piedra": con_textura("SJ_silleria", "silleria_color.png", 3.0, (1.35, 1.2, 0.95)),
     "mamp": con_textura("SJ_mamposteria", "mamposteria_color.png", 6.0, (1.7, 1.45, 1.15)),
     "liso": con_textura("SJ_granito_liso", "granito_liso_color.png", 1.6, (1.45, 1.3, 1.02)),
@@ -109,6 +109,7 @@ M = {
     "bronce": liso("SJ_bronce", (0.07, 0.075, 0.06), 0.5, 0.45),
     "patina": sj13_estatua.material_patina(),
 }
+M["cal"] = con_textura("SJ_mamposteria_iglesia", "mamposteria_color.png", 6.0, (2.15, 1.85, 1.45))   # mamposteria vista, mas clara que la de los muros
 
 
 # --- piezas: un bmesh por (grupo, material) -------------------------------------------------------------
@@ -264,7 +265,9 @@ for s, lado in ((-1, "E"), (1, "O")):
     hueco(cuerpo, [(x0 + 0.8, Z_CAMPANAS + 0.4), (x1 - 0.8, Z_CAMPANAS + 0.4), (x1 - 0.8, Z_TORRE - 0.5),
                    (x0 + 0.8, Z_TORRE - 0.5)], 0.8, T_PROF - 0.8)
     hueco(cuerpo, perfil_arco(cx, ANCHO_VANO, Z_ANTEPECHO, Z_ARRANQUE), -0.2, T_PROF + 0.2)
-    hueco(cuerpo, perfil_arco(cy, ANCHO_VANO, Z_ANTEPECHO, Z_ARRANQUE), x0 - 0.2, x1 + 0.2, "x")
+    # En las caras laterales el campanario tiene dos arcos gemelos (foto de la cubierta, Juntaex 2025); en la fachada, uno.
+    for dy in (-1.25, 1.25):
+        hueco(cuerpo, perfil_arco(cy + dy, ANCHO_VANO * 0.72, Z_ANTEPECHO, Z_ARRANQUE - 0.1), x0 - 0.2, x1 + 0.2, "x")
 
     g = f"torre_{lado}"
     cono("campana", "bronce", cx, cy, 25.0, 25.9, 0.5, 0.22, 20)
@@ -277,10 +280,11 @@ for s, lado in ((-1, "E"), (1, "O")):
     xf = s * T_FUERA
     for dx in (-1.1, 1.1):
         caja(g, "cal", cx + dx - 0.16, cx + dx + 0.16, -0.1, 0.02, Z_CAMPANAS, Z_TORRE - 0.35)
-        caja(g, "cal", xf - s * 0.02, xf + s * 0.1, cy + dx - 0.16, cy + dx + 0.16, Z_CAMPANAS, Z_TORRE - 0.35)
+    caja(g, "cal", xf - s * 0.02, xf + s * 0.1, cy - 0.3, cy + 0.3, Z_CAMPANAS, Z_TORRE - 0.35)   # pilar entre los arcos gemelos
     caja(g, "piedra", cx - 0.75, cx + 0.75, -0.14, 0.1, Z_ANTEPECHO - 0.2, Z_ANTEPECHO)
     for x in (x0, x1):
-        caja(g, "piedra", x - 0.14, x + 0.14, cy - 0.75, cy + 0.75, Z_ANTEPECHO - 0.2, Z_ANTEPECHO)
+        for dy in (-1.25, 1.25):
+            caja(g, "piedra", x - 0.14, x + 0.14, cy + dy - 0.55, cy + dy + 0.55, Z_ANTEPECHO - 0.2, Z_ANTEPECHO)
     for k in range(-2, 3):                                           # rejilla del vano
         barra("rejas_torres", "hierro", (cx + k * 0.22, 0.12, Z_ANTEPECHO), (cx + k * 0.22, 0.12, Z_ARRANQUE + 0.45), 0.015)
     # esquinales de granito: sillares alternos largo/corto en las cuatro aristas
@@ -297,7 +301,7 @@ for s, lado in ((-1, "E"), (1, "O")):
     for z in (13.5, 17.2, 20.8):                                     # tres ventanillas, hacia la esquina exterior
         vano_pequeno(g, s * 9.15, z)
     # chapitel: piramide enfoscada con musgo, bola, cruz de hierro y bastidores de las cigüeñas
-    punta = Z_TORRE + 5.6
+    punta = Z_TORRE + 4.2
     cono(f"chapitel_{lado}", "musgo", cx, cy, Z_TORRE, punta, (T_FUERA - T_DENTRO - 0.5) / math.sqrt(2), 0.12, 4,
          math.pi / 4)
     bola(g, "piedra", cx, cy, punta + 0.12, 0.2)
@@ -738,6 +742,27 @@ for o in meshes:
 
 if os.environ.get("SJ_BLEND"):          # copia para revisar en Blender, antes de girar para Unity
     bpy.ops.wm.save_as_mainfile(filepath=os.environ["SJ_BLEND"])
+
+# Solo la iglesia (sin terraza, escaleras, plaza ni cipres), para sustituir la de la malla V6 en Z01 (export_v6.py).
+# Uso: SJ_IGLESIA=ruta.blend blender -b --factory-startup -P make_san_jorge.py
+if os.environ.get("SJ_IGLESIA"):
+    IGLESIA = {"SJ_campanas", "SJ_yugos", "SJ_chapitel_E_musgo", "SJ_chapitel_O_musgo", "SJ_crucero_cal", "SJ_crucero_teja",
+               "SJ_cruces_torres_hierro", "SJ_cruz_pinon_liso", "SJ_fachada_central", "SJ_nave", "SJ_nave_cal", "SJ_nave_piedra",
+               "SJ_nave_tejado_teja", "SJ_pinon", "SJ_portada_liso", "SJ_puerta_madera", "SJ_rejas_fachada_hierro",
+               "SJ_rejas_torres_hierro", "SJ_santo", "SJ_torre_E", "SJ_torre_E_cal", "SJ_torre_E_piedra", "SJ_torre_O",
+               "SJ_torre_O_cal", "SJ_torre_O_piedra", "SJ_vidrio_vidrio"}
+    for o in list(escena.objects):
+        if o.name not in IGLESIA:
+            bpy.data.objects.remove(o)
+    vidrio = escena.objects["SJ_vidrio_vidrio"]                   # sin los cristales de los faroles de la hornacina (y < -5)
+    bmv = bmesh.new()
+    bmv.from_mesh(vidrio.data)
+    bmesh.ops.delete(bmv, geom=[f for f in bmv.faces if all(v.co.y < -5.0 for v in f.verts)], context="FACES")
+    bmv.to_mesh(vidrio.data)
+    bmv.free()
+    bpy.ops.wm.save_as_mainfile(filepath=os.environ["SJ_IGLESIA"])
+    print("OK IGLESIA", os.environ["SJ_IGLESIA"], len(escena.objects), "objetos")
+    sys.exit(0)
 
 # --- FBX -------------------------------------------------------------------------------------------------
 ARTE.mkdir(parents=True, exist_ok=True)

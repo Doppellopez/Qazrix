@@ -749,6 +749,77 @@ namespace Qazrix.Tests.PlayMode
             }
         }
 
+        /// <summary>Al bajar al pasadizo y morir allí, el jugador reaparece en el pasadizo y no en el punto de salida; y lo mismo en la huerta.</summary>
+        [UnityTest]
+        public IEnumerator DyingInThePassage_RespawnsFurtherOn_NotAtTheStart()
+        {
+            yield return LoadScene();
+            var interactor = _player.GetComponent<Qazrix.Gameplay.PlayerInteractor>();
+            Vector3 spawn = _player.transform.position;
+            Assert.AreEqual(string.Empty, _player.CheckpointLabel, "al empezar reaparece en el inicio");
+            Qazrix.Gameplay.PassageStairs Find(string name) => GameObject.Find(name).GetComponent<Qazrix.Gameplay.PassageStairs>();
+
+            foreach (var step in new[] { ("Trampilla_alcazar", "Pasadizo"), ("Escalera_huerta", "Huerta del tesoro") })
+            {
+                var stairs = Find(step.Item1);
+                Assert.AreEqual(step.Item2, stairs.Checkpoint, $"{step.Item1} fija el punto de reaparición");
+                stairs.Interact(interactor);
+                yield return new WaitForSeconds(2.5f);   // fundido y llegada
+                Assert.AreEqual(step.Item2, _player.CheckpointLabel);
+                Vector3 arrived = _player.transform.position;
+                Assert.Greater(Vector3.Distance(arrived, spawn), 50f, "ya no está en el inicio");
+
+                _player.Die(arrived - _player.transform.forward);
+                float limit = Time.time + 15f;
+                while (_player.IsDead && Time.time < limit) yield return null;
+                for (int i = 0; i < 5; i++) yield return null;
+                Assert.IsFalse(_player.IsDead, "ha reaparecido");
+                Assert.Less(Vector3.Distance(_player.transform.position, arrived), 1.5f, $"reaparece en «{step.Item2}», no en el inicio");
+                Assert.Greater(Vector3.Distance(_player.transform.position, spawn), 50f);
+            }
+        }
+
+        /// <summary>
+        /// Fotogramas de un paseo por el pasadizo para ver las antorchas (el vídeo se monta fuera, con ffmpeg). Solo corre con la
+        /// variable QAZRIX_FRAMES apuntando a una carpeta: 25 fotogramas por segundo, sin panel de ayuda.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ThePassageTorches_RecordAWalk()
+        {
+            string folder = System.Environment.GetEnvironmentVariable("QAZRIX_FRAMES");
+            if (string.IsNullOrEmpty(folder)) Assert.Ignore("Sin QAZRIX_FRAMES no se graba nada.");
+            Directory.CreateDirectory(folder);
+            yield return LoadScene();
+            var tunnel = Object.FindFirstObjectByType<Qazrix.Gameplay.PassageTunnel>();
+            for (int i = 0; i < 20 && !tunnel.Built; i++) yield return null;
+            Assert.IsTrue(tunnel.Built);
+
+            var hud = Object.FindFirstObjectByType<PrototypeHud>();
+            if (hud != null)
+                typeof(PrototypeHud).GetField("visible", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.SetValue(hud, false);
+
+            Vector2 a = tunnel.Route[0], b = tunnel.Route[1];
+            Vector2 dir = (b - a).normalized;
+            Quaternion facing = Quaternion.LookRotation(new Vector3(dir.x, 0f, dir.y), Vector3.up);
+            float metres = 3f;
+            Vector2 start = a + dir * metres;
+            _player.TeleportTo(new Vector3(start.x, Qazrix.Gameplay.PassageTunnel.FloorY + 0.3f, start.y), facing);
+            yield return new WaitForSeconds(1f);
+
+            const int frames = 350;
+            Time.captureFramerate = 25;
+            for (int i = 0; i < frames; i++)
+            {
+                metres += 4f * 0.04f;
+                Vector2 p = a + dir * metres;
+                _player.TeleportTo(new Vector3(p.x, Qazrix.Gameplay.PassageTunnel.FloorY + 0.1f, p.y), facing);
+                yield return new WaitForEndOfFrame();
+                ScreenCapture.CaptureScreenshot(Path.Combine(folder, $"f_{i:0000}.png"));
+            }
+            yield return null;
+            Time.captureFramerate = 0;
+        }
+
         [UnityTest]
         public IEnumerator TheAlcazarPassage_RunsUnderTheWall_AndLeadsToTheTreasureOrchard()
         {
@@ -787,6 +858,32 @@ namespace Qazrix.Tests.PlayMode
             ScreenCapture.CaptureScreenshot("Reports/QA/play_pasadizo_inicio.png");
             yield return null;
             yield return null;
+
+            // Las llamas de las antorchas se mueven: su tamaño cambia con el tiempo.
+            var flames = tube.GetComponentsInChildren<Qazrix.Gameplay.TorchFlicker>();
+            Assert.Greater(flames.Length, 10, "hay antorchas con llama viva a lo largo del tubo");
+            var heights = new System.Collections.Generic.HashSet<float>();
+            for (int i = 0; i < 30; i++)
+            {
+                heights.Add(Mathf.Round(flames[0].transform.localScale.y * 1000f));
+                yield return null;
+            }
+            Assert.Greater(heights.Count, 5, "la llama cambia de tamaño");
+
+            // La luz depende de la llama: va pegada a ella y alumbra más cuanto más alta está.
+            Light torchLight = flames[0].Light;
+            Assert.IsNotNull(torchLight, "la llama tiene su luz");
+            float lowH = float.MaxValue, highH = float.MinValue, lowI = 0f, highI = 0f;
+            for (int i = 0; i < 90; i++)
+            {
+                yield return null;
+                float h = flames[0].transform.localScale.y;
+                Assert.Less(Vector3.Distance(torchLight.transform.position, flames[0].transform.position), 0.3f, "la luz sigue a la llama");
+                if (h < lowH) { lowH = h; lowI = torchLight.intensity; }
+                if (h > highH) { highH = h; highI = torchLight.intensity; }
+            }
+            Assert.Greater(highH, lowH, "la llama sube y baja");
+            Assert.Greater(highI, lowI, "con la llama alta la luz es más fuerte que con la baja");
 
             // El tubo aguanta al jugador en toda su longitud: a lo largo del eje, en la curva bajo la muralla y al final.
             Vector2 a = tunnel.Route[0], b = tunnel.Route[1], c = tunnel.Route[2];

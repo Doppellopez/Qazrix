@@ -88,6 +88,9 @@ namespace Qazrix.Gameplay
                 var city = FindFirstObjectByType<Qazrix.World.CityBlocks>();
                 if (city != null && city.Doors.Count > 0) alcazar = new Vector2((float)city.Doors[0].X, (float)city.Doors[0].Z);
                 _player.Inventory.Add(KeyItemId, "Llave", 1, true, alcazar.x, alcazar.y);
+                // Con la llave guardada, si lo atrapan reaparece aquí y no en el punto de salida.
+                var body = _player.GetComponent<Qazrix.Prototype.PrototypePlayerController>();
+                if (body != null) body.SetCheckpoint(_player.transform.position, _player.transform.rotation, "Con la llave");
                 MapPanel map = FindFirstObjectByType<MapPanel>();
                 if (map != null) map.AddMark(new Vector3(alcazar.x, 0f, alcazar.y));
             }

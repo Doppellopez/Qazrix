@@ -1,0 +1,74 @@
+{
+ "Arco_Estrella": [
+  20.0,
+  -15.5
+ ],
+ "Concatedral_detallada": [
+  0.5,
+  0.0
+ ],
+ "Convento_Jeronimas": [
+  0.0,
+  0.5
+ ],
+ "Golfines_Abajo": [
+  -17.5,
+  9.5
+ ],
+ "Golfines_Arriba": [
+  -0.5,
+  -2.0
+ ],
+ "Iglesia_San_Mateo": [
+  0.0,
+  0.0
+ ],
+ "Iglesia_San_Pablo": [
+  4.5,
+  -4.0
+ ],
+ "Palacio_Carvajal": [
+  -14.0,
+  11.5
+ ],
+ "Palacio_Ciguenas": [
+  0.0,
+  0.0
+ ],
+ "Palacio_Mayoralgo": [
+  0.0,
+  0.0
+ ],
+ "Palacio_Veletas": [
+  -3.5,
+  1.0
+ ],
+ "Puerta_Coria": [
+  -3.0,
+  -3.5
+ ],
+ "Roca_Pozos": [
+  -20.0,
+  20.0
+ ],
+ "SanJorge_plaza/Casa_torre": [
+  0.5,
+  0.5
+ ],
+ "SanJorge_plaza/Iglesia": [
+  0.0,
+  -0.5
+ ],
+ "SanJorge_plaza/Terraza_y_escaleras": [
+  7.5,
+  20.0
+ ],
+ "Torre_Espaderos": [
+  -3.0,
+  -1.0
+ ],
+ "Torre_Sande": [
+  15.5,
+  -5.5
+ ]
+}

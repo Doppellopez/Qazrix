@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Qazrix.Gameplay;
@@ -57,6 +58,8 @@ namespace Qazrix.EditorTools
                 MakeClimbable(filter.gameObject);
                 colliders++;
             }
+            Physics.SyncTransforms();
+            AddStairFoot(zones, groundCollider);
             Physics.SyncTransforms();
 
             GameObject buildings = Import("V6_Edificios.fbx", ("V6_edificio", building));
@@ -178,6 +181,149 @@ namespace Qazrix.EditorTools
             }
             catch (Exception e) { Debug.LogException(e); code = 1; }
             EditorApplication.Exit(code);
+        }
+
+        public const string StairsPiece = "Arco_Estrella__AE_escalinata";
+        public const string StairFootName = "Arco_Estrella__AE_escalinata_arranque";
+        private const string StairFootMeshPath = Folder + "/V6_escalinata_arranque.asset";
+
+        [MenuItem("Qazrix/Mapa/Arreglar el arranque de la escalinata del Arco de la Estrella", priority = 41)]
+        public static void StairFootFromMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            ApplyStairFoot();
+        }
+
+        /// <summary>-executeMethod Qazrix.EditorTools.V6CityBuilder.StairFootBatch: añade el arranque a la escena Z01 sin rehacerla.</summary>
+        public static void StairFootBatch()
+        {
+            int code = 0;
+            try { ApplyStairFoot(); }
+            catch (Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
+        private static void ApplyStairFoot()
+        {
+            EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+            GameObject zones = GameObject.Find(ZonesName);
+            GameObject terrain = GameObject.Find(TerrainName);
+            if (zones == null || terrain == null) throw new InvalidOperationException("La escena Z01 no tiene V6_Zonas o V6_Terreno");
+            Collider ground = terrain.GetComponentInChildren<MeshCollider>();
+            Physics.SyncTransforms();
+            AddStairFoot(zones, ground);
+            EditorSceneManager.MarkSceneDirty(zones.scene);
+            EditorSceneManager.SaveOpenScenes();
+        }
+
+        /// <summary>
+        /// La escalinata del Arco de la Estrella se modeló con la plaza a -4,9 m (leída a ojo, 1-2 m de precisión) y en la V6 el
+        /// terreno real de la Plaza Mayor queda entre 0,4 y 1,3 m más abajo: el primer peldaño era un escalón de casi un metro y el
+        /// jugador (paso de 0,35 m) no podía subir. Prolonga la escalinata hacia la plaza con peldaños iguales (misma huella,
+        /// contrahuella y anchura) hasta que el último quede a menos de 0,3 m del suelo, y rellena bajo los peldaños originales
+        /// para que no quede hueco a la vista. Se puede repetir: quita el arranque anterior antes de crear el nuevo.
+        /// </summary>
+        private static int AddStairFoot(GameObject zones, Collider ground)
+        {
+            foreach (MeshFilter old in zones.GetComponentsInChildren<MeshFilter>(true).Where(f => f.name == StairFootName).ToArray())
+                UnityEngine.Object.DestroyImmediate(old.gameObject);
+            MeshFilter stairs = zones.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(f => f.name == StairsPiece);
+            if (stairs == null || ground == null)
+            {
+                Debug.LogWarning("[Qazrix] Sin escalinata del Arco de la Estrella o sin terreno: no se añade el arranque");
+                return 0;
+            }
+
+            Vector3[] world = stairs.sharedMesh.vertices.Select(v => stairs.transform.TransformPoint(v)).ToArray();
+            float[] levels = world.Select(p => Mathf.Round(p.y * 100f) / 100f).Distinct().OrderBy(y => y).ToArray();
+            if (levels.Length < 4) throw new InvalidOperationException($"{StairsPiece}: {levels.Length} alturas, se esperaban peldaños");
+            float baseY = levels[0], lowTop = levels[1], topY = levels[levels.Length - 1], riser = (topY - lowTop) / (levels.Length - 2);
+            Vector3[] AtLevel(float y) => world.Where(p => Mathf.Abs(p.y - y) < 0.02f).ToArray();
+            Vector3 Centre(Vector3[] ps) => ps.Aggregate(Vector3.zero, (a, b) => a + b) / ps.Length;
+
+            Vector3[] lowStep = AtLevel(lowTop);
+            Vector3 down = Vector3.ProjectOnPlane(Centre(lowStep) - Centre(AtLevel(topY)), Vector3.up).normalized; // hacia la plaza
+            Vector3 side = Vector3.Cross(Vector3.up, down).normalized;
+            float front = lowStep.Max(p => Vector3.Dot(p, down));
+            float tread = front - lowStep.Min(p => Vector3.Dot(p, down));
+            float back = world.Min(p => Vector3.Dot(p, down));
+            float w0 = lowStep.Min(p => Vector3.Dot(p, side)), w1 = lowStep.Max(p => Vector3.Dot(p, side));
+            Vector3 At(float along, float across, float y) => down * along + side * across + Vector3.up * y;
+
+            float GroundAt(float along, float across)
+            {
+                var ray = new Ray(At(along, across, topY + 50f), Vector3.down);
+                return ground.Raycast(ray, out RaycastHit hit, 200f) ? hit.point.y : float.NaN;
+            }
+
+            var steps = new List<(float a0, float a1, float top)>();
+            float lowestGround = baseY, stepTop = lowTop;
+            for (int i = 1; i <= 24; i++)
+            {
+                float a0 = front + (i - 1) * tread, a1 = front + i * tread, lowest = float.MaxValue;
+                foreach (float a in new[] { a0, a1, a1 + 0.4f })
+                    for (int k = 0; k <= 4; k++)
+                    {
+                        float g = GroundAt(a, Mathf.Lerp(w0, w1, k / 4f));
+                        if (!float.IsNaN(g)) lowest = Mathf.Min(lowest, g);
+                    }
+                if (lowest == float.MaxValue || stepTop - lowest <= 0.3f) break; // desde el suelo ya se sube al último peldaño
+                stepTop -= riser;
+                steps.Add((a0, a1, stepTop));
+                lowestGround = Mathf.Min(lowestGround, lowest);
+            }
+
+            float bottom = lowestGround - 0.5f;
+            var vertices = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            void Box(float a0, float a1, float b0, float b1, float y0, float y1)
+            {
+                Vector3 P(int i) => At((i & 1) == 0 ? a0 : a1, (i & 2) == 0 ? b0 : b1, (i & 4) == 0 ? y0 : y1);
+                Quad(P(4), P(5), P(7), P(6), Vector3.up);
+                Quad(P(0), P(2), P(3), P(1), Vector3.down);
+                Quad(P(1), P(3), P(7), P(5), down);
+                Quad(P(0), P(4), P(6), P(2), -down);
+                Quad(P(2), P(6), P(7), P(3), side);
+                Quad(P(0), P(1), P(5), P(4), -side);
+            }
+            void Quad(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, Vector3 normal)
+            {
+                int first = vertices.Count;
+                foreach (Vector3 p in new[] { p0, p1, p2, p3 })
+                {
+                    vertices.Add(p);
+                    // la sillería del arco tiene 12,8 m por vuelta de UV
+                    Vector2 uv = Mathf.Abs(normal.y) > 0.5f ? new Vector2(Vector3.Dot(p, side), Vector3.Dot(p, down))
+                        : new Vector2(Mathf.Abs(Vector3.Dot(normal, down)) > 0.5f ? Vector3.Dot(p, side) : Vector3.Dot(p, down), p.y);
+                    uvs.Add(uv / 12.8f);
+                }
+                bool clockwise = Vector3.Dot(Vector3.Cross(p1 - p0, p2 - p0), normal) > 0f; // Unity: la cara visible gira en horario
+                triangles.AddRange(clockwise ? new[] { 0, 1, 2, 0, 2, 3 } : new[] { 0, 2, 1, 0, 3, 2 });
+                for (int t = triangles.Count - 6; t < triangles.Count; t++) triangles[t] += first;
+            }
+
+            foreach ((float a0, float a1, float top) in steps) Box(a0, a1, w0, w1, bottom, top);
+            Box(back, front, w0 - 0.5f, w1 + 0.5f, bottom, baseY); // bajo los peldaños originales y sus pretiles
+
+            var piece = new GameObject(StairFootName) { layer = stairs.gameObject.layer };
+            piece.transform.SetParent(stairs.transform.parent, false);
+            GameObjectUtility.SetStaticEditorFlags(piece, GameObjectUtility.GetStaticEditorFlags(stairs.gameObject));
+            var mesh = new Mesh { name = StairFootName };
+            mesh.SetVertices(vertices.Select(v => piece.transform.InverseTransformPoint(v)).ToList());
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
+            mesh.RecalculateBounds();
+            AssetDatabase.DeleteAsset(StairFootMeshPath);
+            AssetDatabase.CreateAsset(mesh, StairFootMeshPath);
+            piece.AddComponent<MeshFilter>().sharedMesh = mesh;
+            piece.AddComponent<MeshRenderer>().sharedMaterials = stairs.GetComponent<MeshRenderer>().sharedMaterials.Take(1).ToArray();
+            piece.AddComponent<MeshCollider>().sharedMesh = mesh;
+            Debug.Log($"[Qazrix] Escalinata del Arco de la Estrella: {steps.Count} peldaños de arranque ({riser:0.000} x {tread:0.00} m), " +
+                      $"el último a {stepTop:0.00} m; suelo más bajo bajo ellos {lowestGround:0.00} m");
+            return steps.Count;
         }
 
         /// <summary>

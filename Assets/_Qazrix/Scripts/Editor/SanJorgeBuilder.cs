@@ -44,7 +44,7 @@ namespace Qazrix.EditorTools
             new Surface { Material = "SJ_teja", Texture = "teja_color.png", Color = Color.white, Smoothness = 0.15f },
             new Surface { Material = "SJ_puerta", Texture = "madera_color.png", Color = Color.white, Smoothness = 0.2f },
             new Surface { Material = PavingMaterialName, Texture = "granito_plaza_color.png", Color = new Color(1.08f, 1.04f, 0.97f), Smoothness = 0.1f },
-            new Surface { Material = "SJ_chapitel", Color = new Color(0.40f, 0.35f, 0.17f), Smoothness = 0.05f },
+            new Surface { Material = "SJ_chapitel", Color = new Color(0.50f, 0.46f, 0.38f), Smoothness = 0.05f },
             new Surface { Material = "SJ_vidrio_oscuro", Color = new Color(0.03f, 0.04f, 0.05f), Smoothness = 0.85f },
             new Surface { Material = "SJ_hierro", Color = new Color(0.02f, 0.02f, 0.02f), Smoothness = 0.4f, Metallic = 0.7f },
             new Surface { Material = "SJ_bronce_patina", Color = new Color(0.12f, 0.17f, 0.13f), Smoothness = 0.5f, Metallic = 0.5f },

@@ -242,15 +242,15 @@
   },
   {
    "name": "SJ_granito_plaza",
-   "texture": "texturas_enlosado_grande_color.jpg",
+   "texture": "texturas_losas_granito_color.jpg",
    "color": [
-    1.0596,
-    0.9792,
-    0.8419
+    0.95,
+    0.94,
+    0.92
    ],
    "box": 0.3333333432674408,
    "smooth": 0.08,
-   "normal": ""
+   "normal": "texturas_losas_granito_normal.jpg"
   },
   {
    "name": "SJ_hierro",
@@ -259,18 +259,6 @@
     0.1517,
     0.1517,
     0.1517
-   ],
-   "box": 0.0,
-   "smooth": 0.08,
-   "normal": ""
-  },
-  {
-   "name": "SJ_bronce",
-   "texture": "",
-   "color": [
-    0.2934,
-    0.3035,
-    0.2717
    ],
    "box": 0.0,
    "smooth": 0.08,
@@ -325,42 +313,6 @@
    "normal": "cubiertas_teja_arabe_normal.png"
   },
   {
-   "name": "SJ_chapitel",
-   "texture": "",
-   "color": [
-    0.5064,
-    0.4845,
-    0.4731
-   ],
-   "box": 0.0,
-   "smooth": 0.08,
-   "normal": ""
-  },
-  {
-   "name": "SJ_cal_blanca",
-   "texture": "texturas_cal_grande_color.jpg",
-   "color": [
-    0.9794,
-    0.9796,
-    1.0068
-   ],
-   "box": 0.4000000059604645,
-   "smooth": 0.08,
-   "normal": ""
-  },
-  {
-   "name": "SJ_puerta",
-   "texture": "san_jorge_madera_color.png",
-   "color": [
-    1,
-    1,
-    1
-   ],
-   "box": 0.5,
-   "smooth": 0.08,
-   "normal": ""
-  },
-  {
    "name": "SJ_bronce_patina",
    "texture": "",
    "color": [
@@ -379,6 +331,162 @@
     0.5564,
     0.5064,
     0.4366
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_puerta.001",
+   "texture": "Textures_madera_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_vidrio_oscuro.001",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1718,
+    0.1897
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_silleria.001",
+   "texture": "Textures_silleria_color.png",
+   "color": [
+    1.1462,
+    1.0864,
+    0.977
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_mamposteria_iglesia",
+   "texture": "Textures_mamposteria_color.png",
+   "color": [
+    1.4161,
+    1.3226,
+    1.184
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_granito_liso",
+   "texture": "Textures_granito_liso_color.png",
+   "color": [
+    1.184,
+    1.1267,
+    1.009
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_hierro.001",
+   "texture": "",
+   "color": [
+    0.1517,
+    0.1517,
+    0.1517
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_teja.001",
+   "texture": "Textures_teja_color.png",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_chapitel.001",
+   "texture": "",
+   "color": [
+    0.4366,
+    0.3959,
+    0.2209
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJI_SJ_bronce.001",
+   "texture": "",
+   "color": [
+    0.2934,
+    0.3035,
+    0.2717
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJ_fachada_vidrio",
+   "texture": "",
+   "color": [
+    0.1718,
+    0.1964,
+    0.2348
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJ_fachada_granito",
+   "texture": "",
+   "color": [
+    0.6652,
+    0.6343,
+    0.5838
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJ_fachada_hierro",
+   "texture": "",
+   "color": [
+    0.1428,
+    0.1428,
+    0.1517
+   ],
+   "box": 0.0,
+   "smooth": 0.08,
+   "normal": ""
+  },
+  {
+   "name": "SJ_fachada_madera",
+   "texture": "",
+   "color": [
+    0.4492,
+    0.3227,
+    0.2348
    ],
    "box": 0.0,
    "smooth": 0.08,
@@ -458,15 +566,15 @@
   },
   {
    "name": "AE_suelo",
-   "texture": "texturas_enlosado_grande_color.jpg",
+   "texture": "texturas_losas_granito_color.jpg",
    "color": [
-    0.9129,
-    0.8508,
-    0.7597
+    0.95,
+    0.94,
+    0.92
    ],
    "box": 0.5,
    "smooth": 0.08,
-   "normal": ""
+   "normal": "texturas_losas_granito_normal.jpg"
   },
   {
    "name": "TS_mamposteria",

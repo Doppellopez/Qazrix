@@ -1,10 +1,10 @@
 # Build de Windows
 
-- Fecha: 2026-11-25 17:59
+- Fecha: 2026-12-15 17:49
 - Resultado: **Succeeded** · errores: 0 · avisos: 0
 - Unity: 6000.3.6f1 · juego: Qazrix v0.2
 - Plataforma: StandaloneWindows64 · opciones: ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, Development
-- Salida: `Builds/Windows/Qazrix.exe` · tamaño: 187,7 MB · duración: 25 s
+- Salida: `Builds/Windows/Qazrix.exe` · tamaño: 382,6 MB · duración: 36 s
 
 ## Escenas incluidas
 

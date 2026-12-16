@@ -387,6 +387,61 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: SJI_SJ_bronce.001
+    second: {fileID: 2100000, guid: ba1aac177e3718844a1220e9b4e3cccb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_cal_blanca.001
+    second: {fileID: 2100000, guid: 878f433eec14f5d448740916f63000f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_chapitel.001
+    second: {fileID: 2100000, guid: 0778666abee17cd4084a85d5d6dbd789, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_granito_liso
+    second: {fileID: 2100000, guid: 6e2fe3529922b6345ac2254dae3e9ebd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_hierro.001
+    second: {fileID: 2100000, guid: dd4f588c449891547bf17f8076ebe3d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_mamposteria.001
+    second: {fileID: 2100000, guid: cf6142a903ed3654ab5b421599e5679e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_mamposteria_iglesia
+    second: {fileID: 2100000, guid: 61cdfd6a1cfd47b40a996053a8c92285, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_puerta.001
+    second: {fileID: 2100000, guid: a61b7ef382ca9bb498fa3f3c21f64a95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_silleria.001
+    second: {fileID: 2100000, guid: 10e99411cd14dba43bc0b527c04b1ff1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_teja.001
+    second: {fileID: 2100000, guid: 19d3796aa36a263409124e37960253c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJI_SJ_vidrio_oscuro.001
+    second: {fileID: 2100000, guid: a288e29ca4968544c9d5411e17cdbbf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: SJ_bronce
     second: {fileID: 2100000, guid: 3ff9b0f2448497d4cbc7a6cf27757abc, type: 2}
   - first:
@@ -404,6 +459,26 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: SJ_chapitel
     second: {fileID: 2100000, guid: 21cc2e734e640b0449573df8ca5b4b71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_granito
+    second: {fileID: 2100000, guid: 00896ce5820e2df47bccc2d138b7b3dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_hierro
+    second: {fileID: 2100000, guid: 7be539fd81bd3824588e0298633ed95e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_madera
+    second: {fileID: 2100000, guid: 9b6904b02d6911e4eaa6735b3a43a21a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SJ_fachada_vidrio
+    second: {fileID: 2100000, guid: ae8c5736df3f4be4199f91e8ae92e0eb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -14,7 +14,7 @@ namespace Qazrix.Gameplay
     public sealed class PassageTunnel : MonoBehaviour
     {
         public const float FloorY = -90f;          // cota local del suelo: más abajo que cualquier punto del relieve de Z01
-        public const float LightEvery = 34f;       // m entre antorchas
+        public const float LightEvery = 20f;       // m entre antorchas
         public const float EndMargin = 2.5f;       // m de pasadizo entre cada escalera y el final del tubo
 
         public const string TerrainName = "V6_terreno";
@@ -115,19 +115,19 @@ namespace Qazrix.Gameplay
 
             // Alcázar: trampilla en el suelo, a unos pasos de la puerta; baja al principio del tubo.
             MakeStairs("Trampilla_alcazar", AlcazarTrapdoor + Vector3.up * 0.09f, alongStart, new Vector3(1.4f, 0.1f, 1.1f),
-                "Bajar por la trampilla al pasadizo", tubeStart, alongStart, new Color(0.25f, 0.15f, 0.08f));
+                "Bajar por la trampilla al pasadizo", tubeStart, alongStart, new Color(0.25f, 0.15f, 0.08f), "Pasadizo");
             // Principio del tubo: escalera de mano contra el fondo; sube a la trampilla del alcázar.
             Vector3 startLadder = new Vector3(_route[0].x, FloorY, _route[0].y) + new Vector3(dirStart.x, 0f, dirStart.y) * 0.6f;
             MakeStairs("Escalera_alcazar", startLadder, alongStart, new Vector3(1.0f, 2.6f, 0.15f),
                 "Subir al alcázar", AlcazarTrapdoor + Vector3.up * 0.2f, Quaternion.LookRotation(new Vector3(-(float)door.NormalX, 0f, -(float)door.NormalZ), Vector3.up),
-                new Color(0.45f, 0.30f, 0.15f));
+                new Color(0.45f, 0.30f, 0.15f), "Alcázar");
             // Final del tubo: escalera de mano; sube a la huerta.
             Vector3 endLadder = new Vector3(_route[_route.Count - 1].x, FloorY, _route[_route.Count - 1].y) - new Vector3(dirEnd.x, 0f, dirEnd.y) * 0.6f;
             MakeStairs("Escalera_huerta", endLadder, alongEnd, new Vector3(1.0f, 2.6f, 0.15f),
-                "Subir a la huerta del tesoro", OrchardTrapdoor + Vector3.up * 0.2f, alongEnd, new Color(0.45f, 0.30f, 0.15f));
+                "Subir a la huerta del tesoro", OrchardTrapdoor + Vector3.up * 0.2f, alongEnd, new Color(0.45f, 0.30f, 0.15f), "Huerta del tesoro");
             // Huerta: trampilla en el suelo; baja al final del tubo, mirando hacia el alcázar.
             MakeStairs("Trampilla_huerta", OrchardTrapdoor, alongEnd, new Vector3(1.4f, 0.1f, 1.1f),
-                "Bajar al pasadizo", tubeEnd, Quaternion.LookRotation(new Vector3(-dirEnd.x, 0f, -dirEnd.y), Vector3.up), new Color(0.25f, 0.15f, 0.08f));
+                "Bajar al pasadizo", tubeEnd, Quaternion.LookRotation(new Vector3(-dirEnd.x, 0f, -dirEnd.y), Vector3.up), new Color(0.25f, 0.15f, 0.08f), "Pasadizo");
 
             MarkEntrance(door);
 
@@ -211,23 +211,42 @@ namespace Qazrix.Gameplay
 
         private void PlaceTorches(Transform parent, List<Vec2> plan)
         {
+            Material iron = Plain("Hierro_pasadizo", new Color(0.10f, 0.09f, 0.08f));
+            Material flame = Plain("Llama_pasadizo", new Color(1f, 0.55f, 0.10f));
+            flame.EnableKeyword("_EMISSION");
+            flame.SetColor("_EmissionColor", new Color(1f, 0.45f, 0.08f) * 4f);
             float walked = 0f, next = LightEvery * 0.5f;
+            int count = 0;
             for (int i = 0; i + 1 < plan.Count; i++)
             {
                 Vector2 a = new Vector2((float)plan[i].X, (float)plan[i].Z), b = new Vector2((float)plan[i + 1].X, (float)plan[i + 1].Z);
                 float segment = Vector2.Distance(a, b);
+                Vector2 dir = segment > 1e-4f ? (b - a) / segment : Vector2.up;
                 while (next <= walked + segment)
                 {
                     Vector2 p = Vector2.Lerp(a, b, (next - walked) / segment);
                     var go = new GameObject("Antorcha") { hideFlags = HideFlags.DontSave };
                     go.transform.SetParent(parent, false);
                     go.transform.position = new Vector3(p.x, FloorY + 2.4f, p.y);
-                    var light = go.AddComponent<Light>();
+                    // La luz cuelga de la llama: la sigue y su fuerza y su color dependen de cómo arde (ver TorchFlicker).
+                    var lightGo = new GameObject("Luz") { hideFlags = HideFlags.DontSave };
+                    lightGo.transform.SetParent(go.transform, false);
+                    var light = lightGo.AddComponent<Light>();
                     light.type = LightType.Point;
                     light.color = new Color(1f, 0.72f, 0.42f);
-                    light.range = 16f;
-                    light.intensity = 2.2f;
+                    light.range = 14f;
+                    light.intensity = 1.8f;
                     light.shadows = LightShadows.None;
+
+                    // La antorcha se ve: brazo de hierro en la pared, palo y llama; una vez a cada lado. Sin colisión.
+                    Vector3 side = new Vector3(dir.y, 0f, -dir.x) * ((count % 2 == 0 ? 1f : -1f) * ((float)TunnelMesher.DefaultWidth * 0.5f - 0.1f));
+                    Vector3 wall = new Vector3(p.x, FloorY, p.y) + side;
+                    Vector3 inward = -side.normalized;
+                    Part(go.transform, "Antorcha_brazo", PrimitiveType.Cube, wall + Vector3.up * 2.0f + inward * 0.15f, new Vector3(0.08f, 0.08f, 0.08f) + new Vector3(Mathf.Abs(inward.x), 0f, Mathf.Abs(inward.z)) * 0.3f, iron);
+                    Part(go.transform, "Antorcha_palo", PrimitiveType.Cylinder, wall + Vector3.up * 2.25f + inward * 0.3f, new Vector3(0.1f, 0.3f, 0.1f), iron);
+                    Part(go.transform, "Llama", PrimitiveType.Sphere, wall + Vector3.up * 2.68f + inward * 0.3f, new Vector3(0.22f, 0.4f, 0.22f), flame)
+                        .AddComponent<TorchFlicker>().Bind(light);
+                    count++;
                     next += LightEvery;
                 }
                 walked += segment;
@@ -235,7 +254,7 @@ namespace Qazrix.Gameplay
         }
 
         private PassageStairs MakeStairs(string name, Vector3 position, Quaternion rotation, Vector3 size, string prompt,
-            Vector3 destination, Quaternion facing, Color color)
+            Vector3 destination, Quaternion facing, Color color, string checkpoint = null)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name;
@@ -254,7 +273,7 @@ namespace Qazrix.Gameplay
             zone.isTrigger = true;
             zone.size = new Vector3(1.6f / size.x, 2.4f / size.y, 1.6f / size.z);
             var stairs = go.AddComponent<PassageStairs>();
-            stairs.Configure(prompt, destination, facing);
+            stairs.Configure(prompt, destination, facing, checkpoint);
             return stairs;
         }
 
@@ -311,7 +330,7 @@ namespace Qazrix.Gameplay
 
         private static void Flame(Transform parent, Vector3 position, Material material)
         {
-            Part(parent, "Llama", PrimitiveType.Sphere, position, new Vector3(0.22f, 0.4f, 0.22f), material);
+            GameObject flameBody = Part(parent, "Llama", PrimitiveType.Sphere, position, new Vector3(0.22f, 0.4f, 0.22f), material);
             var light = new GameObject("Luz_entrada") { hideFlags = HideFlags.DontSave }.AddComponent<Light>();
             light.transform.SetParent(parent, false);
             light.transform.position = position + Vector3.up * 0.15f;
@@ -320,6 +339,7 @@ namespace Qazrix.Gameplay
             light.range = 9f;
             light.intensity = 4f;
             light.shadows = LightShadows.None;
+            flameBody.AddComponent<TorchFlicker>().Bind(light);
         }
 
         private Vector3 _exitForward = Vector3.forward;
