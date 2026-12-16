@@ -135,6 +135,21 @@ namespace Qazrix.Tests.PlayMode
             Release(_keyboard.wKey);
             yield return new WaitForSeconds(0.6f);
 
+            // De espaldas a una pared, a 33 cm del eje (lo más que deja arrimarse la cápsula): la capa se recoge.
+            var cape = knight.GetComponent<CapaViento>();
+            float free = cape.HemBack;
+            var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            wall.transform.localScale = new Vector3(1.6f, 2f, 0.3f);
+            wall.transform.SetPositionAndRotation(_player.transform.position - _player.transform.forward * (0.33f + 0.15f) + Vector3.up,
+                _player.transform.rotation);
+            yield return new WaitForSeconds(0.5f);
+            float held = cape.HemBack;
+            Debug.Log($"[Qazrix] CAPA: borde a {free:0.00} m sin pared y a {held:0.00} m con la pared a 0,33 m");
+            yield return CaptureFromSide("play_caballero_pared.png");
+            Object.Destroy(wall);
+            Assert.Greater(free, 0.33f, "sin pared el borde cae más atrás de donde estará la pared");
+            Assert.Less(held, 0.31f, "con pared el borde no entra en ella");
+
             _player.Die(_player.transform.position - _player.transform.forward * 2f);
             yield return new WaitForSeconds(1.7f);
             Assert.Greater(knight.WeightOf(knight.DeathClip), 0.9f, "al morir suena su caída");

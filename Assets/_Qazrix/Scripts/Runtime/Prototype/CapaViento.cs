@@ -10,6 +10,7 @@ namespace Qazrix.Prototype
     /// que haya. Se aplica encima de la animación, desde la postura de reposo de cada hueso. La capa no entra en el cuerpo:
     /// nunca se va hacia delante de su caída, se aparta lo que haga falta para que las piernas no la traspasen, se balancea
     /// de lado al ritmo de las ráfagas y, con el personaje tumbado, se queda quieta.
+    /// Si detrás hay una pared (cualquier collider que no sea del personaje), se recoge para no entrar en ella.
     /// </summary>
     [DefaultExecutionOrder(100)] // encima de lo que ya haya puesto la animación
     public sealed class CapaViento : MonoBehaviour
@@ -23,6 +24,8 @@ namespace Qazrix.Prototype
         private const float Flutter = 6f, FlutterPeriod = 2.4f;
 
         private const float LegMargin = 0.09f; // grueso de la pierna y la bota por detrás de su hueso
+        private const float MaxTuck = 15f;     // grados que puede recogerse hacia el cuerpo cuando hay una pared
+        private const float WallMargin = 0.06f, WallReach = 1.2f, SideRoom = 0.5f;
 
         [SerializeField] private float strength = 1.4f;      // separación hacia atrás, respecto a la capa corta del hidalgo
         [SerializeField] private float swayStrength = 1.1f;  // balanceo de lado de la simulación
@@ -33,6 +36,9 @@ namespace Qazrix.Prototype
         private readonly Quaternion[] _rest = new Quaternion[Bones];
         private readonly Transform[] _legs = new Transform[4];   // rodillas y tobillos
         private Transform _hips, _head;
+        private Vector3 _tip;                  // borde de la capa, respecto al último hueso
+        private Transform _owner;              // el personaje: sus colliders no cuentan como pared
+        private readonly RaycastHit[] _hits = new RaycastHit[8];
         private Vector3 _last;
         private bool _hasLast, _ready;
 
@@ -40,6 +46,9 @@ namespace Qazrix.Prototype
         public float Lift(int bone) => Group(bone, false);
 
         public float Sway(int bone) => Group(bone, true);
+
+        /// <summary>Cuánto queda el borde de la capa por detrás del eje del personaje, en metros.</summary>
+        public float HemBack => _ready ? Back(_bones[Bones - 1].TransformPoint(_tip)) : 0f;
 
         private void Awake() => Bind();
 
@@ -51,6 +60,9 @@ namespace Qazrix.Prototype
                 for (int i = 0; i < Bones; i++)
                     if (t.name == "Capa_" + (i + 1)) { _bones[i] = t; _rest[i] = t.localRotation; }
             _ready = _bones[0] != null && _bones[1] != null && _bones[2] != null;
+            if (_ready) _tip = _bones[2].InverseTransformPoint(2f * _bones[2].position - _bones[1].position);
+            var controller = GetComponentInParent<CharacterController>();
+            _owner = controller != null ? controller.transform : transform;
             var animator = GetComponent<Animator>();
             if (animator != null && animator.isHuman)
             {
@@ -78,7 +90,7 @@ namespace Qazrix.Prototype
             Vector3 top = transform.InverseTransformPoint(_bones[0].position);
             Vector3 low = transform.InverseTransformPoint(_bones[Bones - 1].position);
             float hang = Mathf.Atan2(top.z - low.z, Mathf.Max(0.01f, top.y - low.y)); // caída en reposo, hacia atrás
-            float needed = 0f;
+            float needed = -MaxTuck;
             foreach (Transform leg in _legs)
             {
                 if (leg == null) continue;
@@ -88,6 +100,44 @@ namespace Qazrix.Prototype
                 needed = Mathf.Max(needed, (Mathf.Atan2(back, down) - hang) * Mathf.Rad2Deg);
             }
             return needed;
+        }
+
+        private float Back(Vector3 world) => Vector3.Dot(world - transform.position, -transform.forward);
+
+        /// <summary>Distancia a lo primero que no sea del personaje, desde su eje y a esa altura; infinito si no hay nada.</summary>
+        private float Free(Vector3 origin, Vector3 direction)
+        {
+            float nearest = float.PositiveInfinity;
+            int count = Physics.RaycastNonAlloc(origin, direction, _hits, WallReach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (!_hits[i].transform.IsChildOf(_owner)) nearest = Mathf.Min(nearest, _hits[i].distance);
+            return nearest;
+        }
+
+        /// <summary>Hasta dónde puede llegar hacia atrás un punto de la capa a esa altura sin entrar en una pared.</summary>
+        private float WallBehind(float height)
+        {
+            var axis = new Vector3(transform.position.x, height, transform.position.z);
+            float nearest = float.PositiveInfinity;
+            for (int side = -1; side <= 1; side++) // el centro y los dos bordes de la espalda
+                nearest = Mathf.Min(nearest, Free(axis + transform.right * (0.2f * side), -transform.forward));
+            return nearest - WallMargin;
+        }
+
+        /// <summary>Si el borde del hueso se mete en la pared, lo gira hacia delante; devuelve los grados girados.</summary>
+        private float KeepOffWall(int i, float lifted, float legs)
+        {
+            Vector3 from = _bones[i].position;
+            Vector3 to = i < Bones - 1 ? _bones[i + 1].position : _bones[i].TransformPoint(_tip);
+            float limit = WallBehind(to.y), back = Back(to);
+            if (back <= limit) return 0f;
+            float run = back - Back(from), drop = from.y - to.y, length = Mathf.Sqrt(run * run + drop * drop);
+            if (length < 0.01f) return 0f;
+            float turn = (Mathf.Asin(Mathf.Clamp((limit - Back(from)) / length, -1f, 1f)) - Mathf.Atan2(run, drop)) * Mathf.Rad2Deg;
+            float lowest = i == 0 ? legs : -MaxTuck;                        // las piernas mandan sobre la pared
+            turn = Mathf.Min(0f, Mathf.Max(turn, lowest - lifted));
+            _bones[i].rotation = Quaternion.AngleAxis(turn, transform.right) * _bones[i].rotation;
+            return turn;
         }
 
         private void LateUpdate()
@@ -116,6 +166,9 @@ namespace Qazrix.Prototype
             float legs = LegsBehind() * standing;
 
             float gust = Wind.Speed(time) / Wind.MeanSpeed;
+            // Con una pared pegada a un lado, sin balanceo.
+            Vector3 low = transform.position + Vector3.up * 0.5f;
+            float room = Mathf.Min(Free(low, transform.right), Free(low, -transform.right)) < SideRoom ? 0f : 1f;
             // Los giros van sobre los ejes del personaje: los huesos importados traen los suyos propios.
             float lifted = 0f, swayed = 0f;
             for (int i = 0; i < Bones; i++)
@@ -126,10 +179,11 @@ namespace Qazrix.Prototype
                 lifted += lift;
                 // Cada hueso va un poco detrás del anterior: la tela ondea en vez de girar como una tabla.
                 float wave = Flutter * gust * Mathf.Sin(2f * Mathf.PI * time / FlutterPeriod - i * 0.9f);
-                float sway = Mathf.Clamp((Sway(i) + wave) * standing, -MaxSway - swayed, MaxSway - swayed);
+                float sway = Mathf.Clamp((Sway(i) + wave) * standing * room, -MaxSway - swayed, MaxSway - swayed);
                 swayed += sway;
                 Quaternion turn = Quaternion.AngleAxis(lift, transform.right) * Quaternion.AngleAxis(sway, transform.forward);
                 _bones[i].rotation = turn * _bones[i].rotation;
+                if (standing >= 1f) lifted += KeepOffWall(i, lifted, legs);
             }
         }
     }
