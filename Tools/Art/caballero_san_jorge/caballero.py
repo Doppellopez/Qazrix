@@ -384,6 +384,25 @@ bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.uv.smart_project(island_margin=0.005)
 bpy.ops.object.mode_set(mode="OBJECT")
 
+# El embozo lleva textura propia (textura_embozo.py): una vuelta a la cabeza en u, del pecho a la nariz en v.
+ranura = modelo.data.materials.find(EMBOZO.name)
+uvs = modelo.data.uv_layers.active.data
+mundo_modelo = modelo.matrix_world
+for cara in modelo.data.polygons:
+    if cara.material_index != ranura:
+        continue
+    puntos = [mundo_modelo @ modelo.data.vertices[i].co for i in cara.vertices]
+    us = [0.5 + math.atan2(p.x, -p.y) / (2 * math.pi) for p in puntos]
+    if max(us) - min(us) > 0.5:                              # la costura, detrás
+        us = [t + 1 if t < 0.5 else t for t in us]
+    for bucle, p, t in zip(cara.loop_indices, puntos, us):
+        uvs[bucle].uv = (t, (p.z - 1.50) / 0.168)
+nodos = EMBOZO.node_tree
+imagen = nodos.nodes.new("ShaderNodeTexImage")
+imagen.image = bpy.data.images.load(str(FBX.parent / "Caballero_Embozo.png"))
+nodos.links.new(imagen.outputs["Color"], nodos.nodes["Principled BSDF"].inputs["Base Color"])
+nodos.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 1, 1, 1)
+
 HUESOS = [("Hips", None, (0, 0.005, 0.97), (0, 0.005, 1.08)),
           ("Spine", "Hips", (0, 0.005, 1.08), (0, 0.005, 1.25)),
           ("Chest", "Spine", (0, 0.005, 1.25), (0, 0.005, 1.50)),

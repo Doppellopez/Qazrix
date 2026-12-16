@@ -112,6 +112,8 @@ namespace Qazrix.Tests.PlayMode
                 string.Join(", ", shown.Where(r => !r.transform.IsChildOf(knight.transform)).Select(r => r.name)));
             yield return new WaitForSeconds(0.6f);
             yield return CaptureFromSide("play_caballero_parado.png");
+            Assert.IsTrue(knight.GetComponentsInChildren<Renderer>().SelectMany(r => r.sharedMaterials)
+                .Any(m => m.name.Contains("Embozo") && m.mainTexture != null), "el embozo lleva su textura de tela");
 
             // Con sitio por delante (hacia donde mira hay un murete cerca): se le lleva unos metros atrás.
             Vector3 open = _player.transform.position - _player.transform.forward * 14f;
