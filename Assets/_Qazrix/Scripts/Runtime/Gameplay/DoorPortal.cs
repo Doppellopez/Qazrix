@@ -56,11 +56,23 @@ namespace Qazrix.Gameplay
             {
                 _openSeconds = Mathf.Min(_openSeconds + Time.deltaTime, OpenSeconds);
                 if (hinge != null) hinge.localRotation = Quaternion.Euler(0f, swingSign * Angle, 0f);
-                // Pasada la mitad ya no estorba: se puede cruzar el hueco aunque la hoja siga girando.
-                if (leaf != null && _openSeconds >= OpenSeconds * 0.5f) leaf.enabled = false;
+                // Pasada la mitad ya no estorba: se puede cruzar el hueco aunque la hoja siga girando. Abierta del todo vuelve
+                // a ser sólida, en cuanto el jugador no esté donde ha quedado (para no dejarlo metido en ella).
+                if (leaf != null && _openSeconds >= OpenSeconds * 0.5f)
+                    leaf.enabled = _openSeconds >= OpenSeconds && !PlayerInTheWay();
                 return;
             }
             SetPrompt(PlayerHasKey() ? PromptWithKey : PromptWithoutKey);
+        }
+
+        /// <summary>¿Ocupa el jugador el sitio de la hoja? Solo importa mientras su collider está quitado.</summary>
+        private bool PlayerInTheWay()
+        {
+            if (leaf.enabled) return false;
+            if (_player == null) _player = FindFirstObjectByType<PlayerInteractor>();
+            var body = _player != null ? _player.GetComponent<CharacterController>() : null;
+            var shape = leaf.GetComponent<Renderer>();
+            return body != null && shape != null && body.bounds.Intersects(shape.bounds);
         }
 
         private static float Ease(float t)

@@ -545,6 +545,12 @@ namespace Qazrix.Tests.PlayMode
             Assert.IsFalse(stillBlocked, "abierta, se puede pasar por el hueco" + (stillBlocked ? $": tapa {obstacle.collider.name} a {obstacle.distance:0.00} m, normal {obstacle.normal}, parte en ({placement.Part.Centre.X:0.0}, {placement.Part.Centre.Z:0.0}), puerta ({placement.X:0.0}, {placement.GroundY:0.0}, {placement.Z:0.0})" : ""));
             Assert.IsTrue(Blocked((float)placement.Height + 0.6f), "el dintel sigue ahí");
             Assert.IsFalse(door.CanInteract, "una vez abierta ya no hay nada que pulsar");
+
+            // La hoja abierta sigue siendo sólida: un rayo contra su cara choca con ella.
+            Transform panel = door.transform.Find("Goznes/Hoja");
+            Assert.IsTrue(panel.GetComponent<Collider>().enabled, "abierta del todo, la hoja vuelve a tener colisión");
+            Physics.SyncTransforms();
+            Assert.IsTrue(panel.GetComponent<Collider>().Raycast(new Ray(panel.position + panel.forward, -panel.forward), out _, 2f), "no se puede atravesar la hoja abierta");
         }
 
         /// <summary>
