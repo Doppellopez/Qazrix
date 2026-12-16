@@ -193,15 +193,15 @@ manto("Cinturon", [(1.035, 0.186, 0.138, 0, 0), (1.095, 0.183, 0.135, 0, 0)], CU
 caja("Hebilla", (0, -0.150, 1.065), (0.065, 0.016, 0.055), LATON)
 caja("Bolsa", (-0.135, -0.135, 0.975), (0.095, 0.06, 0.115), CUERO, Matrix.Rotation(math.radians(-30), 3, "Z"), 0.02)
 
-# ---------------------------------------------------------------- espada al cinto (cadera izquierda)
-eje = Vector((0.11, 0.10, -1.0)).normalized()
-boca = Vector((0.232, -0.075, 1.04))
+# ---------------------------------------------------------------- espada al cinto (cadera izquierda, bajo la capa: la mano cae por fuera)
+eje = Vector((0.13, 0.08, -1.0)).normalized()
+boca = Vector((0.150, -0.082, 1.03))
 tubo("Vaina", [boca, boca + eje * 0.45, boca + eje * 0.80, boca + eje * 0.84], [0.030, 0.026, 0.020, 0.006], CUERO_NEGRO, seg=8)
 tubo("Contera", [boca + eje * 0.74, boca + eje * 0.83], [0.024, 0.014], LATON, seg=8)
 tubo("Puno", [boca, boca - eje * 0.14], [0.018, 0.017], CUERO, seg=10)
-tubo("Arriaz", [boca + Vector((-0.115, 0, -0.012)), boca + Vector((0.115, 0, 0.012))], [0.013, 0.013], ACERO, seg=10)
+tubo("Arriaz", [boca + Vector((-0.062, 0, -0.008)), boca + Vector((0.062, 0, 0.008))], [0.013, 0.013], ACERO, seg=10)
 elipsoide("Pomo", boca - eje * 0.168, (0.033, 0.021, 0.033), ACERO)
-tubo("Tahali", [(0.17, -0.105, 1.09), boca + eje * 0.14], [0.016, 0.016], CUERO, seg=8)
+tubo("Tahali", [(0.105, -0.118, 1.09), boca + eje * 0.14], [0.016, 0.016], CUERO, seg=8)
 
 # ---------------------------------------------------------------- brazos (caídos, en A)
 BRAZOS = {"der": [(-0.20, 0.01, 1.455), (-0.285, 0.015, 1.19), (-0.315, -0.015, 0.94)],
