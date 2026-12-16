@@ -119,6 +119,7 @@ namespace Qazrix.EditorTools
             cameraRig.GetComponent<Camera>().farClipPlane = 3000f;
             player.Configure(cameraRig, player.transform.Find("Visual"), input);
             EditorUtility.SetDirty(player);
+            CaballeroJugadorBuilder.Attach(player); // el cuerpo que se ve: el caballero de San Jorge
 
             // Una sola carta (más abajo), al azar en cada partida; checkpoint al otro lado del murete.
 

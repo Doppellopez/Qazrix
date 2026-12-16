@@ -102,6 +102,46 @@ namespace Qazrix.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator TheKnight_IsThePlayer_AndPlaysHisClips()
+        {
+            yield return LoadScene();
+            var knight = _player.GetComponentInChildren<CaballeroJugador>();
+            Assert.IsNotNull(knight, "el jugador lleva el cuerpo del caballero");
+            var shown = _player.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToArray();
+            Assert.IsTrue(shown.Length > 0 && shown.All(r => r.transform.IsChildOf(knight.transform)), "solo se ve el caballero: " +
+                string.Join(", ", shown.Where(r => !r.transform.IsChildOf(knight.transform)).Select(r => r.name)));
+            yield return new WaitForSeconds(0.6f);
+            yield return CaptureFromSide("play_caballero_parado.png");
+
+            // Con sitio por delante (hacia donde mira hay un murete cerca): se le lleva unos metros atrás.
+            Vector3 open = _player.transform.position - _player.transform.forward * 14f;
+            open.y = _city.GroundAt(open.x, open.z) + 0.1f;
+            _player.TeleportTo(open, _player.transform.rotation);
+            yield return new WaitForSeconds(0.5f);
+
+            Press(_keyboard.wKey);
+            yield return new WaitForSeconds(0.9f);
+            Assert.Greater(knight.WeightOf(knight.WalkClip) + knight.WeightOf(knight.RunClip), 0.6f, "al moverse anda o corre");
+            yield return CaptureFromSide("play_caballero_andando.png");
+            Press(_keyboard.leftShiftKey);
+            for (int k = 0; k < 3; k++)
+            {
+                yield return new WaitForSeconds(k == 0 ? 0.9f : 0.17f);
+                Debug.Log($"[Qazrix] CARRERA {k}: velocidad {_player.HorizontalSpeed:0.0} m/s, correr {knight.WeightOf(knight.RunClip):0.00}");
+                yield return CaptureFromSide($"play_caballero_carrera_{k}.png");
+            }
+            Assert.Greater(knight.WeightOf(knight.RunClip), 0.5f, "corriendo suena el clip de correr");
+            Release(_keyboard.leftShiftKey);
+            Release(_keyboard.wKey);
+            yield return new WaitForSeconds(0.6f);
+
+            _player.Die(_player.transform.position - _player.transform.forward * 2f);
+            yield return new WaitForSeconds(1.7f);
+            Assert.Greater(knight.WeightOf(knight.DeathClip), 0.9f, "al morir suena su caída");
+            yield return CaptureFromSide("play_caballero_muerto.png");
+        }
+
+        [UnityTest]
         public IEnumerator RandomLetter_IsInThePlazaMayor_Clear_AndReachableOnFoot()
         {
             yield return LoadScene();

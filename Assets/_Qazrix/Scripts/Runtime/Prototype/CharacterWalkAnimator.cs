@@ -133,6 +133,9 @@ namespace Qazrix.Prototype
             }
         }
 
+        /// <summary>Otra mano derecha a la que dar y de la que tomar cosas, cuando el cuerpo que se ve es otro modelo.</summary>
+        public void OverrideRightHand(Transform hand) => _rightHand = hand;
+
         /// <summary>Segundos desde que empezó el gesto de recoger; -1 si no está en él.</summary>
         public float PickupSeconds => _pickupSeconds;
 

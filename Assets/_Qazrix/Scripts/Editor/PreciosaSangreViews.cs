@@ -46,6 +46,28 @@ namespace Qazrix.EditorTools
             EditorApplication.Exit(code);
         }
 
+        /// <summary>-executeMethod Qazrix.EditorTools.PreciosaSangreViews.CenitalBatch (sin -nographics): plaza e iglesia desde arriba, norte arriba.</summary>
+        public static void CenitalBatch()
+        {
+            int code = 0;
+            try
+            {
+                EditorSceneManager.OpenScene(Z01GeoBuilder.ScenePath, OpenSceneMode.Single);
+                var city = UnityEngine.Object.FindObjectsByType<CityBlocks>(FindObjectsSortMode.None).First();
+                if (city.Parts == null) city.Build();
+                Physics.SyncTransforms();
+                var centro = new Vector3(110f, city.GroundAt(110f, -84f), -84f);
+                // El ojo, un pelo al sur de la vertical: así el norte queda arriba.
+                PrototypePreview.Capture("Reports/QA/plaza_san_jorge_cenital.png", centro + new Vector3(0f, 118f, -0.1f), centro, 4000f);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+
         /// <summary>-executeMethod Qazrix.EditorTools.PreciosaSangreViews.CaptureBatch (sin -nographics)</summary>
         public static void CaptureBatch()
         {
