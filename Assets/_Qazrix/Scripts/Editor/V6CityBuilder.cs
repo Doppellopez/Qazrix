@@ -94,14 +94,14 @@ namespace Qazrix.EditorTools
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
                 // el Arco del Cristo, con la piedra dorada de su foto (arco_cristo_textura.py)
-                ("V6_cristo_dorado", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", new Color(1f, 0.88f, 0.66f))),
+                ("V6_cristo_dorado", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", Color.white)),
                 ("V6_cristo_junta", Flat("V6_cristo_junta", new Color(0.50f, 0.42f, 0.31f), 0.02f)),
-                ("V6_cristo_piedra_0", Tinted("V6_cristo_piedra_0", "cristo_piedra.jpg", new Color(1f, 0.87f, 0.63f))),
-                ("V6_cristo_piedra_1", Tinted("V6_cristo_piedra_1", "cristo_piedra.jpg", new Color(0.93f, 0.8f, 0.6f))),
-                ("V6_cristo_piedra_2", Tinted("V6_cristo_piedra_2", "cristo_piedra.jpg", new Color(1f, 0.82f, 0.52f))),
+                ("V6_cristo_piedra_0", Tinted("V6_cristo_piedra_0", "cristo_piedra.jpg", new Color(1f, 1f, 1f))),
+                ("V6_cristo_piedra_1", Tinted("V6_cristo_piedra_1", "cristo_piedra.jpg", new Color(0.9f, 0.89f, 0.87f))),
+                ("V6_cristo_piedra_2", Tinted("V6_cristo_piedra_2", "cristo_piedra.jpg", new Color(1f, 0.93f, 0.82f))),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
-                ("V6_sillar", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", new Color(1f, 0.88f, 0.66f))),   // basamento romano, con la piedra del arco
+                ("V6_sillar", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", Color.white)),   // basamento romano, con la piedra del arco
                 // los lienzos que entran en el Arco de la Estrella, con la misma piedra que su muro
                 ("V6_arco", WallStone("V6Z_AE_mamposteria", 12.8f, 12.8f)));
 

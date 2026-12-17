@@ -128,13 +128,69 @@ tapar(0, 192, 160, 466)          # ventana de reja de la izquierda
 tapar(0, 1085, 300, 1170)        # pavimento al pie de la jamba izquierda
 guardar(fachada, "cristo_fachada.jpg", 1024, 2048)
 
-# ---------------------------------------------------------------- resto: 32,6 x 8 m sin repeticiones
+# ---------------------------------------------------------------- resto: 32,6 x 8 m con la piedra real de la foto
 PXM, W_M, H_M = 125.0, 32.6, 8.0
 w, h = int(W_M * PXM), int(H_M * PXM)
-atlas = silleria(w, h, PXM)
-guardar(quebrar(atlas, PXM), "cristo_sillares.jpg", 4096, 1024)
-# una piedra sin juntas para dovelas y jambas (cada una es un bloque)
-una = remuestrear(GRANOS[1], 512, 512)
-una[:, :, :3] *= (1.0 + ruido(512, 512, 3) * 0.22 + ruido(512, 512, 24) * 0.14)[:, :, None]
-guardar(una, "cristo_piedra.jpg", 512, 512)
+# sillares enteros recortados de la foto (x0, y0, x1, y1), uno a uno (Jorge, 2026-12-17: «sacar textura de esa foto»)
+SILLARES = [foto[y0:y1, x0:x1].copy() for x0, y0, x1, y1 in (
+    (376, 150, 458, 198), (512, 134, 578, 178), (596, 130, 664, 174), (700, 110, 784, 164), (780, 165, 880, 210),
+    (556, 190, 656, 230), (712, 236, 816, 296), (834, 233, 940, 298), (348, 214, 422, 254), (456, 200, 532, 243),
+    (22, 465, 120, 512), (76, 562, 210, 636), (4, 674, 166, 764), (140, 786, 222, 874), (118, 1016, 192, 1108),
+    (24, 858, 170, 936), (672, 174, 766, 230), (796, 94, 886, 150))]
+MORTERO = np.array([0.74, 0.62, 0.48], dtype=np.float32)
+
+
+def aparejo(w, h):
+    """Hiladas de sillares de la foto sobre mortero, con los cantos irregulares y sombreados."""
+    r = np.ones((h, w, 4), dtype=np.float32)
+    r[:, :, :3] = MORTERO + (ruido(w, h, 3) * 0.16 + ruido(w, h, 30) * 0.10)[:, :, None]
+    melladura = ruido(w, h, 9) * 7.0 + ruido(w, h, 3) * 2.5               # pixeles que entra o sale el canto
+    anterior = -1
+    y = 0
+    while y < h:
+        fila = int(azar.uniform(0.34, 0.55) * PXM)
+        x = -int(azar.uniform(0.0, 0.8) * PXM)
+        while x < w:
+            largo = int(azar.uniform(0.38, 1.05) * PXM)
+            k = int(azar.integers(len(SILLARES)))
+            if k == anterior:
+                k = (k + 1) % len(SILLARES)
+            anterior = k
+            g = SILLARES[k]
+            if azar.random() < 0.5:
+                g = g[:, ::-1]
+            x0, x1, y1 = max(x, 0), min(x + largo, w), min(y + fila, h)
+            if x1 > x0:
+                p = remuestrear(g, largo, fila)[:y1 - y, x0 - x:x1 - x].copy()
+                p[:, :, :3] *= np.float32(azar.uniform(0.9, 1.08))
+                yy, xx = np.mgrid[0:y1 - y, x0 - x:x1 - x].astype(np.float32)
+                dentro = np.minimum(np.minimum(xx, largo - 1 - xx), np.minimum(yy, fila - 1 - yy))
+                # esquinas redondeadas
+                esquina = 11.0
+                ex = np.maximum(esquina - np.minimum(xx, largo - 1 - xx), 0)
+                ey = np.maximum(esquina - np.minimum(yy, fila - 1 - yy), 0)
+                dentro = np.minimum(dentro, esquina - np.hypot(ex, ey)) + melladura[y:y1, x0:x1]
+                canto = np.clip((dentro - 2.0) / 9.0, 0, 1)
+                luz = 1.0 + (1.0 - canto) * np.where(yy < fila / 2, 0.10, -0.30)     # arriba claro, abajo en sombra
+                p[:, :, :3] *= luz[:, :, None]
+                r[y:y1, x0:x1][dentro > 2.0] = p[dentro > 2.0]
+            x += largo
+        y += fila
+    return r
+
+
+def guardar_tal_cual(px, nombre, factor=0.86):
+    px = px.copy()
+    gris = px[:, :, :3].mean(axis=2, keepdims=True)
+    px[:, :, :3] = (gris + (px[:, :, :3] - gris) * 1.15) * factor          # la foto esta a pleno sol y algo lavada
+    px[:, :, 3] = 1.0
+    salida = bpy.data.images.new(nombre, px.shape[1], px.shape[0], alpha=True)
+    salida.pixels.foreach_set(np.ascontiguousarray(np.clip(px, 0, 1)[::-1], dtype=np.float32).ravel())
+    salida.filepath_raw = str(SALIDA / nombre)
+    salida.file_format = "JPEG"
+    salida.save()
+
+
+guardar_tal_cual(aparejo(w, h), "cristo_sillares.jpg")
+guardar_tal_cual(remuestrear(SILLARES[6], 512, 512), "cristo_piedra.jpg")    # un sillar entero de la foto
 print("[cristo] texturas guardadas")
