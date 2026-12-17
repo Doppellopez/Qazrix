@@ -32,6 +32,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: V6_dovela
+    second: {fileID: 2100000, guid: 4cb8c16139aa6a84195a9ad60f2a937c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: V6_muralla
     second: {fileID: 2100000, guid: f3ae0d7686665a543a86e7b9e78050e7, type: 2}
   - first:
@@ -43,7 +48,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: V6_sillar
-    second: {fileID: 2100000, guid: d1e58be26b5cf924988e66523b783ec9, type: 2}
+    second: {fileID: 2100000, guid: 097d8f1d4d43bc64fac5eae1b14df565, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

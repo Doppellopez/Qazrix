@@ -83633,12 +83633,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4713422046129925396, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 870796761}
+    - targetCorrespondingSourceObject: {fileID: 4713422046129925396, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 870796765}
     - targetCorrespondingSourceObject: {fileID: 2465816445467073560, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 870796760}
+    - targetCorrespondingSourceObject: {fileID: 2465816445467073560, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 870796764}
     - targetCorrespondingSourceObject: {fileID: -2221053229073194404, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 870796759}
+    - targetCorrespondingSourceObject: {fileID: -2221053229073194404, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 870796763}
     - targetCorrespondingSourceObject: {fileID: 5656438830761244011, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 870796758}
@@ -87124,6 +87133,42 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4629305438000285280, guid: 790cc190deaff2d47b92243516e6835a, type: 3}
+--- !u!114 &870796763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870796754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e3d8173348ba84b87b54692e232ce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qazrix.Runtime::Qazrix.World.ClimbableSurface
+--- !u!114 &870796764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870796755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e3d8173348ba84b87b54692e232ce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qazrix.Runtime::Qazrix.World.ClimbableSurface
+--- !u!114 &870796765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870796756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e3d8173348ba84b87b54692e232ce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qazrix.Runtime::Qazrix.World.ClimbableSurface
 --- !u!1 &870828457
 GameObject:
   m_ObjectHideFlags: 0

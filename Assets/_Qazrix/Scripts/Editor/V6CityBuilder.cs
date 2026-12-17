@@ -93,13 +93,10 @@ namespace Qazrix.EditorTools
 
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
-                ("V6_cristo_fachada", WallStone("V6_cristo_fachada", 4.8f, 6.75f)),   // su UV abarca la foto: 4,8 x 6,75 m
-                // el Arco del Cristo, con la piedra de la muralla (sus UV: 32,6 x 8 m por vuelta)
-                ("V6_cristo_sillares", WallStone("V6_cristo_sillares", 32.6f, 8f)),
-                ("V6_cristo_cal", Flat("V6_cristo_cal", new Color(0.86f, 0.84f, 0.79f), 0.02f)),
+                ("V6_dovela", Flat("V6_dovela", new Color(0.72f, 0.69f, 0.63f), 0.05f)),   // las dovelas del Arco del Cristo
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
-                ("V6_sillar", WallStone("Ciudad_Muro_sillar", 24f, 24f)),   // el zócalo de sillería, con la piedra de la muralla (UV de 24 m)
+                ("V6_sillar", RomanGraniteMaterial.Ensure()),   // basamento romano de granito (UV de 24 m)
                 // los lienzos que entran en el Arco de la Estrella, con la misma piedra que su muro
                 ("V6_arco", WallStone("V6Z_AE_mamposteria", 12.8f, 12.8f)));
 
@@ -333,10 +330,11 @@ namespace Qazrix.EditorTools
         /// La textura de la muralla (Ciudad_Muro, 3 m por vuelta) para piezas cuyas UV abarcan <paramref name="uMeters"/> x
         /// <paramref name="vMeters"/> metros por unidad: una copia con el mosaico ajustado, para que la piedra tenga el mismo tamaño.
         /// </summary>
-        /// <summary>Los monumentos se escalan, salvo el Arco de la Estrella, que es un hueco de la muralla (y la muralla no se escala).</summary>
+        /// <summary>Los monumentos se escalan, salvo el Arco de la Estrella, que es un hueco de la muralla (y la muralla no se escala);
+        /// de ese conjunto solo se escala la Torre de Bujaco, la atalaya.</summary>
         private static void MakeClimbable(GameObject piece)
         {
-            if (piece.name.StartsWith("Arco_Estrella", StringComparison.Ordinal)) return;
+            if (piece.name.StartsWith("Arco_Estrella", StringComparison.Ordinal) && !piece.name.StartsWith("Arco_Estrella__AE_bujaco", StringComparison.Ordinal)) return;
             if (piece.GetComponent<Qazrix.World.ClimbableSurface>() == null) piece.AddComponent<Qazrix.World.ClimbableSurface>();
         }
 
