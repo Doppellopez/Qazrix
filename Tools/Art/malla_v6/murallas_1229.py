@@ -704,35 +704,43 @@ def arco_del_cristo():
     base = zf - 1.0
     zt = (coronacion(c - w * 3.5) + coronacion(c + w * 3.5)) / 2      # la coronacion de los lienzos vecinos
     zr = zt                                          # silleria hasta la coronacion, como en la foto
+    # Fondo medido sobre la foto (Jorge, 2026-12-17) por la perspectiva entre el arco de fuera (unos 620 px de ancho) y el de
+    # dentro (unos 365 px), con focal de compacta supuesta: unos 4 m (+-1). A ras por fuera; lo que sobra del muro, hacia la ciudad.
+    dentro = 4.0 - fondo
+    zb = suelo(*(c - n * dentro))                    # la calle sube hacia dentro: el arco interior sube con ella
+    s_int = max(S_INT, zb - zf + 2.0)
+    s_bov = max(S_BOV, s_int + B_INT + 0.25 - B_BOV)
+    zd = min(max(zf + s_bov + B_BOV, zf + s_int + B_INT + DOVELA + 0.1) + 0.35, zt)    # cubierta de la parte que entra
     elipse = lambda a, b, z, g: (a * math.cos(math.radians(g)), z + b * math.sin(math.radians(g)))
 
-    def tramo(u0, u1, a, b, arranque):
+    def tramo(u0, u1, a, b, arranque, techo):
         centro = c + n * ((u0 + u1) / 2)
         medio = (u1 - u0) / 2
         for s0, s1 in ((-izq, -a), (a, der)):
             cristo_muro.caja(centro + w * ((s0 + s1) / 2), w, n, base, arranque, (s1 - s0) / 2, medio, medio)
-        perfil = [(-izq, arranque)] + [elipse(a, b, arranque, g) for g in range(180, -1, -10)] + [(der, arranque), (der, zr), (-izq, zr)]
+        perfil = [(-izq, arranque)] + [elipse(a, b, arranque, g) for g in range(180, -1, -10)] + [(der, arranque), (der, techo), (-izq, techo)]
         cristo_muro.prisma(perfil, u1 - u0, centro, w, n)
 
-    tramo(fondo - HOJA, fondo, A_EXT, B_EXT, zf + S_EXT)
-    tramo(-fondo, -fondo + HOJA, A_INT, B_INT, zf + S_INT)
-    tramo(-fondo + HOJA, fondo - HOJA, A_BOV, B_BOV, zf + S_BOV)
+    tramo(fondo - HOJA, fondo, A_EXT, B_EXT, zf + S_EXT, zr)
+    tramo(-fondo, fondo - HOJA, A_BOV, B_BOV, zf + s_bov, zr)          # boveda, bajo la muralla
+    tramo(-dentro + HOJA, -fondo, A_BOV, B_BOV, zf + s_bov, zd)        # boveda, ya dentro de la ciudad
+    tramo(-dentro, -dentro + HOJA, A_INT, B_INT, zf + s_int, zd)
 
     # como en la foto: dovelas anchas y desiguales, clave saliente y jambas de grandes bloques
     azar = random.Random(1229)
-    for cara, a, b, arranque in ((1, A_EXT, B_EXT, zf + S_EXT), (-1, A_INT, B_INT, zf + S_INT)):
+    for cara, a, b, arranque, cota in ((1, A_EXT, B_EXT, zf + S_EXT, fondo), (-1, A_INT, B_INT, zf + s_int, dentro)):
         juntas.prisma([elipse(a, b, arranque, g) for g in range(180, -1, -10)]
                       + [elipse(a + DOVELA, b + DOVELA, arranque, g) for g in range(0, 181, 10)],
-                      0.02, c + n * (cara * (fondo + 0.005)), w, n)
+                      0.02, c + n * (cara * (cota + 0.005)), w, n)
         paso = 180 / 13
         for k in range(13):
             g0, g1 = k * paso + 0.45, (k + 1) * paso - 0.45
             canto = DOVELA + azar.uniform(-0.05, 0.12)
             dovelas[azar.randrange(3)].prisma([elipse(a, b, arranque, g1), elipse(a, b, arranque, g0),
                                                elipse(a + canto, b + canto, arranque, g0), elipse(a + canto, b + canto, arranque, g1)],
-                                              azar.uniform(0.08, 0.13), c + n * (cara * fondo), w, n)
+                                              azar.uniform(0.08, 0.13), c + n * (cara * cota), w, n)
         for lado in (-1, 1):
-            z = suelo(*(c + w * (lado * (a + 0.3)) + n * (cara * (fondo + 0.3)))) - 0.5
+            z = suelo(*(c + w * (lado * (a + 0.3)) + n * (cara * (cota + 0.3)))) - 0.5
             largo = lado > 0
             while z < arranque - 0.02:
                 alto = azar.uniform(0.42, 0.62)
@@ -740,13 +748,13 @@ def arco_del_cristo():
                     alto = arranque - z
                 ancho = azar.uniform(0.75, 0.95) if largo else azar.uniform(0.45, 0.6)
                 vuelo = azar.uniform(0.05, 0.1)
-                eje = c + w * (lado * (a + ancho / 2)) + n * (cara * fondo)
-                juntas.caja(c + w * (lado * (a + ancho / 2)) + n * (cara * (fondo + 0.005)), w, n, z, z + alto, ancho / 2, 0.01, 0.01)
+                eje = c + w * (lado * (a + ancho / 2)) + n * (cara * cota)
+                juntas.caja(c + w * (lado * (a + ancho / 2)) + n * (cara * (cota + 0.005)), w, n, z, z + alto, ancho / 2, 0.01, 0.01)
                 dovelas[azar.randrange(3)].caja(eje, w, n, z + 0.012, z + alto - 0.012, ancho / 2 - 0.012, vuelo, vuelo)
                 z += alto
                 largo = not largo
         clave = arranque + b
-        dovelas[1].caja(c + n * (cara * fondo), w, n, clave + 0.02, clave + 0.27, 0.17, 0.2, 0.2)
+        dovelas[1].caja(c + n * (cara * cota), w, n, clave + 0.02, clave + 0.27, 0.17, 0.2, 0.2)
 
     # remate y almenas como en el lienzo
     centro = c + w * ((der - izq) / 2)
@@ -756,11 +764,11 @@ def arco_del_cristo():
             almenas.caja(c + w * sm + n * (0.78 * lado), w, n, zt - 0.25, zt + 1.1, 0.5, 0.27, 0.27)
         sm += 1.9
 
-    h = [c + w * (-izq) + n * (-fondo), c + w * der + n * (-fondo), c + w * der + n * fondo, c + w * (-izq) + n * fondo]
+    h = [c + w * (-izq) + n * (-dentro), c + w * der + n * (-dentro), c + w * der + n * fondo, c + w * (-izq) + n * fondo]
     if sum(h[i - 1].x * h[i].y - h[i].x * h[i - 1].y for i in range(4)) < 0:
         h.reverse()
     huellas_torres.append(poligono_puntos(h, 0.3))
-    print(f"[cristo] suelo exterior {zf:.2f}, interior {suelo(*(c - n * fondo)):.2f}, coronacion {zt - zf:.1f} m, fondo {2 * fondo:.1f} m")
+    print(f"[cristo] suelo exterior {zf:.2f}, interior {zb:.2f}, coronacion {zt - zf:.1f} m, fondo {fondo + dentro:.1f} m")
 
 arco_del_cristo()
 DE_LA_ZONA |= {"Muralla_127_1"}
