@@ -882,7 +882,7 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_ar
         for lazo in cara.loops:
             p = lazo.vert.co + D
             u, v = (p.y, p.z) if nx >= ny and nx >= nz else (p.x, p.z) if ny >= nz else (p.x, p.y)
-            mu, mv = (32.6, 8.0) if m is cristo_muro else (1.1, 1.1) if m in dovelas else (metros, metros)
+            mu, mv = (32.6, 8.0) if m is cristo_muro or m is sillar else (1.1, 1.1) if m in dovelas else (metros, metros)
             lazo[uv].uv = (u / mu, v / mv)
     bm.to_mesh(me)
     bm.free()

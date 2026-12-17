@@ -73,7 +73,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: V6_sillar
-    second: {fileID: 2100000, guid: 097d8f1d4d43bc64fac5eae1b14df565, type: 2}
+    second: {fileID: 2100000, guid: 9e72c44eaf4dfc24d9d5e4f8601a7206, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

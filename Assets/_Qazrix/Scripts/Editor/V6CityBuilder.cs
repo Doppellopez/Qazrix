@@ -101,7 +101,7 @@ namespace Qazrix.EditorTools
                 ("V6_cristo_piedra_2", Tinted("V6_cristo_piedra_2", "cristo_piedra.jpg", new Color(1f, 0.82f, 0.52f))),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
-                ("V6_sillar", RomanGraniteMaterial.Ensure()),   // basamento romano de granito (UV de 24 m)
+                ("V6_sillar", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", new Color(1f, 0.88f, 0.66f))),   // basamento romano, con la piedra del arco
                 // los lienzos que entran en el Arco de la Estrella, con la misma piedra que su muro
                 ("V6_arco", WallStone("V6Z_AE_mamposteria", 12.8f, 12.8f)));
 
