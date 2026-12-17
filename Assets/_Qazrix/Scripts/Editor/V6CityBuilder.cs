@@ -93,7 +93,12 @@ namespace Qazrix.EditorTools
 
         private static GameObject ImportWallTowers() =>
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
-                ("V6_dovela", Flat("V6_dovela", new Color(0.72f, 0.69f, 0.63f), 0.05f)),   // las dovelas del Arco del Cristo
+                // el Arco del Cristo, con la piedra dorada de su foto (arco_cristo_textura.py)
+                ("V6_cristo_dorado", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", new Color(1f, 0.88f, 0.66f))),
+                ("V6_cristo_junta", Flat("V6_cristo_junta", new Color(0.50f, 0.42f, 0.31f), 0.02f)),
+                ("V6_cristo_piedra_0", Tinted("V6_cristo_piedra_0", "cristo_piedra.jpg", new Color(1f, 0.87f, 0.63f))),
+                ("V6_cristo_piedra_1", Tinted("V6_cristo_piedra_1", "cristo_piedra.jpg", new Color(0.93f, 0.8f, 0.6f))),
+                ("V6_cristo_piedra_2", Tinted("V6_cristo_piedra_2", "cristo_piedra.jpg", new Color(1f, 0.82f, 0.52f))),
                 ("V6_saetera", Flat("V6_saetera", new Color(0.06f, 0.05f, 0.05f), 0.02f)),
                 ("V6_tapial", TapialMaterial.Ensure()),
                 ("V6_sillar", RomanGraniteMaterial.Ensure()),   // basamento romano de granito (UV de 24 m)
@@ -385,6 +390,15 @@ namespace Qazrix.EditorTools
             Texture2D texture = ZoneTexture(file, false);
             foreach (string property in new[] { "_BaseMap", "_MainTex" })
                 if (material.HasProperty(property)) material.SetTexture(property, texture);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static Material Tinted(string name, string file, Color tint)
+        {
+            Material material = Photo(name, file);
+            foreach (string property in new[] { "_BaseColor", "_Color" })
+                if (material.HasProperty(property)) material.SetColor(property, tint);
             EditorUtility.SetDirty(material);
             return material;
         }

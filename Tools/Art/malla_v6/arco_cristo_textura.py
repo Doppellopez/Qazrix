@@ -98,7 +98,7 @@ def entonar(px, factor, gris=0.25):
 
 
 def guardar(px, nombre, w, h):
-    px = entonar(remuestrear(px, w, h), 0.78 if "sillares" in nombre else 0.86)
+    px = entonar(remuestrear(px, w, h), 0.95, 0.05)        # el dorado de la foto (Jorge, 2026-12-17)
     salida = bpy.data.images.new(nombre, w, h, alpha=True)
     salida.pixels.foreach_set(np.ascontiguousarray(np.clip(remuestrear(px, w, h), 0, 1)[::-1], dtype=np.float32).ravel())
     salida.filepath_raw = str(SALIDA / nombre)
@@ -132,19 +132,9 @@ guardar(fachada, "cristo_fachada.jpg", 1024, 2048)
 PXM, W_M, H_M = 125.0, 32.6, 8.0
 w, h = int(W_M * PXM), int(H_M * PXM)
 atlas = silleria(w, h, PXM)
-# En los primeros 4,8 m (la cara de dentro) va la rosca del arco interior: eje a 2,85 m, arranque a 3,95 m sobre la base.
-ys, xs = np.mgrid[0:h, 0:w]
-dx, dz = xs / PXM - 2.85, (h - 1 - ys) / PXM - 3.95
-radio, angulo = np.hypot(dx, dz), np.arctan2(dz, dx)
-rosca = (dz >= 0) & (radio >= 1.38) & (radio <= 1.95) & (np.abs(dx) <= 1.95)
-atlas[rosca] = mortero(w, h)[rosca]
-DOVELAS = 15
-for i in range(DOVELAS):
-    a0, a1 = np.pi * i / DOVELAS, np.pi * (i + 1) / DOVELAS
-    sel = rosca & (angulo >= a0) & (angulo < a1) & (np.minimum(angulo - a0, a1 - angulo) * radio > 0.011)
-    p = piedra_suelta(int(0.6 * PXM), int(0.45 * PXM))
-    u = np.clip(((radio[sel] - 1.38) * PXM).astype(int), 0, p.shape[1] - 1)
-    v = np.clip(((angulo[sel] - a0) * radio[sel] * PXM).astype(int), 0, p.shape[0] - 1)
-    atlas[sel] = p[v, u]
 guardar(quebrar(atlas, PXM), "cristo_sillares.jpg", 4096, 1024)
+# una piedra sin juntas para dovelas y jambas (cada una es un bloque)
+una = remuestrear(GRANOS[1], 512, 512)
+una[:, :, :3] *= (1.0 + ruido(512, 512, 3) * 0.22 + ruido(512, 512, 24) * 0.14)[:, :, None]
+guardar(una, "cristo_piedra.jpg", 512, 512)
 print("[cristo] texturas guardadas")

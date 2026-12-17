@@ -267,7 +267,9 @@ tapial = Malla("Muralla_Tapial")
 alb = Malla("Muralla_Albarranas")
 saeteras = Malla("Muralla_Saeteras")
 puentes = Malla("Muralla_Puentes")
-dovelas = Malla("Muralla_Dovelas")             # el arco del Cristo, en granito liso para que se lea
+cristo_muro = Malla("Muralla_Cristo")                # el arco del Cristo, con la silleria dorada de su foto
+juntas = Malla("Muralla_Cristo_Juntas")
+dovelas = [Malla(f"Muralla_Cristo_Piedra_{k}") for k in range(3)]
 en_torre = [(q[0], 3.6) for q in torres] + [(q[0], 3.9) for q in albarranas]
 
 # Cuerpo real del lienzo: el de V6_Muralla.fbx (export_v6.py), con los huecos de las zonas. Sin cuerpo no hay almenas ni capas.
@@ -684,7 +686,7 @@ for desde, hasta, grueso, cima in (((27.8, 137.5), (37.4, 145.55), 3.0, 46.9),  
 A_EXT, B_EXT, S_EXT = 1.575, 1.4, 2.5               # arco exterior: semiancho, flecha y arranque sobre el suelo
 A_INT, B_INT, S_INT = 1.4, 1.4, 2.95                # arco interior (arranque sobre el suelo exterior)
 A_BOV, B_BOV, S_BOV = 1.75, 1.6, 3.0                # boveda entre los dos
-DOVELA, HOJA = 0.45, 0.7                            # canto de las dovelas y fondo de cada arco
+DOVELA, HOJA = 0.6, 0.7                            # canto de las dovelas y fondo de cada arco
 
 
 def arco_del_cristo():
@@ -701,49 +703,53 @@ def arco_del_cristo():
     zf = suelo(*(c + n * fondo))                     # suelo de la boca exterior; la calle sube hacia dentro
     base = zf - 1.0
     zt = (coronacion(c - w * 3.5) + coronacion(c + w * 3.5)) / 2      # la coronacion de los lienzos vecinos
-    zr = min(zf + 5.35, zt - 0.6)                    # hasta aqui el sillar; encima, mamposteria
+    zr = zt                                          # silleria hasta la coronacion, como en la foto
     elipse = lambda a, b, z, g: (a * math.cos(math.radians(g)), z + b * math.sin(math.radians(g)))
 
     def tramo(u0, u1, a, b, arranque):
         centro = c + n * ((u0 + u1) / 2)
         medio = (u1 - u0) / 2
         for s0, s1 in ((-izq, -a), (a, der)):
-            sillar.caja(centro + w * ((s0 + s1) / 2), w, n, base, arranque, (s1 - s0) / 2, medio, medio)
+            cristo_muro.caja(centro + w * ((s0 + s1) / 2), w, n, base, arranque, (s1 - s0) / 2, medio, medio)
         perfil = [(-izq, arranque)] + [elipse(a, b, arranque, g) for g in range(180, -1, -10)] + [(der, arranque), (der, zr), (-izq, zr)]
-        sillar.prisma(perfil, u1 - u0, centro, w, n)
+        cristo_muro.prisma(perfil, u1 - u0, centro, w, n)
 
     tramo(fondo - HOJA, fondo, A_EXT, B_EXT, zf + S_EXT)
     tramo(-fondo, -fondo + HOJA, A_INT, B_INT, zf + S_INT)
     tramo(-fondo + HOJA, fondo - HOJA, A_BOV, B_BOV, zf + S_BOV)
 
-    # dovelas resaltadas en las dos caras
+    # como en la foto: dovelas anchas y desiguales, clave saliente y jambas de grandes bloques
+    azar = random.Random(1229)
     for cara, a, b, arranque in ((1, A_EXT, B_EXT, zf + S_EXT), (-1, A_INT, B_INT, zf + S_INT)):
-        paso = 180 / 11
-        # fondo oscuro: asoma entre dovela y dovela y dibuja las juntas
-        saeteras.prisma([elipse(a, b, arranque, g) for g in range(180, -1, -10)]
-                        + [elipse(a + DOVELA, b + DOVELA, arranque, g) for g in range(0, 181, 10)],
-                        0.02, c + n * (cara * (fondo + 0.005)), w, n)
-        for k in range(11):
-            g0, g1 = k * paso + 0.9, (k + 1) * paso - 0.9
-            dovelas.prisma([elipse(a, b, arranque, g1), elipse(a, b, arranque, g0),
-                           elipse(a + DOVELA, b + DOVELA, arranque, g0), elipse(a + DOVELA, b + DOVELA, arranque, g1)],
-                          0.16, c + n * (cara * fondo), w, n)
-
-    # pilares romanos a los lados del hueco, en las dos caras: basa, fuste y capitel bajo el arranque del arco
-    for cara, a, arranque in ((1, A_EXT, zf + S_EXT), (-1, A_INT, zf + S_INT)):
+        juntas.prisma([elipse(a, b, arranque, g) for g in range(180, -1, -10)]
+                      + [elipse(a + DOVELA, b + DOVELA, arranque, g) for g in range(0, 181, 10)],
+                      0.02, c + n * (cara * (fondo + 0.005)), w, n)
+        paso = 180 / 13
+        for k in range(13):
+            g0, g1 = k * paso + 0.45, (k + 1) * paso - 0.45
+            canto = DOVELA + azar.uniform(-0.05, 0.12)
+            dovelas[azar.randrange(3)].prisma([elipse(a, b, arranque, g1), elipse(a, b, arranque, g0),
+                                               elipse(a + canto, b + canto, arranque, g0), elipse(a + canto, b + canto, arranque, g1)],
+                                              azar.uniform(0.08, 0.13), c + n * (cara * fondo), w, n)
         for lado in (-1, 1):
-            eje = c + w * (lado * (a + 0.27))
-            pie = suelo(*(eje + n * (cara * (fondo + 0.3))))
-            for z0, z1, ancho, vuelo in ((pie - 0.6, pie + 0.22, 0.34, 0.34),            # plinto
-                                         (pie + 0.22, pie + 0.36, 0.30, 0.30),           # basa
-                                         (pie + 0.36, arranque - 0.34, 0.23, 0.22),      # fuste
-                                         (arranque - 0.34, arranque - 0.18, 0.28, 0.27),  # collarino
-                                         (arranque - 0.18, arranque, 0.35, 0.34)):       # abaco
-                dovelas.caja(eje + n * (cara * (fondo + vuelo / 2 - 0.02)), w, n, z0, z1, ancho, vuelo / 2, vuelo / 2)
+            z = suelo(*(c + w * (lado * (a + 0.3)) + n * (cara * (fondo + 0.3)))) - 0.5
+            largo = lado > 0
+            while z < arranque - 0.02:
+                alto = azar.uniform(0.42, 0.62)
+                if arranque - z - alto < 0.3:
+                    alto = arranque - z
+                ancho = azar.uniform(0.75, 0.95) if largo else azar.uniform(0.45, 0.6)
+                vuelo = azar.uniform(0.05, 0.1)
+                eje = c + w * (lado * (a + ancho / 2)) + n * (cara * fondo)
+                juntas.caja(c + w * (lado * (a + ancho / 2)) + n * (cara * (fondo + 0.005)), w, n, z, z + alto, ancho / 2, 0.01, 0.01)
+                dovelas[azar.randrange(3)].caja(eje, w, n, z + 0.012, z + alto - 0.012, ancho / 2 - 0.012, vuelo, vuelo)
+                z += alto
+                largo = not largo
+        clave = arranque + b
+        dovelas[1].caja(c + n * (cara * fondo), w, n, clave + 0.02, clave + 0.27, 0.17, 0.2, 0.2)
 
     # remate y almenas como en el lienzo
     centro = c + w * ((der - izq) / 2)
-    remates.caja(centro, w, n, zr, zt, (izq + der) / 2, PIEL - 0.05, PIEL - 0.05)
     sm = -izq + 0.65
     while sm < der - 0.4:
         for lado in (-1, 1):
@@ -859,7 +865,7 @@ mat_arco = bpy.data.materials.new("V6_arco")
 salida = bpy.data.collections.new("Muralla_1229")
 bpy.context.scene.collection.children.link(salida)
 objs = []
-for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco, dovelas):
+for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco, cristo_muro, juntas, *dovelas):
     if not m.f:
         continue
     me = bpy.data.meshes.new(m.nombre)
@@ -876,10 +882,13 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_ar
         for lazo in cara.loops:
             p = lazo.vert.co + D
             u, v = (p.y, p.z) if nx >= ny and nx >= nz else (p.x, p.z) if ny >= nz else (p.x, p.y)
-            lazo[uv].uv = (u / metros, v / metros)
+            mu, mv = (32.6, 8.0) if m is cristo_muro else (1.1, 1.1) if m in dovelas else (metros, metros)
+            lazo[uv].uv = (u / mu, v / mv)
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(bpy.data.materials.new("V6_dovela") if m is dovelas else mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
+    nombre_mat = ("V6_cristo_dorado" if m is cristo_muro else "V6_cristo_junta" if m is juntas else
+                  f"V6_cristo_piedra_{dovelas.index(m)}" if m in dovelas else None)
+    me.materials.append(bpy.data.materials.new(nombre_mat) if nombre_mat else mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
     o = bpy.data.objects.new(m.nombre, me)
     salida.objects.link(o)
     objs.append(o)

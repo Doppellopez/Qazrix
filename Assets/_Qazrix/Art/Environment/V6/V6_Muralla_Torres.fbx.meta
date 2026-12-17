@@ -22,8 +22,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: V6_cristo_dorado
+    second: {fileID: 2100000, guid: 9e72c44eaf4dfc24d9d5e4f8601a7206, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: V6_cristo_fachada
     second: {fileID: 2100000, guid: c67a41f250f548444b4b3e747a25165d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_junta
+    second: {fileID: 2100000, guid: ec6c12d1ad12e4b43afdcd75e3b72a1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_piedra_0
+    second: {fileID: 2100000, guid: 20243382d99fe1643ab09c4cd8d8fd98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_piedra_1
+    second: {fileID: 2100000, guid: 9954c4012f13f144597d6c959e2eca0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_piedra_2
+    second: {fileID: 2100000, guid: f365713b308ebe64b9aee61200a282c7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
