@@ -729,6 +729,18 @@ def arco_del_cristo():
                            elipse(a + DOVELA, b + DOVELA, arranque, g0), elipse(a + DOVELA, b + DOVELA, arranque, g1)],
                           0.16, c + n * (cara * fondo), w, n)
 
+    # pilares romanos a los lados del hueco, en las dos caras: basa, fuste y capitel bajo el arranque del arco
+    for cara, a, arranque in ((1, A_EXT, zf + S_EXT), (-1, A_INT, zf + S_INT)):
+        for lado in (-1, 1):
+            eje = c + w * (lado * (a + 0.27))
+            pie = suelo(*(eje + n * (cara * (fondo + 0.3))))
+            for z0, z1, ancho, vuelo in ((pie - 0.6, pie + 0.22, 0.34, 0.34),            # plinto
+                                         (pie + 0.22, pie + 0.36, 0.30, 0.30),           # basa
+                                         (pie + 0.36, arranque - 0.34, 0.23, 0.22),      # fuste
+                                         (arranque - 0.34, arranque - 0.18, 0.28, 0.27),  # collarino
+                                         (arranque - 0.18, arranque, 0.35, 0.34)):       # abaco
+                dovelas.caja(eje + n * (cara * (fondo + vuelo / 2 - 0.02)), w, n, z0, z1, ancho, vuelo / 2, vuelo / 2)
+
     # remate y almenas como en el lienzo
     centro = c + w * ((der - izq) / 2)
     remates.caja(centro, w, n, zr, zt, (izq + der) / 2, PIEL - 0.05, PIEL - 0.05)

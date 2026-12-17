@@ -185,8 +185,8 @@ namespace Qazrix.Prototype
             if (!_map.OpenObjective()) _map.OpenAt(new Vector3(entry.MarkX, 0f, entry.MarkZ));
         }
 
-        /// <summary>Icono de una vida extra: la cabeza del hidalgo (Assets/Resources/UI/Vida_Hidalgo.png, generado por LifeIconBuilder).</summary>
-        public const string LifeIconResource = "UI/Vida_Hidalgo";
+        /// <summary>Icono de una vida extra: la cara del caballero (Assets/Resources/UI/Vida_Caballero.png, generado por LifeIconBuilder).</summary>
+        public const string LifeIconResource = "UI/Vida_Caballero";
         public const float LifeIconSize = 40f, LifeIconGap = 6f, LifeIconMargin = 16f;
 
         private Texture2D _lifeIcon;
