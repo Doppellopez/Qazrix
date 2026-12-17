@@ -270,6 +270,8 @@ puentes = Malla("Muralla_Puentes")
 cristo_muro = Malla("Muralla_Cristo")                # el arco del Cristo, con la silleria dorada de su foto
 juntas = Malla("Muralla_Cristo_Juntas")
 dovelas = [Malla(f"Muralla_Cristo_Piedra_{k}") for k in range(3)]
+puerta_madera = [Malla(f"Muralla_Cristo_Puerta_{l}") for l in ("Izq", "Der")]      # cada hoja aparte: se abren en el juego
+puerta_hierro = [Malla(f"Muralla_Cristo_Herrajes_{l}") for l in ("Izq", "Der")]
 en_torre = [(q[0], 3.6) for q in torres] + [(q[0], 3.9) for q in albarranas]
 
 # Cuerpo real del lienzo: el de V6_Muralla.fbx (export_v6.py), con los huecos de las zonas. Sin cuerpo no hay almenas ni capas.
@@ -756,6 +758,31 @@ def arco_del_cristo():
         clave = arranque + b
         dovelas[1].caja(c + n * (cara * cota), w, n, clave + 0.02, clave + 0.27, 0.17, 0.2, 0.2)
 
+    # Puerta (Jorge, 2026-12-17): dos hojas de tablones con herrajes, cerradas tras el arco exterior.
+    hueco = A_EXT + 0.07                             # quicio, por detras de la jamba
+    largo = hueco - 0.002
+    giro = 0.0                                       # cerrada (Jorge)
+    for hoja, lado in enumerate((-1, 1)):
+        madera, hierro = puerta_madera[hoja], puerta_hierro[hoja]
+        quicio = c + w * (lado * hueco) + n * (fondo - HOJA - 0.07)
+        d = w * (-lado * math.cos(giro)) - n * math.sin(giro)
+        m = Vector((-d.y, d.x))
+
+        def alto(s):                                 # cerrada, la hoja sigue el medio punto de fuera
+            x = min(abs(hueco - s), A_EXT)
+            return zf + S_EXT + B_EXT * math.sqrt(max(0.0, 1 - (x / A_EXT) ** 2)) + 0.04
+
+        paso_t = largo / 6
+        for k in range(6):
+            s0, s1 = k * paso_t, (k + 1) * paso_t - 0.003
+            madera.prisma([(s0, zf - 0.1), (s1, zf - 0.1), (s1, alto(s1)), ((s0 + s1) / 2, alto((s0 + s1) / 2)), (s0, alto(s0))],
+                                 0.09, quicio, d, m)
+        for z in (0.45, 1.55, 2.6):
+            hierro.caja(quicio + d * (largo / 2), d, m, zf + z, zf + z + 0.11, largo / 2 - 0.02, 0.058, 0.058)
+            for k in range(6):
+                hierro.caja(quicio + d * ((k + 0.5) * paso_t), d, m, zf + z + 0.025, zf + z + 0.085, 0.032, 0.08, 0.08)
+        hierro.caja(quicio + d * (largo - 0.2), d, m, zf + 1.15, zf + 1.33, 0.07, 0.085, 0.085)    # llamador
+
     # remate y almenas como en el lienzo
     centro = c + w * ((der - izq) / 2)
     sm = -izq + 0.65
@@ -873,7 +900,7 @@ mat_arco = bpy.data.materials.new("V6_arco")
 salida = bpy.data.collections.new("Muralla_1229")
 bpy.context.scene.collection.children.link(salida)
 objs = []
-for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco, cristo_muro, juntas, *dovelas):
+for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_arco, cristo_muro, juntas, *dovelas, *puerta_madera, *puerta_hierro):
     if not m.f:
         continue
     me = bpy.data.meshes.new(m.nombre)
@@ -895,8 +922,9 @@ for m in (muro, almenas, alb, puentes, saeteras, remates, tapial, sillar, del_ar
     bm.to_mesh(me)
     bm.free()
     nombre_mat = ("V6_cristo_dorado" if m is cristo_muro else "V6_cristo_junta" if m is juntas else
-                  f"V6_cristo_piedra_{dovelas.index(m)}" if m in dovelas else None)
-    me.materials.append(bpy.data.materials.new(nombre_mat) if nombre_mat else mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
+                  f"V6_cristo_piedra_{dovelas.index(m)}" if m in dovelas else
+                  "V6_cristo_madera" if m in puerta_madera else "V6_cristo_hierro" if m in puerta_hierro else None)
+    me.materials.append((bpy.data.materials.get(nombre_mat) or bpy.data.materials.new(nombre_mat)) if nombre_mat else mat_saetera if m is saeteras else mat_tapial if m is tapial else mat_sillar if m is sillar else mat_arco if m is del_arco else mat)
     o = bpy.data.objects.new(m.nombre, me)
     salida.objects.link(o)
     objs.append(o)

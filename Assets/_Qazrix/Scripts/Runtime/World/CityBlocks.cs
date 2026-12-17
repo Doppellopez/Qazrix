@@ -361,7 +361,11 @@ namespace Qazrix.World
             wallRoot.AddComponent<UnbreachableWall>();
             if (wallModel != null) AddModel(wallModel, "V6_Muralla", wallRoot.transform, 3f);
             // Almenas, torres del lienzo y torres albarranas (Tools/Art/malla_v6/murallas_1229.py): mismo trato que la muralla.
-            if (wallTowersModel != null) AddModel(wallTowersModel, "V6_Muralla_Torres", wallRoot.transform);
+            if (wallTowersModel != null)
+            {
+                GameObject towers = AddModel(wallTowersModel, "V6_Muralla_Torres", wallRoot.transform);
+                CityGate.Build(towers.transform, "Muralla_Cristo", wallRoot.transform);   // el Arco del Cristo tiene puerta
+            }
             if (withColliders) AddBarrier(walls, wallRoot.transform);
 
             Func<double, double, float> ground = (x, z) => GroundAt((float)x, (float)z);

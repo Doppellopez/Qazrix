@@ -95,6 +95,8 @@ namespace Qazrix.EditorTools
             Import("V6_Muralla_Torres.fbx", ("V6_muralla", CityWallMaterial.Ensure()),
                 // el Arco del Cristo, con la piedra dorada de su foto (arco_cristo_textura.py)
                 ("V6_cristo_dorado", Tinted("V6_cristo_dorado", "cristo_sillares.jpg", Color.white)),
+                ("V6_cristo_madera", Tinted("V6_cristo_madera", "Textures_madera_color.png", new Color(0.8f, 0.72f, 0.62f))),
+                ("V6_cristo_hierro", Flat("V6_cristo_hierro", new Color(0.12f, 0.11f, 0.10f), 0.25f)),
                 ("V6_cristo_junta", Flat("V6_cristo_junta", new Color(0.50f, 0.42f, 0.31f), 0.02f)),
                 ("V6_cristo_piedra_0", Tinted("V6_cristo_piedra_0", "cristo_piedra.jpg", new Color(1f, 1f, 1f))),
                 ("V6_cristo_piedra_1", Tinted("V6_cristo_piedra_1", "cristo_piedra.jpg", new Color(0.9f, 0.89f, 0.87f))),

@@ -32,8 +32,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: V6_cristo_hierro
+    second: {fileID: 2100000, guid: c08af6413b253fd49aa0209d92782ba1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: V6_cristo_junta
     second: {fileID: 2100000, guid: ec6c12d1ad12e4b43afdcd75e3b72a1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V6_cristo_madera
+    second: {fileID: 2100000, guid: 5bfc2cf33d57fff4ca8892f38ab7b42a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
