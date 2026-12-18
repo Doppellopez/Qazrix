@@ -216,6 +216,17 @@ namespace Qazrix.Prototype
                 GUI.DrawTexture(LifeIconRect(i, Screen.width), _lifeIcon, ScaleMode.ScaleToFit, true);
         }
 
+        /// <summary>Brújula en la esquina inferior izquierda: gira con lo que mira la cámara (o, sin cámara, el jugador).</summary>
+        private void DrawCompass()
+        {
+            Camera view = Camera.main;
+            Transform eyes = view != null ? view.transform : player != null ? player.transform : null;
+            if (eyes == null) return;
+            Vector3 forward = Vector3.ProjectOnPlane(eyes.forward, Vector3.up);
+            if (forward.sqrMagnitude < 1e-4f) forward = Vector3.ProjectOnPlane(eyes.up, Vector3.up); // mirando justo hacia abajo
+            CompassDial.Draw(CompassDial.Heading(forward));
+        }
+
         private GUIStyle _gameOverStyle;
 
         /// <summary>Fin de partida: velo oscuro sobre todo el juego y el mensaje en el centro.</summary>
@@ -254,6 +265,7 @@ namespace Qazrix.Prototype
             }
 
             DrawExtraLives();
+            DrawCompass();
             if (_inventoryOpen) DrawInventory();
             if (!visible) return;
 
