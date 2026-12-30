@@ -135,7 +135,9 @@ namespace Qazrix.EditorTools
             randomLetter.gameObject.AddComponent<RandomLetterPlacer>().Configure(randomLetter, city, player.transform);
             EditorUtility.SetDirty(randomLetter);
             // La mujer del velo violeta que espera en la X del mapa: desactivada hasta que el mapa elige el punto (D72).
-            EditorUtility.SetDirty(ContactModelBuilder.Build(play));
+            ObjectiveContact contact = ContactModelBuilder.Build(play);
+            ZahraContactBuilder.Attach(contact); // el cuerpo que se ve: Zahra; las primitivas quedan ocultas y llevan la animación
+            EditorUtility.SetDirty(contact);
             PrototypeSceneBuilder.CreateCheckpoint(play, "tras el murete", new Vector3(sx, Ground(sx, sz + 9f) + 1f, sz + 9f), new Vector3(4f, 2.4f, 2f));
 
             // Atalaya en la Torre de Bujaco con salto de fe a un pajar en la calle (F2-04, D55).

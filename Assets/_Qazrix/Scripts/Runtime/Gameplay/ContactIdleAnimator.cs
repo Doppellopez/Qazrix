@@ -11,7 +11,7 @@ namespace Qazrix.Gameplay
     /// </summary>
     public sealed class ContactIdleAnimator : MonoBehaviour
     {
-        private const string ModelName = "Contacto_modelo";
+        public const string ModelName = "Contacto_modelo";
 
         private static readonly string[] HeadParts =
         {
@@ -83,6 +83,8 @@ namespace Qazrix.Gameplay
             Qazrix.Simulation.World.Wind.RelativeToBody(Time.time, transform.eulerAngles.y, out float windForward, out float windRight);
             ContactIdlePose pose = ContactIdle.Sample(Time.time + _offset, windForward, windRight);
 
+            Pose = pose;
+
             // Cambio de peso: el cuerpo entero se desplaza y se ladea desde los pies.
             _model.localPosition = _modelPosition + new Vector3(pose.SwayX, 0f, 0f);
             _model.localRotation = _modelRotation * Quaternion.Euler(0f, 0f, pose.SwayRoll);
@@ -129,7 +131,19 @@ namespace Qazrix.Gameplay
         public float OfferWeight { get; set; }
 
         /// <summary>La mano derecha de Zahra, donde sostiene la llave; null si el modelo aún no está montado.</summary>
-        public Transform RightHand => _rightArm != null ? _rightArm.Find("Mano") : null;
+        public Transform RightHand => HandOverride != null ? HandOverride : _rightArm != null ? _rightArm.Find("Mano") : null;
+
+        /// <summary>Mano del modelo que se ve (<see cref="ZahraModel"/>): si existe, la llave sale de ella y no de la del maniquí.</summary>
+        public Transform HandOverride { get; set; }
+
+        /// <summary>Postura de espera de este fotograma, para el modelo con esqueleto.</summary>
+        public ContactIdlePose Pose { get; private set; }
+
+        /// <summary>Velo de la espalda, con viento e inercia: X = levantado, Y = ladeado (grados).</summary>
+        public Vector2 VeilAngles => new Vector2(_veilLift.Value, _veilRoll.Value);
+
+        /// <summary>Bajo de la túnica, con viento e inercia: X = adelante/atrás, Y = ladeado (grados).</summary>
+        public Vector2 SkirtAngles => new Vector2(_skirtPitch.Value, _skirtRoll.Value);
 
         private Vector3 _lastBodyPosition, _bodyVelocity;
         private float _accelForward, _accelRight, _lastForward, _lastRight;
