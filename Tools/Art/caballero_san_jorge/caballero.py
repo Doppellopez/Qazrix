@@ -223,8 +223,35 @@ for s, lado in ((-1, "der"), (1, "izq")):
 manto("Cofia", [(1.60, 0.100, 0.112, -0.008, 150), (1.70, 0.100, 0.115, -0.006, 130), (1.76, 0.085, 0.102, -0.008, 90),
                 (1.795, 0.055, 0.068, -0.008, 0), (1.806, 0.008, 0.01, -0.008, 0)], MALLA, grueso=0.006)
 # Embozo: tapa boca y nariz y cae sobre el pecho.
-manto("Embozo", [(1.50, 0.125, 0.135, -0.004, 0), (1.57, 0.092, 0.118, -0.010, 0), (1.625, 0.096, 0.126, -0.012, 0),
-                 (1.668, 0.095, 0.131, -0.012, 0)], EMBOZO, pliegues=0.0, grueso=0.008)
+def embozo(mat, seg=96, filas=40):
+    """El embozo con caída: ceñido sobre la nariz, arrugado en rollos en el cuello y con un pico de tela sobre el pecho."""
+    base = [(1.50, 0.125, 0.135, -0.004), (1.57, 0.092, 0.118, -0.010), (1.625, 0.096, 0.126, -0.012), (1.668, 0.095, 0.131, -0.012)]
+    verts, caras = [], []
+    for k in range(filas + 1):
+        z = 1.50 + (1.668 - 1.50) * k / filas
+        n = next(i for i in range(len(base) - 1) if z <= base[i + 1][0] + 1e-9)
+        t = (z - base[n][0]) / (base[n + 1][0] - base[n][0])
+        rx, ry, cy = (base[n][c] + t * (base[n + 1][c] - base[n][c]) for c in (1, 2, 3))
+        alto = k / filas
+        for i in range(seg + 1):
+            a = math.pi / 2 + i / seg * 2 * math.pi             # la costura, en la nuca
+            frente = max(0.0, -math.sin(a))                       # 1 delante, 0 a los lados y detrás
+            # rollos de tela que bajan en V hacia delante; se alisan al llegar a la nariz
+            fase = 2 * math.pi * (z + 0.030 * frente ** 2 + 0.006 * math.sin(3 * a + 0.8)) / 0.043
+            fuerza = 0.010 * min(1.0, (1 - alto) * 1.9) * (0.75 + 0.25 * math.sin(5 * a + 2.0))
+            rollo = fuerza * (0.5 + 0.5 * math.sin(fase)) ** 1.6
+            menudas = 0.0016 * (1 - alto) * (0.5 + 0.5 * math.sin(17 * a + 55 * z))
+            pico = max(0.0, 1 - alto / 0.3) * frente ** 6          # la punta que cae sobre el pecho
+            fuera = rollo + menudas + 0.026 * pico
+            verts.append(((rx + fuera) * math.cos(a), cy + (ry + fuera) * math.sin(a), z - 0.055 * pico))
+    for k in range(filas):
+        for i in range(seg):
+            a, b = k * (seg + 1) + i, (k + 1) * (seg + 1) + i
+            caras.append((a, a + 1, b + 1, b))
+    return objeto("Embozo", verts, caras, mat, True, 0.006)
+
+
+embozo(EMBOZO)
 
 # ---------------------------------------------------------------- capucha, esclavina y capa
 manto("Capucha", [(1.53, 0.165, 0.155, 0.018, 75), (1.62, 0.136, 0.158, 0.012, 108), (1.71, 0.138, 0.165, 0.004, 112),
@@ -396,7 +423,7 @@ for cara in modelo.data.polygons:
     if max(us) - min(us) > 0.5:                              # la costura, detrás
         us = [t + 1 if t < 0.5 else t for t in us]
     for bucle, p, t in zip(cara.loop_indices, puntos, us):
-        uvs[bucle].uv = (t, (p.z - 1.50) / 0.168)
+        uvs[bucle].uv = (t, (p.z - 1.445) / 0.223)
 nodos = EMBOZO.node_tree
 imagen = nodos.nodes.new("ShaderNodeTexImage")
 imagen.image = bpy.data.images.load(str(FBX.parent / "Caballero_Embozo.png"))
