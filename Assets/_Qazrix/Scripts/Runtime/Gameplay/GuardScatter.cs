@@ -28,9 +28,22 @@ namespace Qazrix.Gameplay
 
         /// <summary>Pieza de la escalinata de la Plaza Mayor y hasta dónde llega «delante de ella» (m desde su centro).</summary>
         private const string StairsPiece = "Arco_Estrella__AE_escalinata";
-        public const float StairsFront = 30f;
+        public const float StairsFront = 45f;
         private const float WallMargin = 2f;
         private Vector3? _stairs;
+
+        /// <summary>El rectángulo que ocupa el recinto amurallado: sus casillas reparten a los guardias de dentro.</summary>
+        public static Rect WalledArea()
+        {
+            double x0 = double.MaxValue, x1 = double.MinValue, z0 = double.MaxValue, z1 = double.MinValue;
+            for (int i = 0; i < CityRing.Count; i++)
+            {
+                (double x, double z) = CityRing.Point(i);
+                x0 = System.Math.Min(x0, x); x1 = System.Math.Max(x1, x);
+                z0 = System.Math.Min(z0, z); z1 = System.Math.Max(z1, z);
+            }
+            return Rect.MinMaxRect((float)x0, (float)z0, (float)x1, (float)z1);
+        }
 
         /// <summary>¿Es uno de los guardias de la plaza?</summary>
         public static bool IsPlazaGuard(GuardController guard) => guard.name == "Guardia" || guard.name == "Guardia_2";
@@ -69,6 +82,7 @@ namespace Qazrix.Gameplay
             // la gasta), así cada partida se reparte por todo el casco antiguo y no se acumulan en un barrio. Las casillas sin calles
             // alcanzables (el monte de las afueras) se saltan rápido. Si ninguna casilla sirve, prueba en cualquier parte.
             var cells = new List<Rect>();
+            area = WalledArea();
             float cw = area.width / Columns, ch = area.height / Rows;
             for (int r = 0; r < Rows; r++)
                 for (int c = 0; c < Columns; c++)
@@ -78,6 +92,9 @@ namespace Qazrix.Gameplay
                 int j = Random.Range(0, i + 1);
                 (cells[i], cells[j]) = (cells[j], cells[i]);
             }
+
+            // si un guardia no cabe con la separación normal, se le deja estar más cerca de sus compañeros antes que fuera de su zona
+            float spacing = MinBetweenGuards;
 
             bool TryPlace(GuardController guard, Transform[] points, Rect from, int attempts)
             {
@@ -93,7 +110,7 @@ namespace Qazrix.Gameplay
                     if (!Allowed(guard, spot)) continue;
                     if (city.IsClear(spot.x, spot.z, 24f)) continue;                 // el ajuste a la malla puede sacarlo del casco
                     if (Flat(spot, start) < MinFromPlayer) continue;
-                    if (taken.Exists(t => Flat(t, spot) < MinBetweenGuards)) continue;
+                    if (taken.Exists(t => Flat(t, spot) < spacing)) continue;
                     if (!CanReach(startHit.position, spot, path)) continue;
                     if (!BuildRoute(guard, spot, points.Length, path, out Vector3[] route)) continue;
 
@@ -114,19 +131,25 @@ namespace Qazrix.Gameplay
                 if (points == null || points.Length == 0) continue;
 
                 bool placed = false;
+                Rect zone = area;
                 if (IsPlazaGuard(guard) && _stairs != null)
                 {
                     Vector3 s = _stairs.Value;
-                    TryPlace(guard, points, new Rect(s.x - StairsFront, s.z - StairsFront, StairsFront * 2f, StairsFront * 2f), Attempts);
-                    continue;
+                    zone = new Rect(s.x - StairsFront, s.z - StairsFront, StairsFront * 2f, StairsFront * 2f);
                 }
-                for (int k = 0; k < cells.Count && !placed; k++)
+                else
                 {
-                    if (!TryPlace(guard, points, cells[k], CellAttempts)) continue;
-                    cells.RemoveAt(k); // casilla gastada: el siguiente guardia va a otra
-                    placed = true;
+                    for (int k = 0; k < cells.Count && !placed; k++)
+                    {
+                        if (!TryPlace(guard, points, cells[k], CellAttempts)) continue;
+                        cells.RemoveAt(k); // casilla gastada: el siguiente guardia va a otra
+                        placed = true;
+                    }
                 }
-                if (!placed) TryPlace(guard, points, area, Attempts);
+                for (spacing = MinBetweenGuards; !placed && spacing > 2f; spacing *= 0.6f)
+                    placed = TryPlace(guard, points, zone, Attempts);
+                spacing = MinBetweenGuards;
+                if (!placed) Debug.LogWarning($"[Qazrix] Sin sitio para {guard.name}");
             }
             Debug.Log($"[Qazrix] Guardias repartidos al azar por la parte antigua: {Placed.Count}");
         }

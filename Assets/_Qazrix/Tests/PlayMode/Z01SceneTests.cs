@@ -675,7 +675,7 @@ namespace Qazrix.Tests.PlayMode
         }
 
         /// <summary>Desde el punto de salida del juego, siguiendo el camino de la malla de navegación y andando con las teclas: ¿se llega a la trampilla?</summary>
-        [UnityTest, Explicit("Diagnóstico: el paseo automático no sabe rodear obstáculos y falla; no demuestra que la ruta esté cortada")]
+        [UnityTest, Timeout(400000), Explicit("Diagnóstico: el paseo automático no sabe rodear obstáculos y falla; no demuestra que la ruta esté cortada")]
         public IEnumerator TheAlcazarDoor_CanBeReachedOnFootFromTheSpawn()
         {
             yield return LoadScene();
@@ -714,8 +714,11 @@ namespace Qazrix.Tests.PlayMode
                 if (Physics.CapsuleCast(a0, a0 + Vector3.up * 0.9f, 0.3f, dir0.normalized, out RaycastHit hit0, dir0.magnitude, ~0, QueryTriggerInteraction.Ignore))
                     Debug.Log($"[Qazrix] RUTA tramo {i}: de ({way[i - 1].x:0.0}, {way[i - 1].y:0.0}, {way[i - 1].z:0.0}) a ({way[i].x:0.0}, {way[i].y:0.0}, {way[i].z:0.0}) choca con {hit0.collider.name} a {hit0.distance:0.0} m en ({hit0.point.x:0.0}, {hit0.point.y:0.0}, {hit0.point.z:0.0})");
             }
+            // Se comprueba que el camino se puede andar; los guardias, que atrapan al jugador y lo devuelven a la salida, fuera.
+            foreach (GuardController g in Object.FindObjectsByType<GuardController>(FindObjectsSortMode.None)) g.gameObject.SetActive(false);
             Time.timeScale = 1f;
-            int step = 0; float end = Time.time + 20f, checkAt = Time.time + 3f; Vector3 mark = spawn;
+            float limit = pathLength / 2.2f * 1.5f; // andando a 2,2 m/s, con margen
+            int step = 0; float end = Time.time + limit, checkAt = Time.time + 3f; Vector3 mark = spawn;
             bool w = false, a = false, s = false, d = false, stuck = false;
             while (Time.time < end && step < way.Count)
             {
@@ -737,7 +740,7 @@ namespace Qazrix.Tests.PlayMode
             if (d) Release(_keyboard.dKey);
             if (a) Release(_keyboard.aKey);
             Vector3 last = _player.transform.position;
-            Debug.Log($"[Qazrix] RUTA {(step >= way.Count ? "LLEGA a la trampilla" : stuck ? "ATASCADO" : "TIEMPO AGOTADO")} en el punto {step} de {way.Count}; termina en ({last.x:0.0}, {last.y:0.0}, {last.z:0.0}), a {Vector2.Distance(new Vector2(last.x, last.z), new Vector2(trap.x, trap.z)):0.0} m de la trampilla, tras {Time.time - (end - 20f):0} s de juego");
+            Debug.Log($"[Qazrix] RUTA {(step >= way.Count ? "LLEGA a la trampilla" : stuck ? "ATASCADO" : "TIEMPO AGOTADO")} en el punto {step} de {way.Count}; termina en ({last.x:0.0}, {last.y:0.0}, {last.z:0.0}), a {Vector2.Distance(new Vector2(last.x, last.z), new Vector2(trap.x, trap.z)):0.0} m de la trampilla, tras {Time.time - (end - limit):0} s de juego");
             Assert.GreaterOrEqual(step, way.Count, "se llega andando desde la salida hasta la trampilla");
         }
 
@@ -1298,7 +1301,7 @@ namespace Qazrix.Tests.PlayMode
                 Assert.IsFalse(_city.IsClear(home.x, home.z, 24f), $"{g.name} está en el casco, con edificios alrededor");
                 Assert.IsTrue(Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out RaycastHit floor, 1.5f, ~0, QueryTriggerInteraction.Ignore), $"{g.name} pisa el suelo");
                 Assert.Less(Mathf.Abs(floor.point.y - p.y), 0.35f, $"{g.name} a ras de suelo");
-                Assert.GreaterOrEqual(Vector2.Distance(new Vector2(p.x, p.z), new Vector2(spawn.x, spawn.z)), 29f, $"{g.name} lejos del jugador");
+                Assert.GreaterOrEqual(Vector2.Distance(new Vector2(home.x, home.z), new Vector2(spawn.x, spawn.z)), 29f, $"{g.name} lejos del jugador");
             }
             // Separación en el momento de colocarlos (después ya andan su ronda y pueden acercarse unos metros).
             Vector3[] placed = scatter.Placed.Values.ToArray();
@@ -1308,7 +1311,7 @@ namespace Qazrix.Tests.PlayMode
 
             // Repartidos por todo el casco: cada guardia va a una casilla distinta (8 × 8 sobre la zona) mientras haya casillas con
             // calles alcanzables; las del borde, casi sin edificios, quedan vacías y sus guardias se reparten por el resto.
-            Rect area = _city.LocalArea;
+            Rect area = Qazrix.Gameplay.GuardScatter.WalledArea();
             var cellsUsed = new System.Collections.Generic.HashSet<int>();
             foreach (Vector3 q in placed)
             {
