@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Qazrix.AI;
+using Qazrix.Simulation.World;
 using Qazrix.World;
 using UnityEngine;
 using UnityEngine.AI;
@@ -9,8 +10,8 @@ namespace Qazrix.Gameplay
     /// <summary>
     /// Al empezar cada partida reparte a todos los guardias por la parte antigua, en sitios al azar y a ras de suelo: cada uno
     /// recibe un punto de calle alcanzable andando desde la salida (con edificios alrededor, no en el descampado) y una ronda
-    /// nueva de unos 10–18 m de radio alrededor. Nunca queda uno a menos de 30 m del jugador ni a menos de 30 m de otro.
-    /// Si no encuentra sitio para alguno, ese guardia se queda donde estaba.
+    /// nueva alrededor. Los dos de la plaza rondan delante de la escalinata del Arco de la Estrella; todos los demás, dentro de la
+    /// muralla, sin que la ronda salga de ahí. Nunca queda uno a menos de 30 m del jugador ni a menos de 20 m de otro.
     /// </summary>
     public sealed class GuardScatter : MonoBehaviour
     {
@@ -24,6 +25,22 @@ namespace Qazrix.Gameplay
         private const int CellAttempts = 40;          // intentos por casilla antes de pasar a la siguiente
         private const float MinRoute = 24f;  // rondas más largas (antes 10–18 m), a petición de Jorge (2026-11-24)
         private const float MaxRoute = 44f;
+
+        /// <summary>Pieza de la escalinata de la Plaza Mayor y hasta dónde llega «delante de ella» (m desde su centro).</summary>
+        private const string StairsPiece = "Arco_Estrella__AE_escalinata";
+        public const float StairsFront = 30f;
+        private const float WallMargin = 2f;
+        private Vector3? _stairs;
+
+        /// <summary>¿Es uno de los guardias de la plaza?</summary>
+        public static bool IsPlazaGuard(GuardController guard) => guard.name == "Guardia" || guard.name == "Guardia_2";
+
+        /// <summary>¿Puede rondar ese guardia por el punto? Plaza: fuera de la muralla, delante de la escalinata. Resto: dentro.</summary>
+        public bool Allowed(GuardController guard, Vector3 point)
+        {
+            if (!IsPlazaGuard(guard) || _stairs == null) return CityRing.Contains(point.x, point.z, WallMargin);
+            return !CityRing.Contains(point.x, point.z) && Flat(point, _stairs.Value) <= StairsFront;
+        }
 
         /// <summary>Dónde se puso cada guardia en esta partida (para pruebas).</summary>
         public readonly Dictionary<GuardController, Vector3> Placed = new Dictionary<GuardController, Vector3>();
@@ -39,6 +56,9 @@ namespace Qazrix.Gameplay
             if (city == null || player == null) return;
             Rect area = city.LocalArea;
             if (area.width <= 0f) return;
+
+            GameObject stairs = GameObject.Find(StairsPiece);
+            if (stairs != null && stairs.TryGetComponent(out Renderer stairsRenderer)) _stairs = stairsRenderer.bounds.center;
 
             var path = new NavMeshPath();
             var taken = new List<Vector3>();
@@ -64,16 +84,18 @@ namespace Qazrix.Gameplay
                 for (int attempt = 0; attempt < attempts; attempt++)
                 {
                     float x = Random.Range(from.xMin, from.xMax), z = Random.Range(from.yMin, from.yMax);
+                    if (!Allowed(guard, new Vector3(x, 0f, z))) continue;
                     if (city.IsClear(x, z, 25f)) continue;                           // sin edificios cerca: fuera del casco
                     if (!city.IsClear(x, z, 3f) || !city.IsClear(x, z, 2f)) continue; // dentro o pegado a un edificio
                     if (!Ground(x, z, out Vector3 ground)) continue;
                     if (!NavMesh.SamplePosition(ground, out NavMeshHit onMesh, 1.5f, NavMesh.AllAreas)) continue;
                     Vector3 spot = onMesh.position;
+                    if (!Allowed(guard, spot)) continue;
                     if (city.IsClear(spot.x, spot.z, 24f)) continue;                 // el ajuste a la malla puede sacarlo del casco
                     if (Flat(spot, start) < MinFromPlayer) continue;
                     if (taken.Exists(t => Flat(t, spot) < MinBetweenGuards)) continue;
                     if (!CanReach(startHit.position, spot, path)) continue;
-                    if (!BuildRoute(spot, points.Length, path, out Vector3[] route)) continue;
+                    if (!BuildRoute(guard, spot, points.Length, path, out Vector3[] route)) continue;
 
                     for (int i = 0; i < points.Length; i++) points[i].position = route[i];
                     Vector3 toward = route[1 % route.Length] - route[0];
@@ -92,6 +114,12 @@ namespace Qazrix.Gameplay
                 if (points == null || points.Length == 0) continue;
 
                 bool placed = false;
+                if (IsPlazaGuard(guard) && _stairs != null)
+                {
+                    Vector3 s = _stairs.Value;
+                    TryPlace(guard, points, new Rect(s.x - StairsFront, s.z - StairsFront, StairsFront * 2f, StairsFront * 2f), Attempts);
+                    continue;
+                }
                 for (int k = 0; k < cells.Count && !placed; k++)
                 {
                     if (!TryPlace(guard, points, cells[k], CellAttempts)) continue;
@@ -104,7 +132,7 @@ namespace Qazrix.Gameplay
         }
 
         /// <summary>Ronda alrededor de <paramref name="center"/>: puntos sobre la malla, unidos entre sí por un camino corto.</summary>
-        private bool BuildRoute(Vector3 center, int count, NavMeshPath path, out Vector3[] route)
+        private bool BuildRoute(GuardController guard, Vector3 center, int count, NavMeshPath path, out Vector3[] route)
         {
             route = null;
             var found = new List<Vector3> { center };
@@ -118,9 +146,13 @@ namespace Qazrix.Gameplay
                 if (!Ground(wanted.x, wanted.z, out Vector3 g) || !NavMesh.SamplePosition(g, out NavMeshHit hit, 1.5f, NavMesh.AllAreas)) continue;
                 if (!NavMesh.CalculatePath(found[found.Count - 1], hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
                 if (found.Exists(f => Flat(f, hit.position) < 5f)) continue;
+                if (!System.Array.TrueForAll(path.corners, c => Allowed(guard, c))) continue;   // el camino tampoco sale de su zona
                 found.Add(hit.position);
             }
             if (found.Count < 3) return false;
+            // la vuelta del último punto al primero, igual
+            if (!NavMesh.CalculatePath(found[found.Count - 1], center, NavMesh.AllAreas, path)
+                || !System.Array.TrueForAll(path.corners, c => Allowed(guard, c))) return false;
 
             route = new Vector3[count];
             for (int i = 0; i < count; i++) route[i] = found[i % found.Count]; // con menos puntos que casillas, se repiten

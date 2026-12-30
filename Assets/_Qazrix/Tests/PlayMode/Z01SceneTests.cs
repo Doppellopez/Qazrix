@@ -1292,6 +1292,9 @@ namespace Qazrix.Tests.PlayMode
                 Assert.IsTrue(_city.IsClear(p.x, p.z, 1.5f), $"{g.name} no nace dentro de un edificio");
                 // Donde se le colocó (ya ha echado a andar) y con el mismo radio que exige el reparto (GuardScatter).
                 Vector3 home = scatter.Placed[g];
+                Assert.IsTrue(scatter.Allowed(g, home), $"{g.name} dentro de la muralla o delante de la escalinata ({home})");
+                foreach (Transform w in g.Waypoints)
+                    Assert.IsTrue(scatter.Allowed(g, w.position), $"la ronda de {g.name} no sale de su zona ({w.position})");
                 Assert.IsFalse(_city.IsClear(home.x, home.z, 24f), $"{g.name} está en el casco, con edificios alrededor");
                 Assert.IsTrue(Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out RaycastHit floor, 1.5f, ~0, QueryTriggerInteraction.Ignore), $"{g.name} pisa el suelo");
                 Assert.Less(Mathf.Abs(floor.point.y - p.y), 0.35f, $"{g.name} a ras de suelo");

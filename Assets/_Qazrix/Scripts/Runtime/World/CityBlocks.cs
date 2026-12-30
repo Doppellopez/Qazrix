@@ -410,7 +410,407 @@ namespace Qazrix.World
             foreach (MeshFilter filter in GetComponentsInChildren<MeshFilter>())
                 if (filter.sharedMesh != null) total += (int)(filter.sharedMesh.GetIndexCount(0) / 3);
             TriangleCount = total;
+            // Va después de las cuentas: son solo adorno, sin colisionador.
+            BuildHouseFronts(facades, buildings.GetComponentInChildren<MeshRenderer>());
             BuildSeconds = Time.realtimeSinceStartup - start;
+        }
+
+        /// <summary>Casas humildes construidas en los frentes del caserío.</summary>
+        public int HouseCount { get; private set; }
+
+        /// <summary>
+        /// El caserío de la V6 son volúmenes lisos: sus frentes se reparten en casas de 7 a 12 m (<see cref="HouseFronts"/>), cada una
+        /// con su tono de revoco, una puerta baja, un ventanuco y una junta con la vecina. Son láminas pegadas al muro, sin
+        /// colisionador: no cambian alturas, trepadas ni navegación.
+        /// </summary>
+        /// <summary>Los paños verticales de las mallas, cada uno como un tramo de A a B (el edificio a la izquierda) con su altura.</summary>
+        private List<FrontPiece> ModelWalls(List<MeshFilter> facades)
+        {
+            var result = new List<FrontPiece>();
+            var planes = new Dictionary<(int, int), List<(double From, double To, float Top, Vector3 N, float Offset)>>();
+            foreach (MeshFilter filter in facades)
+            {
+                if (filter == null || filter.sharedMesh == null || !filter.gameObject.activeInHierarchy) continue;
+                Vector3[] vertices = filter.sharedMesh.vertices;
+                for (int i = 0; i < vertices.Length; i++) vertices[i] = transform.InverseTransformPoint(filter.transform.TransformPoint(vertices[i]));
+                planes.Clear();
+                for (int sub = 0; sub < filter.sharedMesh.subMeshCount; sub++)
+                {
+                    int[] triangles = filter.sharedMesh.GetTriangles(sub);
+                    for (int i = 0; i + 2 < triangles.Length; i += 3)
+                    {
+                        Vector3 a = vertices[triangles[i]], b = vertices[triangles[i + 1]], c = vertices[triangles[i + 2]];
+                        Vector3 n = Vector3.Cross(b - a, c - a).normalized;
+                        if (Mathf.Abs(n.y) > 0.2f) continue;
+                        n.y = 0f;
+                        n.Normalize();
+                        float offset = Vector3.Dot(n, a);
+                        var key = (Mathf.RoundToInt(Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg / 2f), Mathf.RoundToInt(offset * 10f));
+                        if (!planes.TryGetValue(key, out var list)) planes[key] = list = new List<(double, double, float, Vector3, float)>();
+                        var along = new Vector3(-n.z, 0f, n.x);
+                        float s0 = Vector3.Dot(along, a), s1 = Vector3.Dot(along, b), s2 = Vector3.Dot(along, c);
+                        list.Add((Mathf.Min(s0, Mathf.Min(s1, s2)), Mathf.Max(s0, Mathf.Max(s1, s2)), Mathf.Max(a.y, Mathf.Max(b.y, c.y)), n, offset));
+                    }
+                }
+                foreach (var list in planes.Values)
+                {
+                    list.Sort((p, q) => p.From.CompareTo(q.From));
+                    var run = list[0];
+                    for (int i = 1; i <= list.Count; i++)
+                    {
+                        if (i < list.Count && list[i].From <= run.To + 0.05 && Mathf.Abs(list[i].Top - run.Top) < 0.5f)
+                        {
+                            run.To = Math.Max(run.To, list[i].To);
+                            continue;
+                        }
+                        if (run.To - run.From > 0.3)
+                        {
+                            var along = new Vector3(-run.N.z, 0f, run.N.x);
+                            Vector3 a = run.N * run.Offset + along * (float)run.From, b = run.N * run.Offset + along * (float)run.To;
+                            result.Add(new FrontPiece
+                            {
+                                A = new Vec2(a.x, a.z), B = new Vec2(b.x, b.z), Part = new BuildingPart { RoofHeight = run.Top }
+                            });
+                        }
+                        if (i < list.Count) run = list[i];
+                    }
+                }
+            }
+            return result;
+        }
+
+        private void BuildHouseFronts(List<MeshFilter> facades, MeshRenderer sample)
+        {
+            HouseCount = 0;
+            Physics.SyncTransforms(); // las comprobaciones de muro van contra los colisionadores recién puestos
+            if (sample == null || sample.sharedMaterial == null) return;
+            // Las paredes se sacan de las mallas del caserío (las que se ven), no del contorno de las azoteas: así ninguna calle
+            // se queda sin casas. «Ocupado» es cualquier cosa levantada delante, también un monumento.
+            bool Occupied(double x, double z)
+            {
+                var from = transform.TransformPoint(new Vector3((float)x, 300f, (float)z));
+                return Physics.Raycast(from, Vector3.down, out RaycastHit hit, 600f, ~0, QueryTriggerInteraction.Ignore)
+                       && transform.InverseTransformPoint(hit.point).y > GroundAt((float)x, (float)z) + 2f;
+            }
+            List<HouseFront> houses = HouseFronts.Build(ModelWalls(facades), Occupied);
+
+            Color[] tones = { new Color(1f, 1f, 1f), new Color(1.12f, 1.0f, 0.82f), new Color(0.80f, 0.70f, 0.62f), new Color(1.18f, 1.17f, 1.12f) };
+            // puertas y ventanas: madera, dos piedras de sillar, hierro y el fondo oscuro de los huecos
+            const int Wood = 4, Stone = 5, Stone2 = 6, Iron = 7, Dark = 8;
+            var batches = new (List<Vector3> V, List<Vector2> U, List<int> T)[9];
+            for (int i = 0; i < batches.Length; i++) batches[i] = (new List<Vector3>(), new List<Vector2>(), new List<int>());
+
+            void Quad(int batch, Vec2 a, Vec2 b, float bottomA, float bottomB, float top, float out_, float u0, float ground)
+            {
+                var along = new Vector3((float)(b.X - a.X), 0f, (float)(b.Z - a.Z));
+                float length = along.magnitude;
+                if (length < 0.02f) return;
+                Vector3 n = new Vector3(along.z, 0f, -along.x) / length;
+                var (v, u, t) = batches[batch];
+                int k = v.Count;
+                v.Add(new Vector3((float)a.X, bottomA, (float)a.Z) + n * out_);
+                v.Add(new Vector3((float)a.X, top, (float)a.Z) + n * out_);
+                v.Add(new Vector3((float)b.X, top, (float)b.Z) + n * out_);
+                v.Add(new Vector3((float)b.X, bottomB, (float)b.Z) + n * out_);
+                u.Add(new Vector2(u0 / FacadeWidth, (bottomA - ground + FacadeBelowGround) / FacadeHeight));
+                u.Add(new Vector2(u0 / FacadeWidth, (top - ground + FacadeBelowGround) / FacadeHeight));
+                u.Add(new Vector2((u0 + length) / FacadeWidth, (top - ground + FacadeBelowGround) / FacadeHeight));
+                u.Add(new Vector2((u0 + length) / FacadeWidth, (bottomB - ground + FacadeBelowGround) / FacadeHeight));
+                t.Add(k); t.Add(k + 1); t.Add(k + 2);
+                t.Add(k); t.Add(k + 2); t.Add(k + 3);
+            }
+
+            // Una pieza con volumen pegada al paño a-b: de s0 a s1 metros desde a, de la cota y0 a y1 y de d0 a d1 metros por delante
+            // del muro. Se dibujan el frente y los cuatro cantos (la espalda va contra la pared); UV en metros.
+            void Block(int batch, Vec2 a, Vec2 b, double s0, double s1, float y0, float y1, float d0, float d1)
+            {
+                var along = new Vector3((float)(b.X - a.X), 0f, (float)(b.Z - a.Z)).normalized;
+                var out_ = new Vector3(along.z, 0f, -along.x);
+                var origin = new Vector3((float)a.X, 0f, (float)a.Z);
+                Vector3 P(double s_, float y, float d) => origin + along * (float)s_ + Vector3.up * y + out_ * d;
+                var (v, u, t) = batches[batch];
+                const float Tile = 1.2f;
+                void Face(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float wide, float high)
+                {
+                    int k = v.Count;
+                    v.Add(p0); v.Add(p1); v.Add(p2); v.Add(p3);
+                    var shift = new Vector2((float)s0 * 0.37f, y0 * 0.29f); // cada sillar coge un trozo distinto de la piedra
+                    u.Add(shift); u.Add(shift + new Vector2(0f, high / Tile));
+                    u.Add(shift + new Vector2(wide / Tile, high / Tile)); u.Add(shift + new Vector2(wide / Tile, 0f));
+                    t.Add(k); t.Add(k + 1); t.Add(k + 2);
+                    t.Add(k); t.Add(k + 2); t.Add(k + 3);
+                }
+                float w = (float)(s1 - s0), h_ = y1 - y0, deep = d1 - d0;
+                Face(P(s0, y0, d1), P(s0, y1, d1), P(s1, y1, d1), P(s1, y0, d1), w, h_);
+                Face(P(s0, y0, d0), P(s0, y1, d0), P(s0, y1, d1), P(s0, y0, d1), deep, h_);
+                Face(P(s1, y0, d1), P(s1, y1, d1), P(s1, y1, d0), P(s1, y0, d0), deep, h_);
+                Face(P(s0, y1, d1), P(s0, y1, d0), P(s1, y1, d0), P(s1, y1, d1), deep, w);
+                Face(P(s0, y0, d0), P(s0, y0, d1), P(s1, y0, d1), P(s1, y0, d0), deep, w);
+            }
+
+            // Puerta de 0,9 x 1,75 m: jambas de sillares alternos, dintel de una pieza, umbral, tablones con flejes, clavos y aldaba.
+            void Door(Vec2 a, Vec2 b, double at, float ground, int variant)
+            {
+                double left = at - 0.45, right = at + 0.45;
+                float top = ground + 1.75f;
+                Block(Dark, a, b, left, right, ground - 0.1f, top, 0.03f, 0.038f);
+                for (int plank = 0; plank < 5; plank++)
+                    Block(Wood, a, b, left + plank * 0.18 + 0.004, left + (plank + 1) * 0.18 - 0.004, ground - 0.05f, top, 0.038f,
+                        0.062f + ((plank + variant) % 3) * 0.004f);
+                foreach (float z in new[] { 0.28f, 1.32f })
+                {
+                    Block(Iron, a, b, left + 0.03, right - 0.14, ground + z, ground + z + 0.055f, 0.06f, 0.08f);
+                    for (int nail = 0; nail < 5; nail++)
+                        Block(Iron, a, b, left + 0.08 + nail * 0.15, left + 0.11 + nail * 0.15, ground + z + 0.012f, ground + z + 0.043f, 0.08f, 0.095f);
+                }
+                Block(Iron, a, b, right - 0.2, right - 0.12, ground + 0.96f, ground + 1.06f, 0.06f, 0.09f);   // chapa de la aldaba
+                Block(Iron, a, b, right - 0.175, right - 0.145, ground + 0.87f, ground + 0.98f, 0.085f, 0.105f);
+                double[] widths = variant % 2 == 0 ? new[] { 0.26, 0.19, 0.25, 0.18 } : new[] { 0.19, 0.27, 0.18, 0.24 };
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    float y = ground - 0.15f;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        float next = k == 3 ? top : ground + 0.44f * (k + 1);
+                        double w = widths[(k + (side > 0 ? 2 : 0)) % 4];
+                        Block((k + variant) % 2 == 0 ? Stone : Stone2, a, b, side < 0 ? left - w : right, side < 0 ? left : right + w,
+                            y + 0.008f, next - 0.008f, 0.02f, 0.1f);
+                        y = next;
+                    }
+                }
+                Block(Stone, a, b, left - 0.24, right + 0.24, top, top + 0.24f, 0.02f, 0.12f);                 // dintel
+                Block(Stone2, a, b, left - 0.14, right + 0.14, ground - 0.35f, ground + 0.07f, 0.02f, 0.24f);  // umbral
+            }
+
+            // Ventanuco de 0,42 x 0,48 m con alféizar, jambas y dintel; unas veces con reja y otras con la contraventana echada.
+            void Window(Vec2 a, Vec2 b, double at, float ground, int variant)
+            {
+                double left = at - 0.21, right = at + 0.21;
+                float low = ground + 1.62f, high = low + 0.48f;
+                Block(Dark, a, b, left, right, low, high, 0.03f, 0.038f);
+                Block(Stone2, a, b, left - 0.17, right + 0.17, low - 0.13f, low, 0.02f, 0.15f);       // alféizar
+                Block(Stone, a, b, left - 0.18, right + 0.18, high, high + 0.16f, 0.02f, 0.11f);      // dintel
+                Block(Stone, a, b, left - 0.13, left, low, high, 0.02f, 0.09f);
+                Block(Stone, a, b, right, right + 0.13, low, high, 0.02f, 0.09f);
+                if (variant % 2 == 0)
+                {
+                    foreach (double bar in new[] { at - 0.075, at + 0.075 })
+                        Block(Iron, a, b, bar - 0.012, bar + 0.012, low, high, 0.062f, 0.082f);
+                    Block(Iron, a, b, left, right, low + 0.23f, low + 0.255f, 0.07f, 0.09f);
+                }
+                else
+                {
+                    for (int plank = 0; plank < 3; plank++)
+                        Block(Wood, a, b, left + plank * 0.14 + 0.004, left + (plank + 1) * 0.14 - 0.004, low + 0.005f, high - 0.005f, 0.04f, 0.06f);
+                    Block(Iron, a, b, left + 0.02, right - 0.1, low + 0.36f, low + 0.385f, 0.058f, 0.072f);
+                }
+            }
+
+            // ¿hay calle delante? (no un monumento ni otra pieza pegada)
+            bool Clear_(Vec2 a, Vec2 b, double at, float y)
+            {
+                double dx = b.X - a.X, dz = b.Z - a.Z, length = Math.Sqrt(dx * dx + dz * dz);
+                var from = new Vector3((float)(a.X + dx * at / length), y, (float)(a.Z + dz * at / length));
+                var n = new Vector3((float)(dz / length), 0f, (float)(-dx / length));
+                // en los dos sentidos: de dentro de un volumen no se ven sus caras
+                return !Physics.Raycast(transform.TransformPoint(from + n * 0.08f), transform.TransformDirection(n), 0.9f, ~0, QueryTriggerInteraction.Ignore)
+                       && !Physics.Raycast(transform.TransformPoint(from + n * 0.9f), transform.TransformDirection(-n), 0.82f, ~0, QueryTriggerInteraction.Ignore);
+            }
+
+            // ¿hay muro detrás, a paño? El contorno sale de las azoteas y no siempre coincide con las paredes del modelo.
+            bool Backed(Vec2 a, Vec2 b, double at, float y)
+            {
+                double dx = b.X - a.X, dz = b.Z - a.Z, length = Math.Sqrt(dx * dx + dz * dz);
+                var from = new Vector3((float)(a.X + dx * at / length), y, (float)(a.Z + dz * at / length));
+                var n = new Vector3((float)(dz / length), 0f, (float)(-dx / length));
+                return Physics.Raycast(transform.TransformPoint(from + n * 0.12f), transform.TransformDirection(-n), out RaycastHit hit, 0.3f, ~0,
+                    QueryTriggerInteraction.Ignore) && hit.distance > 0.06f;
+            }
+
+            // sitio para un hueco de medio ancho <half>: muro detrás en los dos lados y calle delante
+            bool Fits(Vec2 a, Vec2 b, double at, double half, float y) =>
+                Backed(a, b, at - half, y) && Backed(a, b, at + half, y) && Clear_(a, b, at - half, y) && Clear_(a, b, at + half, y);
+
+            bool NearKeyDoor(Vec2 p)
+            {
+                foreach (DoorPlacement door in _doors)
+                    if ((p.X - door.X) * (p.X - door.X) + (p.Z - door.Z) * (p.Z - door.Z) < 6.25) return true;
+                return false;
+            }
+
+            // Las paredes que ya tienen ventanas propias (los edificios de la plaza de San Jorge, «…Fachadas…») se dejan como están.
+            var glazed = new HashSet<(int, int)>();
+            foreach (MeshFilter filter in FindObjectsByType<MeshFilter>(FindObjectsSortMode.None))
+            {
+                if (filter.sharedMesh == null || !filter.sharedMesh.isReadable || !filter.name.Contains("Fachadas")) continue;
+                foreach (Vector3 vertex in filter.sharedMesh.vertices)
+                {
+                    Vector3 p = transform.InverseTransformPoint(filter.transform.TransformPoint(vertex));
+                    glazed.Add((Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.z)));
+                }
+            }
+            bool HasWindows(FrontPiece piece)
+            {
+                if (glazed.Count == 0) return false;
+                for (double at = 0.0; at <= piece.Length + 0.5; at += 0.5)
+                {
+                    double t = piece.Length > 0 ? Math.Min(1.0, at / piece.Length) : 0.0;
+                    if (glazed.Contains((Mathf.RoundToInt((float)(piece.A.X + (piece.B.X - piece.A.X) * t)),
+                                         Mathf.RoundToInt((float)(piece.A.Z + (piece.B.Z - piece.A.Z) * t))))) return true;
+                }
+                return false;
+            }
+
+            Material Find(string piece)
+            {
+                foreach (MeshRenderer renderer in GetComponentsInChildren<MeshRenderer>(true))
+                    if (renderer.name == piece) return renderer.sharedMaterial;
+                return null;
+            }
+
+            const float FloorHeight = 3f;
+            int doorCount = 0, windowCount = 0, upperCount = 0;
+            for (int h = 0; h < houses.Count; h++)
+            {
+                HouseFront house = houses[h];
+                int tone = h % tones.Length;
+                float u = 0f;
+                var runs = new List<(Vec2 A, Vec2 B, float Roof)>(); // paños rectos, para las puertas y ventanas
+                foreach (FrontPiece piece in house.Pieces)
+                {
+                    float ga = GroundAt((float)piece.A.X, (float)piece.A.Z), gb = GroundAt((float)piece.B.X, (float)piece.B.Z);
+                    float roof = piece.Part.RoofHeight, ground = 0.5f * (ga + gb);
+                    if (roof > ground + 0.4f && !HasWindows(piece) && !NearKeyDoor(piece.A) && !NearKeyDoor(piece.B))
+                    {
+                        // sin muro detrás, la lámina quedaría flotando
+                        if (!Backed(piece.A, piece.B, piece.Length * 0.5, Mathf.Min(ground + 1f, roof - 0.2f))) { u += (float)piece.Length; continue; }
+                        Quad(tone, piece.A, piece.B, ga - 0.5f, gb - 0.5f, roof, 0.03f, u, ground);
+                        int last = runs.Count - 1;
+                        if (last >= 0 && Straight(runs[last].A, runs[last].B, piece.A, piece.B))
+                            runs[last] = (runs[last].A, piece.B, Mathf.Min(runs[last].Roof, roof));
+                        else runs.Add((piece.A, piece.B, roof));
+                    }
+                    u += (float)piece.Length;
+                }
+                if (runs.Count == 0) continue;
+                HouseCount++;
+
+                // la junta con la casa anterior: una hilera estrecha de piedra
+                var first = runs[0];
+                double firstLength = new FrontPiece { A = first.A, B = first.B }.Length;
+                if (firstLength > 0.2)
+                {
+                    float gj = GroundAt((float)first.A.X, (float)first.A.Z);
+                    Block(Stone, first.A, first.B, 0.0, 0.18, gj - 0.5f, first.Roof + 0.02f, 0.02f, 0.07f);
+                }
+
+                runs.Sort((p, q) => new FrontPiece { A = q.A, B = q.B }.Length.CompareTo(new FrontPiece { A = p.A, B = p.B }.Length));
+                bool door_ = false, window = false;
+                foreach (var run in runs)
+                {
+                    double length = new FrontPiece { A = run.A, B = run.B }.Length;
+                    if (length < 0.9) break;
+                    foreach (double share in new[] { 0.5, 0.25, 0.75 })
+                    {
+                        double at = length * share;
+                        var p = new Vec2(run.A.X + (run.B.X - run.A.X) * share, run.A.Z + (run.B.Z - run.A.Z) * share);
+                        float ground = GroundAt((float)p.X, (float)p.Z);
+                        if (!door_ && length >= 1.55 && at >= 0.76 && length - at >= 0.76 && run.Roof - ground >= 2.2f && Fits(run.A, run.B, at, 0.65, ground + 1.2f))
+                        {
+                            Door(run.A, run.B, at, ground, h);
+                            doorCount++;
+                            door_ = true;
+                            // el ventanuco, en el mismo paño si cabe
+                            double side = at + 1.6 <= length - 0.45 ? at + 1.6 : at - 1.6 >= 0.45 ? at - 1.6 : -1.0;
+                            if (!window && side > 0 && run.Roof - ground >= 2.6f && Fits(run.A, run.B, side, 0.36, ground + 1.85f))
+                            {
+                                Window(run.A, run.B, side, ground, h);
+                                window = true;
+                                windowCount++;
+                            }
+                            break;
+                        }
+                        if (door_ && !window && run.Roof - ground >= 2.6f && Fits(run.A, run.B, at, 0.36, ground + 1.85f))
+                        {
+                            Window(run.A, run.B, at, ground, h);
+                            window = true;
+                            windowCount++;
+                            break;
+                        }
+                    }
+                    if (door_ && window) break;
+                }
+
+                // Plantas de arriba: una fila de ventanas cada 3 m de altura, en columnas cada 3 m de fachada, mientras quepan
+                // bajo el tejado y haya muro detrás.
+                foreach (var run in runs)
+                {
+                    double length = new FrontPiece { A = run.A, B = run.B }.Length;
+                    if (length < 1.2) continue;
+                    int columns = Math.Max(1, (int)(length / 3.0));
+                    for (int column = 0; column < columns; column++)
+                    {
+                        double at = length * (column + 0.5) / columns;
+                        float ground = GroundAt((float)(run.A.X + (run.B.X - run.A.X) * at / length), (float)(run.A.Z + (run.B.Z - run.A.Z) * at / length));
+                        for (int floor = 1; ground + 1.62f + floor * FloorHeight + 0.68f <= run.Roof; floor++)
+                        {
+                            float lift = floor * FloorHeight;
+                            if (!Fits(run.A, run.B, at, 0.36, ground + lift + 1.85f)) continue;
+                            Window(run.A, run.B, at, ground + lift, h + column + floor);
+                            upperCount++;
+                        }
+                    }
+                }
+            }
+
+            Debug.Log($"[Qazrix] Casas: {HouseCount}, con puerta {doorCount}, con ventana {windowCount}, ventanas en plantas altas {upperCount}");
+
+            var root = new GameObject("Casas") { hideFlags = HideFlags.DontSave, isStatic = true };
+            root.transform.SetParent(transform, false);
+            for (int i = 0; i < batches.Length; i++)
+            {
+                var (v, u, t) = batches[i];
+                if (v.Count == 0) continue;
+                var mesh = new Mesh { name = "Casas_" + i, hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32 };
+                mesh.SetVertices(v);
+                mesh.SetUVs(0, u);
+                mesh.SetTriangles(t, 0);
+                mesh.RecalculateNormals();
+                mesh.RecalculateTangents();
+                mesh.RecalculateBounds();
+                _meshes.Add(mesh);
+                // La madera, el hierro y la piedra, los mismos materiales con textura de la puerta y el Arco del Cristo.
+                Material shared = i == Wood ? Find("Muralla_Cristo_Puerta_Izq") : i == Iron ? Find("Muralla_Cristo_Herrajes_Izq")
+                    : i == Stone ? Find("Muralla_Cristo_Piedra_0") : i == Stone2 ? Find("Muralla_Cristo_Piedra_1") : null;
+                var material = shared != null ? shared
+                    : new Material(sample.sharedMaterial) { name = "Casas_" + i, hideFlags = HideFlags.DontSave };
+                if (shared == null)
+                {
+                    Color color = material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor") : material.color;
+                    if (i < tones.Length) color *= tones[i];
+                    else
+                    {
+                        color = i == Wood ? new Color(0.20f, 0.12f, 0.07f) : i == Iron ? new Color(0.12f, 0.11f, 0.10f)
+                            : i == Dark ? new Color(0.03f, 0.025f, 0.02f) : new Color(0.42f, 0.38f, 0.32f);
+                        foreach (string property in new[] { "_BaseMap", "_MainTex", "_BaseColorMap", "_BumpMap" })
+                            if (material.HasProperty(property)) material.SetTexture(property, null);
+                    }
+                    foreach (string property in new[] { "_BaseColor", "_Color" })
+                        if (material.HasProperty(property)) material.SetColor(property, color);
+                }
+                var go = new GameObject(mesh.name) { hideFlags = HideFlags.DontSave, isStatic = true };
+                go.transform.SetParent(root.transform, false);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                go.AddComponent<MeshRenderer>().sharedMaterial = material;
+            }
+        }
+
+        private static bool Straight(Vec2 a, Vec2 b, Vec2 c, Vec2 d)
+        {
+            double ux = b.X - a.X, uz = b.Z - a.Z, vx = d.X - c.X, vz = d.Z - c.Z;
+            double lu = Math.Sqrt(ux * ux + uz * uz), lv = Math.Sqrt(vx * vx + vz * vz);
+            bool touching = (c.X - b.X) * (c.X - b.X) + (c.Z - b.Z) * (c.Z - b.Z) < 0.04;
+            return touching && lu > 1e-4 && lv > 1e-4 && (ux * vx + uz * vz) / (lu * lv) > 0.996;
         }
 
         /// <summary>La puerta más cercana al punto con el paso libre delante: en la V6 hay volúmenes pegados o solapados.</summary>
